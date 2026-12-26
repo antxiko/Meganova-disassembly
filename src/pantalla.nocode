@@ -1,0 +1,2 @@
+0xD1B1 0xD241  # variables y tablas
+0xD044 0xD163  # la llamada de 0xD041 (vuelve_al_basic) no vuelve: lo que sigue no lo ejecuta nadie

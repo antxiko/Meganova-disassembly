@@ -1,0 +1,201 @@
+# Generado por tools/notas_fases.py con lo que lee tools/formatos.py. No se edita.
+B 0x4268 ===== LA FASE 3 ===== No tiene ni una instruccion: son las tablas que lee el juego, siempre en los mismos sitios. En
+B 0x4268 la cabecera de la cinta pone 0x88B8, pero el juego la deja en 0x4268 (0x9C4D y 0xBA99)
+D 0x4268 0x4b68 fichas 256 fichas de 8 x 8: ocho lineas y un color que no se mira (0xB26D lo salta)
+F 0x4268 9
+D 0x4b68 0x5868 columnas 256 columnas de 13 fichas, de arriba abajo
+F 0x4b68 13
+D 0x5868 0x5c30 recorrido La fase: 968 columnas, de izquierda a derecha
+F 0x5868 32
+D 0x5c30 0x5c94 matan Cuantas fichas matan (22) y cuales; detras, sitio de sobra
+F 0x5c30 1,16
+D 0x5c94 0x5cf8 paran Cuantas fichas paran a la nave al subir o bajar (11) y cuales; detras, sitio de sobra
+F 0x5c94 1,16
+B 0x5CF8 ----- los dibujos: [6][24 lineas][6 bytes] y, por linea, tres de dibujo y tres de mascara -----
+D 0x5cf8 0x5d8b dibujo00 La explosion de un enemigo, paso 1
+F 0x5cf8 3,6
+D 0x5d8b 0x5e1e dibujo01 La explosion de un enemigo, paso 2
+F 0x5d8b 3,6
+D 0x5e1e 0x5eb1 dibujo02 La explosion de un enemigo, paso 3
+F 0x5e1e 3,6
+D 0x5eb1 0x5f44 dibujo03 La explosion de un enemigo, paso 4
+F 0x5eb1 3,6
+D 0x5f44 0x5fd7 dibujo04 La explosion de un enemigo, paso 5
+F 0x5f44 3,6
+D 0x5fd7 0x606a dibujo05 La explosion de la nave
+F 0x5fd7 3,6
+D 0x606a 0x60fd dibujo06 La explosion de la nave
+F 0x606a 3,6
+D 0x60fd 0x6190 dibujo07 La explosion de la nave
+F 0x60fd 3,6
+D 0x6190 0x6223 dibujo08 La explosion de la nave
+F 0x6190 3,6
+D 0x6223 0x62b6 dibujo09 La explosion de la nave
+F 0x6223 3,6
+D 0x62b6 0x6349 dibujo10 Enemigo: sale en 3 solitarios
+F 0x62b6 3,6
+D 0x6349 0x63dc dibujo11 Enemigo: sale en 3 solitarios
+F 0x6349 3,6
+D 0x63dc 0x646f dibujo12 Enemigo: sale en 2 solitarios
+F 0x63dc 3,6
+D 0x646f 0x6502 dibujo13 Enemigo: lo llevan 1 patrullas y sale en 3 solitarios
+F 0x646f 3,6
+D 0x6502 0x6595 dibujo14 Enemigo: sale en 3 solitarios
+F 0x6502 3,6
+D 0x6595 0x6628 dibujo15 Enemigo: lo llevan 1 patrullas
+F 0x6595 3,6
+D 0x6628 0x66bb dibujo16 Enemigo: sale en 1 solitarios
+F 0x6628 3,6
+D 0x66bb 0x674e dibujo17 Enemigo: lo llevan 3 patrullas y sale en 5 solitarios
+F 0x66bb 3,6
+D 0x674e 0x67e1 dibujo18 Enemigo: lo llevan 1 patrullas y sale en 3 solitarios
+F 0x674e 3,6
+D 0x67e1 0x6874 dibujo19 Enemigo: lo llevan 2 patrullas y sale en 8 solitarios
+F 0x67e1 3,6
+D 0x6874 0x6907 dibujo20 Enemigo: sale en 3 solitarios
+F 0x6874 3,6
+D 0x6907 0x699a dibujo21 Enemigo: sale en 10 solitarios
+F 0x6907 3,6
+D 0x699a 0x6a2d dibujo22 Enemigo: lo llevan 7 patrullas y sale en 6 solitarios
+F 0x699a 3,6
+D 0x6a2d 0x6ac0 dibujo23 Enemigo: sale en 6 solitarios
+F 0x6a2d 3,6
+D 0x6ac0 0x6b53 dibujo24 Enemigo: lo llevan 4 patrullas y sale en 4 solitarios
+F 0x6ac0 3,6
+D 0x6b53 0x6be6 dibujo25 Enemigo: sale en 2 solitarios
+F 0x6b53 3,6
+D 0x6be6 0x6c79 dibujo26 Enemigo: lo llevan 4 patrullas y sale en 5 solitarios
+F 0x6be6 3,6
+D 0x6c79 0x6c98 resto_6c79 Lo que sobra hasta las fichas
+B 0x6C98 ----- las fichas de las patrullas (0xBECB): doce bytes y los pasos -----
+D 0x6c98 0x6cc3 patrulla01 Sale en la columna 0x2109: 3 naves con el dibujo 24, 31 pasos
+F 0x6c98 12,16
+D 0x6cc3 0x6ced patrulla02 Sale en la columna 0x2126: 3 naves con el dibujo 18, 30 pasos
+F 0x6cc3 12,16
+D 0x6ced 0x6d17 patrulla03 Sale en la columna 0x2144: 3 naves con el dibujo 17, 30 pasos
+F 0x6ced 12,16
+D 0x6d17 0x6d41 patrulla04 Sale en la columna 0x2162: 4 naves con el dibujo 26, 30 pasos
+F 0x6d17 12,16
+D 0x6d41 0x6d61 patrulla05 Sale en la columna 0x2182: 4 naves con el dibujo 22, 20 pasos
+F 0x6d41 12,16
+D 0x6d61 0x6d81 patrulla06 Sale en la columna 0x2199: 4 naves con el dibujo 22, 20 pasos
+F 0x6d61 12,16
+D 0x6d81 0x6da1 patrulla07 Sale en la columna 0x21B0: 4 naves con el dibujo 22, 20 pasos
+F 0x6d81 12,16
+D 0x6da1 0x6dcc patrulla08 Sale en la columna 0x21E3: 4 naves con el dibujo 19, 31 pasos
+F 0x6da1 12,16
+D 0x6dcc 0x6df6 patrulla09 Sale en la columna 0x2223: 4 naves con el dibujo 13, 30 pasos
+F 0x6dcc 12,16
+D 0x6df6 0x6e20 patrulla10 Sale en la columna 0x2248: 3 naves con el dibujo 15, 30 pasos
+F 0x6df6 12,16
+D 0x6e20 0x6e40 patrulla11 Sale en la columna 0x2267: 4 naves con el dibujo 22, 20 pasos
+F 0x6e20 12,16
+D 0x6e40 0x6e69 patrulla12 Sale en la columna 0x227E: 3 naves con el dibujo 26, 29 pasos
+F 0x6e40 12,16
+D 0x6e69 0x6e94 patrulla13 Sale en la columna 0x229F: 2 naves con el dibujo 17, 31 pasos
+F 0x6e69 12,16
+D 0x6e94 0x6ed8 patrulla14 Sale en la columna 0x22CD: 4 naves con el dibujo 24, 56 pasos
+F 0x6e94 12,16
+D 0x6ed8 0x6f02 patrulla15 Sale en la columna 0x22FD: 4 naves con el dibujo 26, 30 pasos
+F 0x6ed8 12,16
+D 0x6f02 0x6f31 patrulla16 Sale en la columna 0x231B: 4 naves con el dibujo 22, 35 pasos
+F 0x6f02 12,16
+D 0x6f31 0x6f5b patrulla17 Sale en la columna 0x2340: 5 naves con el dibujo 22, 30 pasos
+F 0x6f31 12,16
+D 0x6f5b 0x6f7b patrulla18 Sale en la columna 0x2369: 3 naves con el dibujo 24, 20 pasos
+F 0x6f5b 12,16
+D 0x6f7b 0x6fa4 patrulla19 Sale en la columna 0x2396: 3 naves con el dibujo 26, 29 pasos
+F 0x6f7b 12,16
+D 0x6fa4 0x6ffc patrulla20 Sale en la columna 0x23BC: 4 naves con el dibujo 17, 76 pasos
+F 0x6fa4 12,16
+D 0x6ffc 0x704b patrulla21 Sale en la columna 0x23EF: 4 naves con el dibujo 22, 67 pasos
+F 0x6ffc 12,16
+D 0x704b 0x7076 patrulla22 Sale en la columna 0x2425: 3 naves con el dibujo 19, 31 pasos
+F 0x704b 12,16
+D 0x7076 0x7096 patrulla23 Sale en la columna 0x245B: 4 naves con el dibujo 24, 20 pasos
+F 0x7076 12,16
+D 0x7096 0x70a9 patrulla24 Sale en la columna 0x2477: 3 naves con el dibujo 0, 7 pasos
+F 0x7096 12,16
+D 0x70a9 0x7210 resto_70a9 Sitio de sobra, con restos
+B 0x7210 ----- las fichas de los solitarios (0xA452): trece bytes y los pasos, de dos en dos -----
+D 0x7210 0x7257 solitario01 Sale en la columna 0x210A: 29 pasos, dispara
+F 0x7210 13,16
+D 0x7257 0x7294 solitario02 Sale en la columna 0x211E: 24 pasos, dispara
+F 0x7257 13,16
+D 0x7294 0x7305 solitario03 Sale en la columna 0x2133: 50 pasos, dispara
+F 0x7294 13,16
+D 0x7305 0x734e solitario04 Sale en la columna 0x2146: 30 pasos, dispara
+F 0x7305 13,16
+D 0x734e 0x73a7 solitario05 Sale en la columna 0x2160: 38 pasos, dispara
+F 0x734e 13,16
+D 0x73a7 0x73f4 solitario06 Sale en la columna 0x217A: 32 pasos, no dispara
+F 0x73a7 13,16
+D 0x73f4 0x7429 solitario07 Sale en la columna 0x218C: 20 pasos, no dispara
+F 0x73f4 13,16
+D 0x7429 0x745e solitario08 Sale en la columna 0x218E: 20 pasos, no dispara
+F 0x7429 13,16
+D 0x745e 0x74a5 solitario09 Sale en la columna 0x21D0: 29 pasos, dispara
+F 0x745e 13,16
+D 0x74a5 0x74f0 solitario10 Sale en la columna 0x21FA: 31 pasos, dispara
+F 0x74a5 13,16
+D 0x74f0 0x7555 solitario11 Sale en la columna 0x2206: 44 pasos, dispara
+F 0x74f0 13,16
+D 0x7555 0x75b2 solitario12 Sale en la columna 0x2229: 40 pasos, dispara
+F 0x7555 13,16
+D 0x75b2 0x75fb solitario13 Sale en la columna 0x2235: 30 pasos, dispara
+F 0x75b2 13,16
+D 0x75fb 0x7640 solitario14 Sale en la columna 0x2247: 28 pasos, dispara
+F 0x75fb 13,16
+D 0x7640 0x7689 solitario15 Sale en la columna 0x2275: 30 pasos, dispara
+F 0x7640 13,16
+D 0x7689 0x76d2 solitario16 Sale en la columna 0x2289: 30 pasos, dispara
+F 0x7689 13,16
+D 0x76d2 0x7719 solitario17 Sale en la columna 0x22B2: 29 pasos, dispara
+F 0x76d2 13,16
+D 0x7719 0x7762 solitario18 Sale en la columna 0x22B3: 30 pasos, dispara
+F 0x7719 13,16
+D 0x7762 0x77ab solitario19 Sale en la columna 0x22EC: 30 pasos, no dispara
+F 0x7762 13,16
+D 0x77ab 0x77f4 solitario20 Sale en la columna 0x2316: 30 pasos, dispara
+F 0x77ab 13,16
+D 0x77f4 0x7831 solitario21 Sale en la columna 0x2338: 24 pasos, dispara
+F 0x77f4 13,16
+D 0x7831 0x787c solitario22 Sale en la columna 0x2353: 31 pasos, no dispara
+F 0x7831 13,16
+D 0x787c 0x78eb solitario23 Sale en la columna 0x2365: 49 pasos, dispara
+F 0x787c 13,16
+D 0x78eb 0x7936 solitario24 Sale en la columna 0x237D: 31 pasos, dispara
+F 0x78eb 13,16
+D 0x7936 0x797d solitario25 Sale en la columna 0x2395: 29 pasos, dispara
+F 0x7936 13,16
+D 0x797d 0x79c6 solitario26 Sale en la columna 0x23B2: 30 pasos, dispara
+F 0x797d 13,16
+D 0x79c6 0x79fd solitario27 Sale en la columna 0x23C7: 21 pasos, dispara
+F 0x79c6 13,16
+D 0x79fd 0x7a30 solitario28 Sale en la columna 0x23C9: 19 pasos, dispara
+F 0x79fd 13,16
+D 0x7a30 0x7a67 solitario29 Sale en la columna 0x23DC: 21 pasos, dispara
+F 0x7a30 13,16
+D 0x7a67 0x7a9e solitario30 Sale en la columna 0x23F0: 21 pasos, dispara
+F 0x7a67 13,16
+D 0x7a9e 0x7ad5 solitario31 Sale en la columna 0x240E: 21 pasos, dispara
+F 0x7a9e 13,16
+D 0x7ad5 0x7b0a solitario32 Sale en la columna 0x242D: 20 pasos, dispara
+F 0x7ad5 13,16
+D 0x7b0a 0x7b41 solitario33 Sale en la columna 0x244B: 21 pasos, dispara
+F 0x7b0a 13,16
+D 0x7b41 0x7b74 solitario34 Sale en la columna 0x2469: 19 pasos, dispara
+F 0x7b41 13,16
+D 0x7b74 0x7ba9 solitario35 Sale en la columna 0x2473: 20 pasos, dispara
+F 0x7b74 13,16
+D 0x7ba9 0x7bd4 resto_7ba9 Sitio de sobra, con restos
+B 0x7BD4 ----- cuando sale cada uno -----
+D 0x7bd4 0x7c06 colPatrullas En que columna sale cada patrulla: 24, y ceros
+F 0x7bd4 w8
+D 0x7c06 0x7c38 pPatrullas Su ficha, con 0x35E8 de menos
+F 0x7c06 w8
+D 0x7c38 0x7c9c colSolitarios En que columna sale cada solitario: 35, y ceros
+F 0x7c38 w8
+D 0x7c9c 0x7d00 pSolitarios Su ficha, con 0x35E8 de menos
+F 0x7c9c w8
+D 0x7d00 0x7d01 resto_7d00 El ultimo byte del fichero

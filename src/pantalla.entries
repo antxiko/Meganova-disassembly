@@ -1,0 +1,54 @@
+0xCF08  # arranque del BLOAD
+!skip 0xD199 0z  # v_print: detras de la llamada va el texto, hasta un 0
+!skip 0xD8B8 0z  # imprime_texto
+0xD163  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD166  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD169  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD16C  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD16F  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD172  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD175  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD178  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD17B  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD17E  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD181  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD184  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD187  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD18A  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD18D  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD190  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD193  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD196  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD199  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD19C  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD19F  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD1A2  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD1A5  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD1A8  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD1AB  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD1AE  # tabla de saltos de la biblioteca: el programa entra por aqui
+0xD48B  # la interrupcion: 0xD3A0 escribe un jp aqui en 0x4141
+0xD488  # jp 0x409B: codigo suelto entre dos rutinas, sin camino de llegada
+0xD4AC  # el call de la interrupcion que cambia 0xBAC0
+0xD8DF  # 0xD388 pone un jp aqui en el gancho 0xFEE4 (lo que hace el rst 0x18)
+0xD643  # 0xD6BB jp (hl): que letras admite INPUT, hexadecimal
+0xD658  # 0xD6BB jp (hl): decimal
+0xD6BC  # 0xD6BB jp (hl): cualquiera
+0xD88D  # 0xD88C jp (hl): ceros de delante fuera
+0xD89A  # 0xD88C jp (hl): se imprime siempre
+0xD89D  # 0xD88C jp (hl): ceros de delante como espacios
+0xD24C  # la llama el programa directamente
+0xD300  # 0xD2C8 la escribe en el call de 0xD2F4
+0xD308  # 0xD2C3 la escribe en el call de 0xD2F4
+0xD30E  # 0xD2FE salta aqui; el programa lo quita con un ret
+0xD334  # la llama el programa directamente
+0xD347  # VPEEK: nadie la llama
+0xD358  # la llaman los tres programas al empezar
+0xD4F0  # la llama el programa directamente
+0xD501  # la llama el programa directamente
+0xCF0E  # tabla de saltos: leer la pantalla
+0xCF10  # tabla de saltos: volcar
+0xCF62  # 0xCF16 la mete en el call de 0xCF4B
+0xCF98  # 0xCF1E la mete en el call de 0xCF4B
+0xCFFA  # 0xCF19 la mete en el call de 0xCFE0
+0xD006  # 0xCF21 la mete en el call de 0xCFE0

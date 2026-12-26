@@ -1,0 +1,3225 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x88B8 ===== PINTAR EN LA VENTANA ===== Cuatro entradas. La ventana es un bufer de 104 lineas de 29 bytes en 0xDEA8: 28 se ven y
+B 0x88B8 la ultima es la columna que va entrando. Los dibujos se ponen encima guardando lo que tapan, y se quitan despues de volcarla.
+L 0x88b8 v_empieza_tapado
+L 0x88bb v_pinta_dibujo
+L 0x88be v_quita_dibujos
+L 0x88c1 v_vuelca_ventana
+C 0x88b8 vaciar la lista de lo tapado
+C 0x88bb pintar un dibujo: HL, el dibujo; C, la linea + 0x4C; B, la columna en medios caracteres + 0x44
+C 0x88be quitar todos los dibujos
+C 0x88c1 llevar la ventana a la pantalla
+D 0x88c4 0x88c8 limites La ventana: primera linea, ultima (103), primera columna y ultima (27)
+D 0x88c8 0x88ca pTapado El final de la lista de tapado
+L 0x88ca empieza_tapado
+C 0x88ca la lista crece hacia arriba desde aqui
+C 0x88cd 0xFF: no hay nada tapado
+B 0x88D3 Quita los dibujos del ultimo al primero, para que los que se pisan queden bien. Cada apunte, de atras adelante: lineas, bytes de
+B 0x88D3 cada una, columna y primera linea; y antes, los bytes tapados.
+L 0x88d3 quita_dibujos
+L 0x88d6 quita_dibujo
+C 0x88d6 la ultima linea de este dibujo
+C 0x88d8 0xFF: no quedan
+C 0x88d9 y la lista, vacia
+C 0x88dc su columna
+C 0x88dd escribe dentro de 0x8902
+C 0x88e1 lineas
+C 0x88e2 IYL cuenta las lineas
+C 0x88e5 bytes de cada una
+C 0x88e6 escribe dentro de 0x8905
+C 0x88eb HL, la linea
+C 0x88ec la tabla de direcciones de cada linea
+C 0x88f2 dos bytes por linea
+C 0x88f5 IX, la direccion de la ultima
+C 0x88f7 DE, el final de lo guardado
+L 0x88f8 quita_linea
+C 0x88f8 direccion de la linea
+C 0x88fe y la de encima, para la proxima vuelta
+C 0x8902 la columna; la escribe 0x88DD
+C 0x8905 los bytes; los escribe 0x88E6
+C 0x8908 se copia hacia atras
+C 0x890b una linea menos
+C 0x8910 el apunte anterior
+B 0x8912 Pinta un dibujo con su mascara. Se guardan [6][lineas][bytes], y en cada linea la mitad es dibujo y la otra mitad mascara. La
+B 0x8912 columna va de medio en medio caracter: con columna impar, cada linea se corre cuatro puntos antes de ponerla.
+L 0x8912 pinta_dibujo
+C 0x8912 el primer byte del dibujo es siempre un 6 y no se mira
+C 0x8916 la X cuenta desde 0x44
+C 0x891a y la Y desde 0x4C
+C 0x891e Y en 0xD098 y X en 0xD099
+C 0x8925 C, las lineas
+C 0x8927 B, los bytes de cada linea, con la mascara
+C 0x8929 donde empiezan los datos; lo escribe dentro de 0x89EF
+C 0x892d los bytes que copia 0x8A52
+C 0x8930 lo que salta 0x89F6 por cada linea que cae fuera
+C 0x8933 la mitad: solo el dibujo
+C 0x8935 para 0x8A5C
+C 0x8938 para 0x8A65
+C 0x893b D, la X; E, la Y
+C 0x893f cae a medio caracter?
+C 0x8941 no: la linea se copia tal cual
+C 0x8946 si: hace falta un byte mas
+C 0x8947 y correrla cuatro puntos
+L 0x894a pinta_recorta
+C 0x894a que rutina prepara cada linea, en el call de 0x8A10
+C 0x894d a que distancia queda la mascara
+C 0x8951 los dos, dibujo y mascara
+C 0x8952 para el rrd de 0x8A73
+C 0x8955 la X, en caracteres
+C 0x8957 L, la columna; H, la linea
+C 0x8958 D, las lineas que faltan por arriba; E, los bytes por la izquierda
+C 0x8960 empieza a la izquierda de la ventana?
+C 0x8963 no
+C 0x8966 hasta donde llega
+L 0x8969 pinta_recorta_derecha
+C 0x8969 empieza a la derecha de la ventana?
+C 0x896c cabe el principio
+C 0x8972 fuera del todo
+L 0x8973 pinta_recorta_izquierda
+C 0x8973 los bytes que se ven
+C 0x8976 ninguno
+C 0x897a los que se saltan
+C 0x897d y se pinta desde el borde
+L 0x8981 pinta_recorta_final
+C 0x8983 se sale por la derecha?
+C 0x8985 si
+L 0x898a pinta_recorta_mira
+L 0x8991 pinta_recorta_ancho
+C 0x8991 los que si caben
+L 0x8995 pinta_recorta_alto
+C 0x8995 y ahora, lo mismo de arriba abajo
+C 0x8999 empieza dentro
+L 0x899f pinta_recorta_abajo
+C 0x89a8 fuera del todo
+L 0x89a9 pinta_recorta_arriba
+C 0x89ac no llega a entrar
+C 0x89ae las lineas que se saltan
+C 0x89b3 y se pinta desde la primera
+L 0x89b7 pinta_recorta_lineas
+C 0x89bc cabe entero
+C 0x89c1 las lineas que si caben
+L 0x89c4 pinta_prepara
+B 0x89C4 Con todo recortado, reparte los numeros por las instrucciones que van a pintar
+C 0x89c5 la columna, para 0x8A1D
+C 0x89ca la ultima, para el apunte
+C 0x89ce los bytes de cada linea
+C 0x89d1 y para el apunte
+C 0x89d5 las lineas
+C 0x89d8 y para el apunte
+C 0x89dd la ultima linea, para el apunte
+C 0x89e1 la primera linea, en 0x89FC
+C 0x89eb la mascara, saltando lo que no se ve
+C 0x89ef los datos del dibujo; lo escribe 0x8929
+C 0x89f4 no se salta ninguna linea
+L 0x89f8 pinta_salta_linea
+C 0x89f8 una linea del dibujo que no se ve
+L 0x89fc pinta_lineas
+C 0x89fc la linea; la escribe 0x89E1
+C 0x8a00 la tabla de direcciones
+C 0x8a03 dos bytes por linea
+C 0x8a07 en los otros registros:
+C 0x8a08 HL, donde se guarda lo tapado
+C 0x8a0d las lineas; lo escribe 0x89D5
+L 0x8a0f pinta_linea
+C 0x8a10 prepara la linea en 0x8A79: 0x8A4F o, corrida, 0x8A59
+C 0x8a13 la direccion de la linea
+C 0x8a1b la siguiente
+C 0x8a1d la columna; la escribe 0x89C5
+C 0x8a21 la linea preparada; lo escribe 0x89EC
+C 0x8a25 los bytes; lo escribe 0x89CE
+L 0x8a27 pinta_byte
+C 0x8a27 lo que hay
+C 0x8a29 se guarda
+C 0x8a2c la mascara: donde tiene un 1 se ve el fondo
+C 0x8a2f y encima el dibujo
+C 0x8a32 a la ventana
+C 0x8a38 HL, la linea siguiente del dibujo
+C 0x8a3a todas las lineas
+C 0x8a3d bytes y lineas; los escriben 0x89D1 y 0x89D8
+C 0x8a44 la columna y la ultima linea; los escriben 0x89DD y 0x89CA
+C 0x8a4a el nuevo final de la lista
+C 0x8a4d los registros de quien llama
+L 0x8a4e pinta_fin
+L 0x8a4f linea_entera
+C 0x8a4f una linea del dibujo, tal cual
+C 0x8a52 los bytes; lo escribe 0x892D
+C 0x8a57 HL, la linea siguiente
+L 0x8a59 linea_corrida
+C 0x8a59 una linea del dibujo, cuatro puntos a la derecha
+C 0x8a5c la mitad que es dibujo; lo escribe 0x8935
+C 0x8a61 entre las dos mitades, medio byte de mascara puesta
+C 0x8a65 la mitad que es mascara; lo escribe 0x8938
+C 0x8a69 y al final, otro
+C 0x8a70 entra un 0 por la izquierda
+C 0x8a71 los bytes; lo escribe 0x8952
+L 0x8a73 linea_corrida_byte
+C 0x8a73 medio byte de cada uno pasa al siguiente
+D 0x8a79 0x8b4f linea La linea que se va a poner, ya corrida: dibujo y mascara
+B 0x8B4F Las dos entradas de una rutina de ventanas que tambien lleva la pantalla de carga: leer la pantalla y volcar el bufer. El juego
+B 0x8B4F solo vuelca, y llama a 0x8B5F sin pasar por aqui.
+L 0x8b4f v_lee_ventana
+L 0x8b51 v_vuelca_ventana_lib
+D 0x8b53 0x8b55 pPatrones Por donde va en los patrones
+D 0x8b55 0x8b57 pColores Por donde va en los colores
+L 0x8b57 lee_ventana
+C 0x8b4f leer la pantalla: nadie lo pide
+C 0x8b51 volcar el bufer: nadie entra por aqui
+C 0x8b57 leer: las rutinas que usan IN
+C 0x8b5a y la de los colores
+C 0x8b5d lo demas es igual
+L 0x8b5f vuelca_ventana_lib
+C 0x8b5f las rutinas que usan OUT
+C 0x8b62 y la de los colores
+C 0x8b65 quedan escritas en los call de 0x8B90
+C 0x8b68 y de 0x8C23
+C 0x8b78 HL, la direccion de la pantalla
+C 0x8b7b ocho lineas de bufer por fila
+C 0x8b7e DE, los bytes de una linea
+C 0x8b80 los caracteres de una fila
+C 0x8b89 las filas
+L 0x8b8c ventana_fila
+C 0x8b8f que no entre la interrupcion a medias
+C 0x8b90 los patrones: 0x8BA7 o 0x8BDD
+C 0x8b93 los colores, si no estuviera el ret
+C 0x8b99 las ocho lineas de una fila; lo escribe 0x8B7B
+C 0x8ba1 la fila siguiente: 256 bytes mas alla
+C 0x8ba4 todas
+L 0x8ba7 lee_patrones
+C 0x8ba7 direccion de lectura; no se usa
+C 0x8bad 0x2000 mas arriba, los colores
+C 0x8bb0 para 0x8C16
+C 0x8bb6 los caracteres; lo escribe 0x8B80
+L 0x8bb8 lee_caracter
+C 0x8bb9 sus ocho lineas, una de cada linea del bufer
+C 0x8bd9 el caracter siguiente
+L 0x8bdd escribe_patrones
+C 0x8bdd direccion
+C 0x8be0 bit 6: escribir
+C 0x8be5 0x2000 mas arriba, los colores
+C 0x8be8 para 0x8C16
+C 0x8bee los caracteres; lo escribe 0x8B83
+L 0x8bf0 escribe_caracter
+C 0x8bf1 sus ocho lineas, sin bucle: es lo que mas se repite
+C 0x8c11 el caracter siguiente
+C 0x8c12 todos los de la fila
+L 0x8c15 ventana_colores
+C 0x8c15 un ret puesto encima: la ventana no cambia de color, y se ahorra ese trabajo
+L 0x8c16 ventana_colores_quitada
+C 0x8c16 lo que habia: la direccion de los colores
+C 0x8c21 los caracteres
+C 0x8c23 0x8C3F lee y 0x8C4B escribe
+L 0x8c2a esquina
+C 0x8c2a la fila es el byte alto
+C 0x8c31 la columna, por ocho
+C 0x8c39 los caracteres de una fila
+C 0x8c3b por ocho
+L 0x8c3f lee_color
+L 0x8c41 lee_color_byte
+C 0x8c3f ocho lecturas del mismo caracter
+C 0x8c45 y se queda con la ultima
+L 0x8c4b escribe_color
+L 0x8c4f escribe_color_byte
+C 0x8c4d el mismo color en las ocho lineas
+L 0x8c57 vuelca_ventana
+B 0x8C57 La ventana del juego: fila 2, columna 2, 13 filas de 28 caracteres
+C 0x8c57 fila y columna 2
+C 0x8c63 13 filas
+C 0x8c65 0xD0A0
+C 0x8c6a 0xD0A1
+C 0x8c6d 28 caracteres
+C 0x8c6f 0xD0A2
+C 0x8c74 0xD0A3
+C 0x8c7d los colores irian aqui, dentro de los datos de la fase; no se usan
+D 0x8c87 0x8c96 ceros_8c87 Ceros
+D 0x8c96 0x8d66 lineasVentana La direccion de cada linea de la ventana: 0xDEA8 y 29 mas cada vez, 104 lineas
+F 0x8c96 w8
+D 0x8d66 0x9088 ceros_8d66 Ceros
+B 0x9088 ===== LOS DIBUJOS DEL JUEGO ===== Los que valen para todas las fases: [6][lineas][bytes] y, por linea, dibujo y mascara
+D 0x9088 0x923b coche El coche del final, 72 x 24
+F 0x9088 3,18
+D 0x923b 0x924a ceros_923b Ceros
+D 0x924a 0x92ad piloto Quien baja por la barandilla y se sube al coche en el final, 16 x 24
+F 0x924a 3,4
+D 0x92ad 0x92ae resto_92ad Un byte suelto
+D 0x92ae 0x9341 cartel El cartel con una flecha que cruza la segunda fase, 24 x 24
+F 0x92ae 3,6
+D 0x9341 0x9346 ceros_9341 Ceros
+D 0x9346 0x93c0 recorridoCoche El recorrido del coche en el final: 61 parejas X, Y
+F 0x9346 16
+D 0x93c0 0x943a recorridoPiloto El recorrido de quien se sube al coche: 61 parejas X, Y
+F 0x93c0 16
+D 0x943a 0x9470 ceros_943a Ceros
+D 0x9470 0x9503 capsula0 La capsula de los premios, primer dibujo: de canto
+F 0x9470 3,6
+D 0x9503 0x9596 capsula1 La capsula, segundo dibujo: girando
+F 0x9503 3,6
+D 0x9596 0x9629 capsula2 La capsula, tercer dibujo: de frente
+F 0x9596 3,6
+D 0x9629 0x96bc nave La nave, 24 x 24
+F 0x9629 3,6
+D 0x96bc 0x96cf satelite El satelite, 8 x 8. Con el mismo dibujo van los tiros de los enemigos
+F 0x96bc 3,2
+D 0x96cf 0x96e2 tiro El tiro normal, 8 x 8
+F 0x96cf 3,2
+D 0x96e2 0x9705 tiroDoble El tiro doble, 16 x 8
+F 0x96e2 3,4
+D 0x9705 0x9728 tiroTriple El tiro triple, 16 x 8
+F 0x9705 3,4
+D 0x9728 0x97cb guardian El guardian de las dos primeras fases, 16 x 40
+F 0x9728 3,4
+D 0x97cb 0x986e guardianVuelto Un dibujo como el anterior mirando al otro lado, 16 x 40. Ninguna instruccion lleva su direccion
+F 0x97cb 3,4
+D 0x986e 0x9876 ceros_986e Ceros
+D 0x9876 0x9a26 rotulo El rotulo MEGANOVA del menu, 144 x 24, sin mascara
+F 0x9876 18
+D 0x9a26 0x9a2e resto_9a26 Ocho bytes sin uso conocido
+D 0x9a2e 0x9abe dinamic El logotipo de Dinamic, 48 x 24, sin mascara: dos veces en el menu
+F 0x9a2e 6
+D 0x9abe 0x9c40 restos_9abe Dibujos sueltos: puntos de explosiones, bolas de 8 x 8 y pruebas de tiros. Ninguna instruccion lleva una direccion de este tramo
+F 0x9abe 16
+B 0x9C40 ===== EL ARRANQUE ===== El BASIC entra aqui con USR. Carga la primera fase, que en la cinta va detras.
+L 0x9c40 arranque
+C 0x9c40 borde negro
+C 0x9c45 RAM en la pagina 1 e interrupcion propia
+C 0x9c48 la A: el nombre del fichero que se busca
+C 0x9c4d a la RAM de la pagina 1
+C 0x9c50 hasta aqui
+C 0x9c53 lo lee de la cinta
+C 0x9c56 DE vuelve a 0 si todo ha ido bien
+C 0x9c59 con un error de cinta, reinicia el MSX
+C 0x9c62 y sigue
+D 0x9c65 0x9c67 resto_9c65 Dos bytes sin uso conocido
+D 0x9c67 0x9c69 volverColumna La columna desde la que se sigue al perder una vida
+D 0x9c69 0x9c71 volverListas Por donde van las cuatro listas de enemigos en ese sitio
+D 0x9c71 0x9c72 fondoParado 1 con el fondo parado
+D 0x9c72 0x9c73 sinLector_9c72 La ponen a 0 y no la mira nadie
+D 0x9c73 0x9c76 sinTiros Con un valor distinto de 0 no se podria disparar; nadie lo escribe
+D 0x9c76 0x9c77 empiezaPartida 1 para empezar partida en la vuelta siguiente
+D 0x9c77 0x9c78 hayTriple 1 con un tiro triple en el aire
+D 0x9c78 0x9c79 cuentaDoble De dos en dos: un tiro doble y otro normal
+D 0x9c79 0x9c7a botonPulsado 1 mientras no se suelta el boton
+D 0x9c7a 0x9c7c pNave El dibujo de la nave: el suyo o el de la explosion
+D 0x9c7c 0x9c80 resto_9c7c Cuatro bytes que no lee nadie; los dos ultimos son 20000
+D 0x9c80 0x9c88 cuentaTiros Un contador que solo baja 0xA36D, y siete ceros
+D 0x9c88 0x9c89 fichasPorMirar Las que faltan en un choque con el fondo
+D 0x9c89 0x9c8e resto_9c89 Cinco bytes sin uso conocido
+L 0x9c8e prepara
+C 0x9c8e sin efecto: A cambia enseguida
+C 0x9c90 las letras que ha dejado la pantalla de carga
+C 0x9c96 celeste sobre negro
+C 0x9c98 el color de la ventana es el de la ficha 0 del cuadro
+C 0x9c9b las letras, de dos colores: azul claro arriba
+C 0x9c9d cuatro lineas
+C 0x9ca9 y verde abajo
+C 0x9cab las otras cuatro
+C 0x9cb7 el nop de 0xD8D3 pasa a ser inc de: un color por linea
+C 0x9cbc nada tapado
+L 0x9cbf al_menu
+B 0x9CBF Aqui se vuelve al acabar una partida
+C 0x9cbf el menu, hasta que se elige empezar
+C 0x9cc2 calla la musica
+C 0x9cc5 y prepara los efectos
+B 0x9CC8 ===== EL BUCLE ===== Una vuelta por cada medio caracter que avanza el fondo
+L 0x9cc8 bucle
+C 0x9cc8 si hay que empezar, pone la pantalla y las variables
+C 0x9ccb la nave: su dibujo o su explosion
+C 0x9cce solo en la segunda fase: el cartel
+C 0x9cd1 los satelites
+C 0x9cd4 las vidas
+C 0x9cd7 los tiros
+C 0x9cda las estrellas
+C 0x9cdd espera al cuadro
+C 0x9cde y una pausa fija
+L 0x9ce0 bucle_pausa
+L 0x9ce2 bucle_pausa_dentro
+C 0x9ce2 240 veces, y cuatro veces todo
+C 0x9ce8 la ventana, a la pantalla
+C 0x9ceb quita las estrellas
+C 0x9cee y los dibujos
+C 0x9cf1 solo en la tercera fase: el final
+C 0x9cf4 solo en la primera: la entrada en Sanmuloc
+C 0x9cf7 siempre es 0
+C 0x9cff el teclado
+L 0x9d02 bucle_fondo
+C 0x9d07 parado con el guardian vencido
+C 0x9d0a corre el fondo
+L 0x9d0d bucle_enemigos
+C 0x9d12 parados mientras explota la nave
+C 0x9d15 los que van sueltos
+C 0x9d18 las patrullas
+L 0x9d1b bucle_resto
+C 0x9d20 cinco puntos mas y al marcador
+C 0x9d23 los premios: la velocidad
+C 0x9d26 el guardian
+C 0x9d29 solo en la segunda fase: su final
+C 0x9d2c la vida
+C 0x9d2f el disparo triple
+C 0x9d32 el disparo doble
+C 0x9d35 y otra vez
+L 0x9d38 mira_si_empieza
+C 0x9d3d partida nueva
+L 0x9d41 ret_9d41
+C 0x9d41 a este ret y a lo que sigue no llega nadie
+D 0x9d42 0x9d4d resto_9d42 Restos de otra version: borraba 377 bytes desde 0xB414, que hoy son codigo
+B 0x9D4D Limpia la ventana y hace pasar 57 medios caracteres de fondo de golpe: al acabar esta llena
+L 0x9d4d llena_ventana
+C 0x9d50 104 x 29 bytes
+C 0x9d56 57 pasos
+C 0x9d58 desde la columna de volver
+C 0x9d5e y con la primera columna por entrar
+L 0x9d63 llena_ventana_paso
+B 0x9D6B ===== EMPEZAR PARTIDA =====
+L 0x9d6b empieza
+C 0x9d6e la primera columna del recorrido
+C 0x9d77 todo a cero
+C 0x9d82 sin satelites
+C 0x9d85 con el disparo normal
+C 0x9da2 si no es la segunda fase, el 0 o el 2 se queda
+L 0x9da7 empieza_pantalla
+C 0x9da7 solo la segunda fase empieza sin estrellas
+C 0x9daa apaga la pantalla mientras pinta
+C 0x9dad el cuadro del juego
+C 0x9db3 fila 19
+C 0x9db8 columna 2
+C 0x9dc7 fila 21
+C 0x9dcc columna 2
+C 0x9ddb fila 17
+C 0x9de0 columna 12
+C 0x9df1 fila 19
+C 0x9df6 columna 25
+C 0x9e03 fila 21
+C 0x9e08 columna 26
+C 0x9e13 ninguna patrulla todavia
+C 0x9e18 los principios de las cuatro listas, con 0x35E8 de menos
+C 0x9e3c la X
+C 0x9e3e y la Y; el numero lo cambia cada fase (0xAF0B y 0xAFA8)
+C 0x9e4b ningun solitario
+C 0x9e51 los ocho tiros
+D 0x9dc0 0x9dc7 t_puntos PUNTOS
+D 0x9dd4 0x9ddb t_ceros Seis ceros: el ultimo no cambia nunca, y por eso los puntos van de diez en diez
+D 0x9de8 0x9df1 t_municion MUNICION, encima del icono del arma
+D 0x9dfe 0x9e03 t_vida VIDA
+D 0x9e10 0x9e13 t_ceros2 00
+L 0x9e61 icono_normal
+C 0x9e61 linea 152, columna 13
+C 0x9e67 24 lineas de 6 caracteres
+C 0x9e6a amarillo
+C 0x9e6c lo pinta
+B 0x9E70 ===== LA NAVE ===== La pinta, y si ha chocado lleva la cuenta de la explosion
+L 0x9e70 nave_del_jugador
+C 0x9e75 acaba de chocar
+C 0x9e7d ya estaba explotando
+C 0x9e80 D, la X; E, la Y
+C 0x9e85 seis lineas mas abajo de su borde
+C 0x9e88 dos fichas de alto
+C 0x9e8a y en su morro: seis medios caracteres a la derecha
+C 0x9e8c hay una ficha que mata?
+L 0x9e94 nave_pinta
+C 0x9ea0 siempre es 0
+C 0x9ea1 la pinta
+L 0x9ea5 nave_choca
+C 0x9ead cuadros de espera entre notas
+C 0x9eb0 canal B
+C 0x9eb3 suena
+C 0x9ebb ni teclado
+C 0x9ebe ni enemigos
+C 0x9ecb nueve pasos
+L 0x9ed0 nave_explosion
+C 0x9ed3 el dibujo que toca
+C 0x9edb y el siguiente
+C 0x9ee5 no ha acabado
+C 0x9ee8 quita los dibujos
+C 0x9eef la nave, a un sitio cualquiera: luego se cambia
+C 0x9ef3 0x2D50, fuera del recorrido: luego tambien se cambia
+C 0x9eff todo a cero: se pierden el arma y los satelites
+L 0x9f3d nave_otra_vez
+C 0x9f3d la ventana, vacia
+C 0x9f40 una vida menos; con 0, GAME OVER y no vuelve
+C 0x9f43 un ret en la rutina que da color a las letras
+C 0x9f45 asi salen del color de la ventana
+C 0x9f48 fila 6
+C 0x9f4d columna 12
+C 0x9f5e fila 8
+C 0x9f63 columna 13
+C 0x9f71 y se deja como estaba (ld a,l)
+C 0x9f79 el fondo desde la columna de volver
+C 0x9f81 espera una tecla
+C 0x9f84 y todo como estaba en ese sitio
+C 0x9fa2 cuadra la Y y la X
+C 0x9fae el icono, el normal
+D 0x9f55 0x9f5e t_player PLAYER 1. No hay segundo jugador
+D 0x9f6b 0x9f71 t_ready READY
+B 0x9FB2 Vacia la lista de solitarios y deja sus fichas a punto para otra vez
+L 0x9fb2 quita_solitarios
+L 0x9fbe quita_solitario
+C 0x9fbe la ficha del enemigo
+C 0x9fc2 que empiece de nuevo la proxima vez
+D 0x9fcb 0x9fdd explosionNave Los dibujos 5, 6, 7, 8, 9, 7, 9, 7 y 9 de la fase: la explosion de la nave
+F 0x9fcb w9
+D 0x9fdd 0x9fdf pExplosion Por donde va
+D 0x9fdf 0x9fe0 cuentaExplosion Los pasos que faltan
+D 0x9fe0 0x9fe1 explotando 10 mientras explota
+B 0x9FE1 Un byte de la ventana: B, la columna y C, la linea
+L 0x9fe1 sitio_en_ventana
+L 0x9fe5 sitio_columna
+L 0x9ff1 sitio_linea
+C 0x9fed 29 bytes por linea
+B 0x9FF5 ===== LAS ESTRELLAS ===== Puntos que se mueven solos. No los hay en la primera mitad de la segunda fase
+D 0x9ff5 0xa025 estrellas Doce estrellas: linea, columna, si es rapida y el bit que se ve
+F 0x9ff5 4
+D 0xa025 0xa057 estrellasPintadas Donde se han pintado y que habia: tres bytes por estrella
+D 0xa057 0xa059 cuentaEstrellas Las que faltan y las pintadas
+L 0xa059 mueve_estrellas
+C 0xa059 doce
+C 0xa063 con el fondo parado, no
+L 0xa072 estrella
+C 0xa075 linea y columna
+C 0xa078 HL, su byte en la ventana
+C 0xa083 solo si ahi no hay nada
+C 0xa089 se apunta para quitarla
+L 0xa090 estrella_lenta
+C 0xa093 un punto a la izquierda
+C 0xa099 sale del byte
+C 0xa09c sigue en el
+L 0xa09f estrella_rapida
+C 0xa0a2 solo si ahi no hay nada
+L 0xa0ac estrella_rapida_mueve
+C 0xa0af tres puntos a la izquierda
+C 0xa0b7 sigue en el byte
+L 0xa0ba estrella_columna
+C 0xa0bd un caracter a la izquierda
+C 0xa0c3 sigue en la ventana
+C 0xa0c6 vuelve por la derecha
+L 0xa0cb estrella_siguiente
+C 0xa0cf acaba la cuenta
+C 0xa0d3 cuatro bytes por estrella
+L 0xa0de apunta_estrella
+C 0xa0de donde esta
+C 0xa0e4 que habia
+C 0xa0eb una mas
+L 0xa0f5 quita_estrellas
+C 0xa0fe ninguna
+L 0xa100 quita_estrella
+C 0xa106 lo que habia
+B 0xA118 ===== EL MANDO ===== Los numeros de tecla estan dentro de las instrucciones, y el menu los cambia. Tambien lo que avanza la nave:
+B 0xA118 3 lineas y 2 medios caracteres o, con la capsula de velocidad, 5 y 3. Los satelites se mueven con ella.
+L 0xa118 mando
+C 0xa118 arriba: Q de fabrica
+C 0xa120 explotando o yendose
+C 0xa122 pulsada?
+C 0xa128 D, la X; E, la Y
+C 0xa12c un caracter a la derecha de su borde
+C 0xa12e en su borde de arriba
+C 0xa130 cinco medios caracteres
+C 0xa132 que hay?
+C 0xa137 una ficha que para: no sube
+C 0xa13b una que mata: choca
+C 0xa141 lo que sube; el numero lo cambian 0xAACC y 0xB7FF
+C 0xa143 el tope de arriba
+C 0xa145 cabe
+C 0xa147 se saldria: no sube
+D 0xa149 0xa150 resto_a149 Restos: una salida que dejaba la nave en la linea 0x4A. No llega nadie
+L 0xa150 mando_sube
+C 0xa157 y los satelites con ella
+C 0xa15b la Y del primero
+C 0xa166 la del segundo
+C 0xa171 la del tercero
+L 0xa178 mando_abajo
+C 0xa178 abajo: A de fabrica
+C 0xa17b pulsada?
+C 0xa181 D, la X; E, la Y
+C 0xa187 24 lineas mas abajo: justo debajo
+C 0xa190 una ficha que para
+C 0xa194 una que mata
+C 0xa19a lo que baja; lo cambian 0xAACF y 0xB802
+C 0xa19c el tope de abajo
+C 0xa1a7 los satelites
+C 0xa1ae la Y del primero
+C 0xa1b1 la del segundo
+C 0xa1bb la del tercero
+L 0xa1c5 mando_derecha
+C 0xa1c5 derecha: P de fabrica
+C 0xa1c8 pulsada?
+C 0xa1ce D, la X; E, la Y
+C 0xa1d2 un caracter antes
+C 0xa1d5 seis lineas mas abajo
+C 0xa1d8 dos fichas de alto
+C 0xa1da su morro
+C 0xa1e1 choca
+C 0xa1e7 lo que avanza; lo cambian 0xAAD4 y 0xB807
+C 0xa1e9 el tope de la derecha
+C 0xa1f4 los satelites
+C 0xa1fe la X del segundo
+C 0xa208 la del tercero
+L 0xa212 mando_izquierda
+C 0xa212 izquierda: O de fabrica
+C 0xa215 pulsada?
+C 0xa21b D, la X; E, la Y
+C 0xa21f un caracter despues
+C 0xa222 seis lineas mas abajo
+C 0xa225 0xFF: mira un caracter a la izquierda
+C 0xa227 dos fichas de alto
+C 0xa22e choca
+C 0xa234 lo que retrocede; lo cambian 0xAAD7 y 0xB80A
+C 0xa236 el tope de la izquierda
+C 0xa238 cabe
+C 0xa23a el tope justo tambien vale
+C 0xa23c se saldria: no se mueve
+D 0xa23e 0xa245 resto_a23e Restos, como los de 0xA149
+L 0xa245 mando_retrocede
+C 0xa24c los satelites
+C 0xa250 la X del primero
+C 0xa25b la del segundo
+C 0xa266 la del tercero
+L 0xa26d mando_dispara
+C 0xa26d disparo: espacio de fabrica
+C 0xa270 pulsado?
+C 0xa27b siempre 0
+C 0xa283 hasta que no se suelte no vuelve a tirar, y mientras tampoco se miran la pausa ni abortar
+C 0xa28a cuadros de espera entre notas
+C 0xa28f canal B
+C 0xa292 suena
+C 0xa29d diez sitios, aunque solo se mueven ocho
+L 0xa29f busca_tiro
+C 0xa2a2 este esta libre
+C 0xa2aa no hay sitio; tampoco se miran
+L 0xa2ab nuevo_tiro
+C 0xa2b2 sale a la altura de la mitad de la nave
+C 0xa2b5 su Y
+C 0xa2b8 su X
+C 0xa2bb de que clase
+C 0xa2be la clase
+C 0xa2c1 su dibujo
+L 0xa2c8 que_tiro
+C 0xa2cd doble
+C 0xa2d1 triple
+L 0xa2d3 tiro_normal
+C 0xa2d3 clase 1
+L 0xa2d9 tiro_doble
+C 0xa2e0 este, normal
+C 0xa2e2 cada dos
+C 0xa2e7 clase 4: va el doble de rapido
+L 0xa2ed tiro_triple
+C 0xa2f2 solo puede haber uno en el aire: los demas, normales
+C 0xa2f9 clase 6: son tres
+L 0xa2ff mando_choca
+L 0xa305 mando_pausa
+C 0xa305 suelto: ya se puede volver a tirar
+C 0xa30a pausa: RETURN de fabrica
+C 0xa30c pulsada?
+L 0xa311 pausa_juego
+C 0xa311 se sale con el boton de disparo elegido en el menu; de fabrica aqui pone 0x30, SHIFT
+C 0xa313 pulsado?
+L 0xa318 mando_aborta
+C 0xa318 abortar: CTRL de fabrica
+C 0xa31a pulsada?
+C 0xa31e tira la vuelta al bucle
+C 0xa31f y al menu
+D 0xa322 0xa323 ret_a322 Un ret al que no llega nadie
+B 0xA323 ===== LOS TIROS ===== Ocho sitios de cinco bytes en 0xFDE8: clase, Y, X y dibujo. Clase 0, libre
+L 0xa323 mueve_tiros
+L 0xa328 mueve_tiro
+C 0xa329 normal
+C 0xa32e doble
+C 0xa333 triple
+C 0xa338 el siguiente
+L 0xa33f tiro_uno
+C 0xa344 un valor que no usa la rutina siguiente
+C 0xa346 choca con el fondo?
+C 0xa34c cuatro medios caracteres por vuelta
+C 0xa34e se sale por la derecha
+L 0xa357 tiro_pinta
+C 0xa360 lo pinta
+C 0xa365 un valor cualquiera, para que las comparaciones que siguen no entren
+L 0xa368 tiro_acaba
+C 0xa368 sitio libre
+C 0xa36d nadie mira esta cuenta
+L 0xa379 tiro_cuatro
+C 0xa381 ocho medios caracteres; este no choca con el fondo
+C 0xa385 se acaba
+L 0xa38f tiro_seis
+C 0xa397 cuatro medios caracteres; tampoco choca
+C 0xa39b se acaban los tres
+C 0xa3a5 ha dado ya el del centro?
+C 0xa3a9 lo pinta
+L 0xa3ac tiro_seis_abajo
+C 0xa3af se separan ocho lineas mas
+C 0xa3b4 hasta 34
+C 0xa3bd el de abajo
+C 0xa3c2 ha dado ya?
+C 0xa3c6 lo pinta
+L 0xa3c9 tiro_seis_arriba
+C 0xa3d0 el de arriba
+C 0xa3d5 ha dado ya?
+C 0xa3d9 lo pinta
+L 0xa3dc tiro_seis_fin
+L 0xa3df tiro_seis_todos
+C 0xa3df han dado los tres: se acaba
+L 0xa3eb pinta_centro
+L 0xa3fc tope_separacion
+L 0xa402 tiro_seis_acaba
+C 0xa402 sitio libre
+C 0xa40d ya se puede tirar otro triple
+L 0xa415 pinta_lado
+L 0xa426 tiro_y_fondo
+C 0xa42c un caracter por delante
+C 0xa42e dos fichas de alto
+C 0xa430 hay una que mata?
+C 0xa437 no
+L 0xa438 tiro_choca
+C 0xa43e cuadros de espera entre notas
+C 0xa443 canal B
+C 0xa448 suena
+C 0xa44d tira la vuelta: el tiro se acaba
+B 0xA452 ===== LOS SOLITARIOS ===== HL, la ficha. Los 13 primeros bytes son sus variables y su cabecera; detras, sus pasos, de dos bytes:
+B 0xA452 la direccion (1 arriba, 3 derecha, 5 abajo, 7 izquierda, como la palanca; 0 quieto), con el bit 7 si dispara y el 6 si dispara hacia
+B 0xA452 la izquierda, y el dibujo. Devuelve 10 cuando ha terminado.
+L 0xa452 solitario
+C 0xa455 los pasos empiezan 13 bytes mas alla
+C 0xa45c 0: acaba de salir
+C 0xa463 su Y de salida
+C 0xa466 siempre par, como la X
+C 0xa475 primer paso
+C 0xa478 sin explotar
+C 0xa47b sin tiro
+C 0xa480 ya esta en marcha
+L 0xa483 solitario_paso
+C 0xa488 explotando
+C 0xa48b el paso que toca
+C 0xa491 el primero
+L 0xa494 solitario_busca_paso
+C 0xa494 dos bytes por paso
+L 0xa49a solitario_mueve
+C 0xa49a la direccion
+C 0xa49d sin los bits del disparo
+C 0xa4a7 lo mueve
+C 0xa4aa su Y y su X
+C 0xa4b0 el dibujo
+C 0xa4bd 147 bytes cada uno
+L 0xa4c0 solitario_dibujo
+L 0xa4c3 solitario_pinta
+C 0xa4ca lo pinta
+C 0xa4db la nave, cuatro medios caracteres de lado
+C 0xa4e0 el enemigo, cinco
+C 0xa4e2 se tocan?
+C 0xa4e7 la nave explota
+C 0xa4ec y el enemigo desaparece
+C 0xa4f1 ha terminado
+L 0xa4f4 solitario_sigue
+C 0xa4f4 le ha dado un tiro?
+C 0xa502 quedan pasos
+C 0xa509 sin tiro en el aire: ha terminado
+C 0xa50c 10: solo queda el tiro
+L 0xa514 solitario_dispara
+C 0xa519 ya hay uno
+C 0xa51c bit 7: en este paso tira
+C 0xa521 bit 6: hacia que lado
+C 0xa527 2: a la derecha
+L 0xa52e solitario_dispara_izq
+C 0xa52e 1: a la izquierda
+L 0xa533 solitario_tiro_nuevo
+C 0xa536 sale de su mitad
+C 0xa549 cuadros de espera entre notas
+C 0xa54e canal A
+C 0xa557 suena
+L 0xa55e tiro_enemigo
+C 0xa563 a la derecha
+C 0xa568 cuatro medios caracteres
+C 0xa56f sigue en la ventana
+L 0xa571 tiro_enemigo_acaba
+C 0xa57b y el que tiro ya no estaba
+L 0xa57f tiro_enemigo_derecha
+C 0xa589 se sale
+L 0xa58b tiro_enemigo_pinta
+C 0xa596 lo pinta
+C 0xa5a5 la nave, cinco lineas mas abajo
+C 0xa5aa dos medios caracteres de lado
+C 0xa5af y la nave, cuatro
+C 0xa5b1 se tocan?
+C 0xa5b8 los satelites paran los tiros
+C 0xa5bc sin ellos, la nave explota
+L 0xa5c1 tiro_enemigo_gasta
+B 0xA5C7 Mueve un enemigo en una de las ocho direcciones de la palanca. C, la Y; B, la X; ficha +5 y +6, lo que avanza
+L 0xa5c7 mueve_en
+C 0xa5c9 quieto
+C 0xa5cc 1, 2 y 8: hacia arriba
+C 0xa5d8 4, 5 y 6: hacia abajo
+C 0xa5e4 3: derecha
+C 0xa5e6 7: izquierda
+L 0xa5e8 mueve_arriba
+C 0xa5ea 8: arriba y a la izquierda
+C 0xa5ef 2: arriba y a la derecha
+L 0xa5f9 mueve_abajo
+C 0xa5fb 6: abajo y a la izquierda
+C 0xa600 4: abajo y a la derecha
+L 0xa609 mueve_izquierda
+C 0xa60f para que no case con ninguna otra direccion
+L 0xa612 mueve_derecha
+C 0xa617 lo mismo
+L 0xa61a solitario_explota
+C 0xa61f solo queda su tiro
+C 0xa627 el dibujo 0
+L 0xa62d solitario_explota_1
+C 0xa631 el dibujo 1
+L 0xa637 solitario_explota_2
+C 0xa63b el dibujo 2
+L 0xa641 solitario_explota_3
+C 0xa645 el dibujo 3
+L 0xa652 solitario_explota_fin
+C 0xa65c aun hay un tiro suyo en el aire
+C 0xa664 ha terminado
+L 0xa667 solitario_deja_tiro
+L 0xa66e solitario_explota_paso
+L 0xa675 solitario_explota_pinta
+C 0xa67f lo pinta
+L 0xa692 solitario_acaba
+C 0xa692 la ficha queda lista para otra vez
+C 0xa697 10: que lo quiten de la lista
+D 0xa69a 0xa69b tirosPorMirar Los que faltan
+D 0xa69b 0xa69d pTiroMirado El que se mira
+B 0xA69D Los tiros contra un solitario. Solo mira los seis primeros de los ocho
+L 0xa69d tiros_y_solitario
+C 0xa6a5 seis
+L 0xa6ad tiros_y_solitario_uno
+C 0xa6b3 libre
+C 0xa6b8 triple
+C 0xa6bd de la clase 7 no hay ninguno
+C 0xa6c2 de la clase 5, tampoco
+C 0xa6c7 doble
+C 0xa6cb su Y
+C 0xa6cd su X
+C 0xa6d1 dos medios caracteres de lado
+C 0xa6d6 y el enemigo, seis
+C 0xa6da se tocan?
+C 0xa6df si
+C 0xa6e2 no
+L 0xa6e5 tiros_y_solitario_salta
+L 0xa6ea tiros_y_solitario_sig
+L 0xa6f7 solitario_dado
+C 0xa6f7 el tiro se gasta
+L 0xa6fd solitario_tocado
+C 0xa703 cuadros de espera entre notas
+C 0xa708 canal B
+C 0xa70f suena
+C 0xa71b empieza a explotar
+L 0xa723 triple_y_solitario
+C 0xa72a dos medios caracteres de lado
+C 0xa72f y el enemigo, seis
+C 0xa734 le da el del centro?
+C 0xa73a si
+C 0xa740 el de abajo
+C 0xa742 dos
+C 0xa747 seis
+C 0xa74c le da?
+C 0xa752 si
+C 0xa755 el de arriba
+C 0xa75f dos
+C 0xa764 seis
+C 0xa768 le da?
+C 0xa76d si
+C 0xa770 ninguno
+L 0xa773 centro_da
+C 0xa776 la primera vez
+C 0xa77a ese tiro ya se gasto
+L 0xa77d centro_da_si
+L 0xa785 abajo_da
+C 0xa788 la primera vez
+C 0xa78c ese tiro ya se gasto
+L 0xa78f abajo_da_si
+L 0xa797 arriba_da
+C 0xa79a la primera vez
+C 0xa79e ese tiro ya se gasto
+L 0xa7a1 arriba_da_si
+L 0xa7a9 doble_y_solitario
+C 0xa7b0 tres medios caracteres de lado
+C 0xa7b5 y el enemigo, seis
+C 0xa7b9 se tocan?
+C 0xa7be si, y el tiro doble no se gasta
+C 0xa7c1 no
+L 0xa7c4 solitarios
+C 0xa7c4 toca sacar otro?
+C 0xa7cc ninguno
+L 0xa7d2 solitarios_uno
+C 0xa7d2 su ficha
+C 0xa7db lo mueve y lo pinta
+C 0xa7e3 ha terminado
+L 0xa7ea solitarios_sig
+L 0xa7ed solitarios_quita
+C 0xa7f4 uno menos
+C 0xa7f8 era el unico
+C 0xa7fa cuantos hay detras en la lista
+C 0xa7fb era el ultimo
+L 0xa7fe solitarios_junta
+C 0xa7fe los de detras, un sitio adelante
+B 0xA817 Saca un solitario si la columna que entra es la suya. Tiene que ser esa justa: la lista va en orden y no se salta ninguno
+L 0xa817 sale_solitario
+C 0xa820 las listas van con 0x35E8 de menos
+C 0xa826 la columna de su salida
+C 0xa82e no es
+C 0xa831 no es
+C 0xa832 el siguiente de la lista
+C 0xa848 el puntero de su ficha
+C 0xa84c tambien con 0x35E8 de menos
+C 0xa85c la lista de los que hay, vacia
+L 0xa85f sale_solitario_hueco
+L 0xa863 sale_solitario_apunta
+C 0xa863 su ficha, al final de la lista
+C 0xa869 uno mas
+D 0xa86e 0xa882 enMarcha Los solitarios en marcha: sitio para diez punteros
+D 0xa882 0xa883 cuantosEnMarcha Cuantos hay
+D 0xa883 0xa887 pSolitarios Por donde van las dos listas de solitarios
+B 0xA887 ===== LAS CAPSULAS ===== Cinco premios, cada uno en su columna de cada fase. Los cinco hacen lo mismo: salen por la derecha, van
+B 0xA887 hacia la izquierda y se van en el borde izquierdo de la ventana. Al salir una, el sitio desde el que se sigue al perder una vida pasa a
+B 0xA887 ser ese, aunque no se coja. Los numeros los cambian 0xAF05 y 0xAF9D en cada fase.
+D 0xa887 0xa88c vida La vida: la columna en la que sale, su Y, su X y si esta a la vista
+L 0xa88c premio_vida
+C 0xa891 ya ha salido
+C 0xa89d no es su columna
+C 0xa8a0 no es su columna
+C 0xa8a7 de una lista a la otra hay 50 bytes
+C 0xa8aa las patrullas que toquen despues
+C 0xa8b4 y los solitarios
+C 0xa8ba los solitarios, 100 bytes mas alla
+C 0xa8bf donde aparecera la nave
+C 0xa8ca sale a esta altura
+C 0xa8cf por la derecha
+L 0xa8d4 premio_vida_mueve
+C 0xa8d7 dos medios caracteres a la izquierda
+C 0xa8dc sigue en la ventana?
+C 0xa8e1 se va
+L 0xa8e7 premio_vida_pinta
+C 0xa8eb la capsula
+C 0xa8f6 cuatro medios caracteres de lado
+C 0xa8fb la nave, cinco
+C 0xa8fd se tocan?
+C 0xa901 suena
+C 0xa904 una vida mas
+D 0xa90d 0xa912 triple El disparo triple: la columna en la que sale, su Y, su X y si esta a la vista
+L 0xa912 premio_triple
+C 0xa917 ya ha salido
+C 0xa923 no es su columna
+C 0xa926 no es su columna
+C 0xa92d 34 columnas antes
+C 0xa935 las patrullas que toquen despues
+C 0xa93f y los solitarios
+C 0xa945 los solitarios, 100 bytes mas alla
+C 0xa94a donde aparecera la nave
+C 0xa955 sale a esta altura
+C 0xa95a por la derecha
+L 0xa95f premio_triple_mueve
+C 0xa962 dos medios caracteres a la izquierda
+C 0xa967 sigue en la ventana?
+C 0xa96c se va
+L 0xa972 premio_triple_pinta
+C 0xa976 la capsula
+C 0xa981 cuatro medios caracteres de lado
+C 0xa986 la nave, cinco
+C 0xa988 se tocan?
+C 0xa98c suena
+C 0xa98f linea 152, columna 13
+C 0xa995 24 lineas de 6 caracteres
+C 0xa998 amarillo
+C 0xa99a cambia el icono
+C 0xa99d el arma, la triple
+D 0xa9a8 0xa9ad doble El disparo doble: la columna en la que sale, su Y, su X y si esta a la vista
+L 0xa9ad premio_doble
+C 0xa9b2 ya ha salido
+C 0xa9be no es su columna
+C 0xa9c1 no es su columna
+C 0xa9c8 40 columnas antes
+C 0xa9d0 las patrullas que toquen despues
+C 0xa9da y los solitarios
+C 0xa9e0 los solitarios, 100 bytes mas alla
+C 0xa9e5 donde aparecera la nave
+C 0xa9f0 sale a esta altura
+C 0xa9f5 por la derecha
+L 0xa9fa premio_doble_mueve
+C 0xa9fd dos medios caracteres a la izquierda
+C 0xaa02 sigue en la ventana?
+C 0xaa07 se va
+L 0xaa0d premio_doble_pinta
+C 0xaa11 la capsula
+C 0xaa1c cuatro medios caracteres de lado
+C 0xaa21 la nave, cinco
+C 0xaa23 se tocan?
+C 0xaa27 suena
+C 0xaa2a linea 152, columna 13
+C 0xaa30 24 lineas de 6 caracteres
+C 0xaa33 amarillo
+C 0xaa35 cambia el icono
+C 0xaa38 el arma, la doble
+D 0xaa43 0xaa48 velocidad La velocidad: la columna en la que sale, su Y, su X y si esta a la vista
+L 0xaa48 premio_velocidad
+C 0xaa4d ya ha salido
+C 0xaa59 no es su columna
+C 0xaa5c no es su columna
+C 0xaa63 34 columnas antes
+C 0xaa6b las patrullas que toquen despues
+C 0xaa75 y los solitarios
+C 0xaa7b los solitarios, 100 bytes mas alla
+C 0xaa80 donde aparecera la nave
+C 0xaa8b sale a esta altura
+C 0xaa90 por la derecha
+L 0xaa95 premio_velocidad_mueve
+C 0xaa98 hacia la izquierda; en la segunda fase la primera instruccion cambia
+C 0xaa9d sigue en la ventana?
+C 0xaaa2 se va
+L 0xaaa8 premio_velocidad_pinta
+C 0xaaac la capsula
+C 0xaab1 escribe en la ROM: no hace nada
+C 0xaabc cuatro medios caracteres de lado
+C 0xaac1 la nave, cinco
+C 0xaac3 se tocan?
+C 0xaac7 suena
+C 0xaaca cinco lineas en vez de tres, dentro de las instrucciones del mando
+C 0xaacf y al bajar
+C 0xaad2 tres medios caracteres en vez de dos
+C 0xaad7 y al retroceder
+C 0xaadf cuadra la Y y la X
+L 0xaae2 premio_velocidad_fin
+B 0xAAE3 Lleva la nave a una X que da resto 2 al dividirla por 3 y a una Y que da resto 4 al dividirla por 5: con los pasos de la velocidad, 3 y
+B 0xAAE3 5, uno de los topes se compara por igualdad y hay que caer en el
+L 0xaae3 cuadra_nave
+C 0xaae6 entre 3
+C 0xaaf0 ya esta
+C 0xaaf6 o una mas y otra vez
+L 0xaafd cuadra_nave_y
+C 0xab00 entre 5
+C 0xab0a ya esta
+C 0xab0e o una mas y otra vez
+D 0xab15 0xab16 giro Que dibujo de la capsula toca
+B 0xAB16 La capsula gira: un dibujo en cada vuelta, 1, 2, 3, 2
+L 0xab16 capsula
+L 0xab28 capsula_1
+L 0xab37 capsula_2
+L 0xab46 capsula_3
+C 0xab46 y vuelta a empezar
+L 0xab4e capsula_pinta
+C 0xab4e BC, donde
+L 0xab52 suena_premio
+C 0xab58 canal C
+C 0xab5d suena
+D 0xab61 0xab66 satelites La columna en la que salen, su Y, su X y en que estado estan
+D 0xab66 0xab73 vuelta La vuelta de los satelites, en direcciones de la palanca: 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7 y 8, con un 0 delante
+F 0xab66 13
+D 0xab73 0xab79 posSatelites La Y y la X de los tres
+D 0xab79 0xab7c pasoSatelites Por donde va cada uno en la vuelta
+L 0xab7c premio_satelites
+C 0xab81 ya los lleva
+C 0xab86 la capsula esta a la vista
+C 0xab92 no es su columna
+C 0xab95 no es su columna
+C 0xab9c 40 columnas antes
+C 0xaba4 las patrullas que toquen despues
+C 0xabae y los solitarios
+C 0xabb4 los solitarios, 100 bytes mas alla
+C 0xabb9 donde aparecera la nave
+C 0xabc4 sale a esta altura
+C 0xabc9 por la derecha
+L 0xabce premio_satelites_mueve
+C 0xabd1 dos medios caracteres a la izquierda
+C 0xabd6 sigue en la ventana?
+C 0xabdb se va
+L 0xabe1 premio_satelites_pinta
+C 0xabe5 la capsula
+C 0xabf0 cuatro medios caracteres de lado
+C 0xabf5 la nave, cinco
+C 0xabf7 se tocan?
+C 0xabfb suena
+C 0xac03 los pone alrededor de la nave
+C 0xac06 y los pinta
+L 0xac09 pone_satelites
+C 0xac14 el primero, 12 lineas mas abajo
+C 0xac1c y un caracter por delante
+C 0xac27 los otros, dando la vuelta: arriba
+C 0xac2c otra vez
+C 0xac31 arriba y derecha
+C 0xac36 derecha
+C 0xac3b el segundo
+C 0xac41 derecha
+C 0xac46 abajo y derecha
+C 0xac4b abajo
+C 0xac50 otra vez
+C 0xac55 el tercero
+C 0xac5b cada uno, cuatro pasos por delante del anterior
+L 0xac6b mueve_satelites
+C 0xac76 B, la direccion que toca
+C 0xac83 se mueve
+C 0xac8c y se pinta
+C 0xac92 el segundo
+C 0xac9f se mueve
+C 0xaca8 y se pinta
+C 0xacae el tercero
+C 0xacbb se mueve
+C 0xacc4 y se pinta
+L 0xacc8 direccion_satelite
+C 0xacc9 la vuelta tiene doce pasos
+C 0xacce y se empieza otra vez en el primero
+L 0xacd0 direccion_satelite_lee
+L 0xacd5 direccion_satelite_busca
+L 0xacda pinta_satelite
+C 0xace1 lo pinta
+B 0xACE9 Como 0xA5C7, con el paso fijo: 6 lineas y 2 medios caracteres
+L 0xace9 mueve_satelite
+C 0xacee hacia arriba
+C 0xacfd hacia abajo
+C 0xad0c derecha
+C 0xad0f izquierda
+L 0xad12 satelite_arriba
+C 0xad14 8: y a la izquierda
+C 0xad19 2: y a la derecha
+C 0xad1d seis lineas
+L 0xad22 satelite_abajo
+C 0xad24 6: y a la izquierda
+C 0xad29 4: y a la derecha
+C 0xad2c seis lineas
+L 0xad31 satelite_izquierda
+C 0xad36 para que no case con ninguna otra direccion
+L 0xad39 satelite_derecha
+C 0xad3d lo mismo
+B 0xAD40 ===== EL GUARDIAN ===== Al final de la primera fase y en medio de la segunda. Hay que darle 18 tiros normales mientras viene. Si
+B 0xAD40 llega al borde izquierdo de la ventana se va y ya no vuelve.
+D 0xad40 0xad46 guardianVar La columna en la que sale, su Y, su X, en que estado esta y los tiros que lleva
+L 0xad46 guardian
+C 0xad4b viene
+C 0xad50 vencido: se va
+C 0xad55 ya se ha ido: la nave se marcha
+C 0xad61 no es su columna
+C 0xad64 no es su columna
+C 0xad6f sale a esta altura
+C 0xad74 por la derecha
+L 0xad79 guardian_viene
+C 0xad7c medio caracter por vuelta
+C 0xad80 sigue en la ventana?
+C 0xad85 se escapa
+L 0xad8b guardian_mira
+C 0xad93 cuatro medios caracteres de lado
+C 0xad98 la nave, cinco
+C 0xad9a se tocan?
+C 0xada0 le han dado?
+C 0xadaa lo pinta
+L 0xadae guardian_mata
+B 0xADB9 Los tiros contra el guardian: solo cuentan los normales
+L 0xadb9 tiros_y_guardian
+C 0xadb9 los seis primeros
+L 0xadc5 tiros_y_guardian_uno
+C 0xadcb libre
+C 0xadd0 los triples no le hacen nada
+C 0xadd5 ni esta clase, que no se usa
+C 0xadda ni esta
+C 0xaddf ni los dobles
+C 0xade3 su Y
+C 0xade5 su X
+C 0xade9 cuatro medios caracteres de lado
+C 0xadee y el guardian, seis
+C 0xadf2 se tocan?
+C 0xadf7 si
+L 0xadfd tiros_y_guardian_salta
+L 0xae02 tiros_y_guardian_sig
+L 0xae0d guardian_dado
+C 0xae10 el tiro se gasta
+C 0xae19 18
+C 0xae1b aun aguanta
+C 0xae1e el fondo se para
+C 0xae21 10
+C 0xae26 sin teclado
+L 0xae2c guardian_se_va
+C 0xae31 y el guardian retrocede
+C 0xae35 hasta salirse
+C 0xae44 lo pinta
+L 0xae48 guardian_fuera
+C 0xae4d en la segunda fase, se sigue
+C 0xae50 en la primera, la nave se marcha
+L 0xae55 nave_se_marcha
+C 0xae58 medio caracter por vuelta
+C 0xae5b ya esta fuera
+L 0xae62 acaba_fase1
+B 0xAE62 ===== EL FINAL DE LA PRIMERA FASE ===== La clave de la segunda, en dos lineas. LABERINTOH se escribe al reves
+C 0xae65 104 x 29 bytes
+C 0xae68 la ventana, vacia
+C 0xae79 fila 6
+C 0xae7e columna 6
+D 0xae86 0xae9b t_clave1 LA CLAVE DE ACCESO A
+L 0xae9b acaba_fase1_2
+C 0xae9b fila 8
+C 0xaea0 columna 6
+D 0xaea8 0xaebd t_clave2 HOTNIREBAL ES-26719-
+L 0xaebd acaba_fase1_espera
+C 0xaec2 255 pausas
+C 0xaec7 el jr de 0xD7DC, como estaba
+C 0xaecc espera una tecla
+C 0xaecf y otra
+C 0xaed2 al menu
+B 0xAED5 Vencido el guardian de la segunda fase. Lo que se cambia aqui es el sitio de volver: la columna 0x2204
+L 0xaed5 sigue_fase2
+C 0xaed5 las patrullas que toquen despues
+C 0xaee1 y los solitarios
+C 0xaef3 la vuelta de siempre
+C 0xaf01 y desde aqui, con estrellas
+B 0xAF05 ===== LOS NUMEROS DE CADA FASE ===== Las columnas de los premios y las listas desde las que se sigue, escritos dentro de sus rutinas.
+B 0xAF05 Los de la primera ya estan puestos en la cinta; por eso no se puede volver a ella sin cargarlo todo.
+L 0xaf05 numeros_fase2
+C 0xaf06 un nop donde habia un dec a: la capsula de velocidad va a la mitad de paso
+C 0xaf09 la nave empieza a esta altura
+C 0xaf0e la vida: patrullas
+C 0xaf14 y solitarios
+C 0xaf1a y su columna
+C 0xaf20 el disparo triple: patrullas
+C 0xaf26 y solitarios
+C 0xaf2c y su columna
+C 0xaf32 donde aparecera la nave
+C 0xaf37 y a que altura
+C 0xaf3c y la capsula
+C 0xaf3f el disparo doble: patrullas
+C 0xaf45 y solitarios
+C 0xaf4b y su columna
+C 0xaf51 la velocidad: patrullas
+C 0xaf57 y solitarios
+C 0xaf5d y su columna
+C 0xaf63 donde aparecera la nave: Y
+C 0xaf68 X
+C 0xaf6d la altura de la capsula de velocidad
+C 0xaf72 donde aparecera la nave tras la vida
+C 0xaf75 los satelites: patrullas
+C 0xaf7b y solitarios
+C 0xaf81 y su columna
+C 0xaf87 la altura de la capsula de la vida
+C 0xaf8c segunda fase
+C 0xaf91 la columna del guardian
+C 0xaf97 la ventana, amarilla
+L 0xaf9d numeros_fase3
+C 0xaf9e el guardian, en una columna que no existe
+C 0xafa1 el dec a, otra vez en su sitio
+C 0xafa6 la nave empieza a esta altura
+C 0xafab la vida: patrullas
+C 0xafb1 y solitarios
+C 0xafb7 y su columna
+C 0xafbd el disparo triple: patrullas
+C 0xafc3 y solitarios
+C 0xafc9 y su columna
+C 0xafcf donde aparecera la nave
+C 0xafd4 y a que altura
+C 0xafd9 y la capsula
+C 0xafdc el disparo doble: patrullas
+C 0xafe2 y solitarios
+C 0xafe8 y su columna
+C 0xafee donde aparecera la nave: Y
+C 0xaff3 X
+C 0xaff8 la velocidad: patrullas
+C 0xaffe y solitarios
+C 0xb004 y su columna
+C 0xb00a donde aparecera la nave: Y
+C 0xb00f X
+C 0xb014 la altura de la capsula
+C 0xb017 los satelites: patrullas
+C 0xb01d y solitarios
+C 0xb023 y su columna
+C 0xb029 la altura del disparo doble
+C 0xb02e donde aparecera la nave tras la vida
+C 0xb031 tercera fase
+C 0xb036 la ventana, blanca
+D 0xb03c 0xb03d sinLector_b03c La escriben cinco rutinas y no la mira nadie
+D 0xb03d 0xb03f puntos Los puntos, entre diez
+B 0xB03F ===== LOS PUNTOS ===== Cincuenta por enemigo; en el marcador, el 0 del final es fijo
+L 0xb03f suma_puntos
+L 0xb044 suma_puntos_uno
+C 0xb042 cinco
+L 0xb04f pinta_puntos
+C 0xb04f fila 21
+C 0xb054 columna 2
+C 0xb059 con los ceros de delante
+B 0xB065 ===== LA ENTRADA EN SANMULOC ===== En la columna 0x2334 de la primera fase la nave va sola hasta salirse: 120.000 puntos y pantalla nueva
+L 0xb065 entra_en_sanmuloc
+C 0xb06a solo en la primera fase
+C 0xb071 no es esta columna
+C 0xb075 ni esta
+C 0xb076 el fondo, quieto
+C 0xb083 12.000, que con el 0 del marcador son 120.000
+L 0xb08d sanmuloc_centra
+C 0xb094 la nave
+C 0xb097 a la pantalla
+C 0xb09a y quitada
+C 0xb0a0 hasta la linea 0x78
+C 0xb0a5 subiendo
+C 0xb0af justo
+L 0xb0b7 sanmuloc_baja
+C 0xb0b7 o bajando
+L 0xb0c6 sanmuloc_avanza
+C 0xb0cd la nave
+C 0xb0d0 a la pantalla
+C 0xb0d3 y quitada
+C 0xb0d6 una pausa
+C 0xb0de hasta la columna 0x69
+C 0xb0e3 cuatro medios caracteres
+L 0xb0eb sanmuloc_cae
+C 0xb0f2 la nave
+C 0xb0f5 a la pantalla
+C 0xb0f8 y quitada
+C 0xb0fe y baja hasta salirse
+C 0xb103 cuatro lineas
+L 0xb10b sanmuloc_texto
+C 0xb10e 104 x 29 bytes
+C 0xb111 la ventana, vacia
+C 0xb124 un ret: letras sin color propio
+C 0xb129 fila 8
+C 0xb12e columna 5
+D 0xb136 0xb14e t_sanmuloc HAS ENTRADO EN SANMULOC
+L 0xb14e sanmuloc_sigue
+C 0xb14e como estaba
+C 0xb153 la nave, a la izquierda
+C 0xb15d 57 pasos de fondo
+C 0xb15f desde la columna 0x2335
+L 0xb16e sanmuloc_fondo
+C 0xb16f llena el bufer
+C 0xb17d los satelites, con la nave
+L 0xb180 sanmuloc_listas
+C 0xb180 desde aqui se sigue si se pierde una vida
+C 0xb1a2 ningun solitario
+C 0xb1a5 espera una tecla
+B 0xB1A9 ===== EL FONDO ===== Corre la ventana entera cuatro puntos a la izquierda: rld pasa medio byte de cada uno al de al lado. 104 lineas de
+B 0xB1A9 29 bytes, sin bucle por linea
+L 0xb1a9 corre_ventana
+C 0xb1a9 desde el final hacia atras
+C 0xb1ac 104 lineas
+L 0xb1ae corre_linea
+C 0xb1ae las 29 veces, una detras de otra
+D 0xb208 0xb20a pColumna29 Por donde va en la columna 29 de la ventana
+D 0xb20a 0xb20d ceros_b20a Ceros
+D 0xb20d 0xb20f pFicha Por donde va en la columna de fichas
+B 0xB20F Una de cada dos veces solo corre; la otra, antes, pone en la columna 29 las 13 fichas de la columna siguiente
+L 0xb20f fondo
+C 0xb216 toca columna nueva
+L 0xb21c columna_nueva
+C 0xb21f el recorrido, con 0x3780 de menos
+C 0xb224 que columna es
+C 0xb226 y para la proxima
+C 0xb22d la 0, sin cuentas
+L 0xb236 columna_nueva_busca
+C 0xb236 13 fichas cada una
+L 0xb23c columna_nueva_suma
+L 0xb23f columna_nueva_pinta
+C 0xb242 13 fichas
+L 0xb24a columna_ficha
+C 0xb24d que ficha
+C 0xb253 DE, su dibujo
+C 0xb257 ocho lineas
+L 0xb259 columna_ficha_linea
+C 0xb263 a la linea de abajo
+C 0xb26d el noveno byte es su color y se salta
+C 0xb272 dos medios caracteres hasta la proxima
+B 0xB27A El dibujo de la ficha A, en DE: se busca sumando nueve A veces
+L 0xb27a busca_ficha
+L 0xb286 busca_ficha_suma
+D 0xb28e 0xb290 posCartel El cartel: Y y X
+D 0xb290 0xb291 estadoCartel 10 mientras cruza. La tercera fase deja 0x64
+B 0xB291 El cartel de la flecha: cruza la segunda fase al acabar el vacio. No se toca con nada; al salirse, el sitio desde el que se sigue pasa
+B 0xB291 a ser este
+L 0xb291 cruza_cartel
+C 0xb296 solo en la segunda fase
+C 0xb29c ya esta cruzando
+C 0xb2a7 no es su columna
+C 0xb2aa ni esta
+C 0xb2b0 su altura
+C 0xb2b5 entra por la derecha
+L 0xb2ba cartel_mueve
+C 0xb2bd medio caracter: va con el fondo
+C 0xb2c3 no ha salido
+C 0xb2cb las patrullas que toquen despues
+C 0xb2d7 y los solitarios
+L 0xb2ea cartel_pinta
+C 0xb2f1 lo pinta
+B 0xB2F5 ===== EL FINAL DE LA SEGUNDA FASE ===== En la columna 0x2440. No hay guardian: basta con llegar
+L 0xb2f5 acaba_fase2
+C 0xb2fa solo en la segunda fase
+C 0xb303 no es esta columna
+C 0xb306 ni esta
+C 0xb30a 104 x 29 bytes
+C 0xb30d la ventana, vacia
+C 0xb316 fila 6
+C 0xb31b columna 2
+D 0xb323 0xb340 t_ultima HAS LLEGADO A LA ULTIMA FASE
+L 0xb340 acaba_fase2_2
+C 0xb340 fila 8
+C 0xb345 columna 2
+D 0xb34d 0xb36a t_clave3 LA CLAVE DE ACCESO ES-16640-
+L 0xb36a acaba_fase2_espera
+C 0xb36a 250 pausas
+C 0xb36f espera una tecla
+C 0xb372 y otra
+C 0xb375 al menu
+D 0xb378 0xb37d finalPunteros Por donde van los dos recorridos del final y los pasos que faltan
+B 0xB37D ===== EL FINAL DEL JUEGO ===== En la columna 0x2484 de la tercera fase
+L 0xb37d acaba_fase3
+C 0xb382 solo en la tercera fase
+C 0xb38b no es esta columna
+C 0xb38e ni esta
+C 0xb39b 61 pasos
+L 0xb3a0 final_paso
+C 0xb3a0 los dos dibujos
+C 0xb3a3 a la pantalla
+C 0xb3a6 y quitados
+C 0xb3b0 fin
+L 0xb3b6 final_dibujos
+C 0xb3ba su X
+C 0xb3bd su Y
+C 0xb3c3 la pareja siguiente
+C 0xb3cb lo pinta
+C 0xb3d2 su X
+C 0xb3d5 su Y
+C 0xb3d8 la pareja siguiente
+C 0xb3e3 lo pinta
+C 0xb3e6 una pausa
+L 0xb3ec final_textos
+C 0xb3ec 20 pausas
+C 0xb3f4 104 x 29 bytes
+C 0xb3f7 la ventana, vacia
+C 0xb3fd fila 5
+C 0xb402 columna 3
+D 0xb40a 0xb425 t_final1 HAS DEMOSTRADO QUE ERES EL
+L 0xb425 final_textos_2
+C 0xb425 fila 7
+C 0xb42a columna 3
+D 0xb432 0xb44d t_final2 MEJOR PERO ESTO NO A HECHO
+L 0xb44d final_textos_3
+C 0xb44d fila 9
+C 0xb452 columna 3
+D 0xb45a 0xb474 t_final3 MAS QUE EMPEZAR TE ESPERO
+L 0xb474 final_espera
+C 0xb474 250 pausas
+C 0xb479 espera una tecla
+C 0xb47c y otra
+C 0xb47f al menu
+D 0xb482 0xb48e pCuadro Punteros y cuentas para pintar el cuadro
+B 0xB48E ===== EL CUADRO ===== La pantalla del juego, 32 columnas de 24 fichas de nueve bytes. La ventana son fichas 0, y su color es el de esa ficha
+L 0xb48e pinta_cuadro
+C 0xb48e los colores
+C 0xb497 los patrones
+C 0xb4a6 32 columnas
+L 0xb4ab cuadro_columna
+C 0xb4ab de 24 filas
+L 0xb4b0 cuadro_ficha
+C 0xb4b3 que ficha
+C 0xb4b8 DE, su dibujo
+C 0xb4bb la pinta
+C 0xb4c1 una fila mas abajo
+C 0xb4d3 acaba la columna
+L 0xb4dc cuadro_columna_sig
+C 0xb4df ocho bytes: la columna siguiente
+C 0xb4f7 acaba
+L 0xb4fe ficha_de_cuadro
+C 0xb507 nueve bytes por ficha
+L 0xb50a ficha_de_cuadro_suma
+L 0xb512 pinta_ficha
+C 0xb512 siete lineas, y antes una
+C 0xb51e VPOKE
+L 0xb522 pinta_ficha_linea
+C 0xb522 con la direccion ya puesta
+C 0xb52a las otras siete
+C 0xb534 el color
+C 0xb535 cambiado
+L 0xb53e pinta_ficha_color
+C 0xb545 el mismo en las ocho lineas
+B 0xB54B Pasa el color de la ficha, un numero de 0 a 7, a uno del MSX. Lo que no sea 1, 4, 6 o 7 se queda como esta
+L 0xb54b cambia_color
+L 0xb560 color_4
+C 0xb560 verde sobre negro
+L 0xb563 color_6
+C 0xb563 amarillo sobre negro
+L 0xb566 color_7
+C 0xb566 blanco sobre negro
+L 0xb569 color_1
+C 0xb569 tambien amarillo
+B 0xB56C ===== CHOQUES CON EL FONDO ===== Que ficha hay en la X de D y la Y de E. Fuera de la ventana, la 0
+L 0xb56c ficha_en
+C 0xb56f a la derecha de la ventana
+C 0xb575 a la izquierda
+C 0xb57b por debajo
+C 0xb581 por encima
+C 0xb588 de medios caracteres a columnas
+C 0xb58d D, la columna
+C 0xb592 de lineas a filas
+C 0xb597 E, la fila
+C 0xb59a 29 menos la columna: lo que falta hasta la que entra
+C 0xb5a4 el recorrido
+C 0xb5ab que columna de fichas
+C 0xb5af la 0 esta vacia
+C 0xb5b3 13 fichas cada una
+L 0xb5b9 ficha_en_suma
+C 0xb5c1 la ficha
+L 0xb5c3 ficha_en_ninguna
+L 0xb5c6 mata
+C 0xb5c6 la ficha
+C 0xb5cb la 0 no hace nada
+L 0xb5d6 mata_mira
+C 0xb5d8 es de las que matan
+L 0xb5de mata_no
+L 0xb5e1 mata_si
+L 0xb5e4 para_o_mata
+C 0xb5e4 la ficha
+L 0xb5ef para_mira
+C 0xb5f1 es de las que paran
+L 0xb5fe para_o_mata_mira
+C 0xb600 es de las que matan
+L 0xb609 para_si
+C 0xb609 1: para
+L 0xb60c para_mata
+C 0xb60c 2: mata
+B 0xB60F Mira A fichas hacia abajo, en una X que esta B medios caracteres a la derecha de D (o dos a la izquierda, con 0xFF). A = 1 si alguna mata
+L 0xb60f choca_de_lado
+C 0xb613 a la izquierda
+L 0xb61e choca_de_lado_izq
+L 0xb620 choca_de_lado_mira
+C 0xb621 mata?
+C 0xb627 si
+C 0xb633 una ficha mas abajo
+L 0xb639 choca_nada
+B 0xB63C Mira A medios caracteres hacia la derecha, a la altura E + B. A = 1 si alguna para, 2 si alguna mata
+L 0xb63c choca_de_alto
+L 0xb642 choca_de_alto_mira
+C 0xb643 para o mata?
+C 0xb649 si
+C 0xb655 medio caracter mas alla
+D 0xb65b 0xb65d pilaCinta La pila, para salir de un error de cinta
+B 0xB65D ===== LA CINTA =====
+L 0xb65d carga_en_88b8
+C 0xb65d cargaria la primera fase en 0x88B8, donde dice su cabecera; ahora ahi esta el juego y nadie llama aqui
+C 0xb663 de la cinta
+B 0xB667 Lee un BIN de la cinta y lo deja en DE, sin mirar la direccion que trae. Del nombre solo mira la primera letra (0xB697). Devuelve DE = 0 si va bien
+L 0xb667 carga
+C 0xb66b busca la cabecera
+C 0xb66e y salta las direcciones; HL, cuantos bytes
+L 0xb671 carga_byte
+C 0xb671 un byte
+C 0xb674 a su sitio
+C 0xb67b TAPIOF: para la cinta
+C 0xb67e sin error
+L 0xb682 busca_cabecera
+C 0xb682 0xD0: las cabeceras de un BIN empiezan con diez
+L 0xb684 busca_cabecera_tono
+C 0xb684 TAPION: espera un tono
+C 0xb687 diez
+L 0xb689 busca_cabecera_byte
+C 0xb689 un byte
+C 0xb68d no es una cabecera de BIN: a por el siguiente tono
+C 0xb691 seis letras
+C 0xb693 la primera
+C 0xb696 A, b o c; la escriben 0x9C4A, 0xBAA7 y 0xBAFB
+C 0xb698 es otro fichero: error
+L 0xb69b salta_nombre
+C 0xb69b las otras cinco
+C 0xb6a0 TAPIOF
+L 0xb6a4 salta_direcciones
+C 0xb6a4 TAPION: el tono de los datos
+C 0xb6a7 HL, hasta donde hay que llenar
+C 0xb6a8 principio, final y arranque
+L 0xb6aa lee_direccion
+C 0xb6aa el byte bajo
+C 0xb6ae y el alto
+C 0xb6b5 se tiran las tres
+C 0xb6ba menos donde empieza
+C 0xb6bc HL, los bytes
+L 0xb6be tapion
+C 0xb6c1 TAPION
+L 0xb6c6 tapin
+C 0xb6c9 TAPIN
+L 0xb6cc tapin_error
+C 0xb6cc carry: fallo de lectura
+L 0xb6d2 error_de_cinta
+C 0xb6d2 TAPIOF
+C 0xb6d5 la pila de cuando empezo
+C 0xb6d9 DE distinto de 0: ha fallado
+D 0xb6dd 0xb6df posInicial Donde aparece la nave: Y y X
+D 0xb6df 0xb6ea variables_b6df Variables: sin estrellas, teclado y enemigos parados, la fase y la flecha del menu
+B 0xB6EA ===== EL MENU =====
+L 0xb6ea borra_pantalla
+C 0xb6eb la de la biblioteca
+L 0xb6f0 pinta_flecha
+C 0xb6f0 columna 9
+C 0xb6f2 a la altura de la opcion elegida
+C 0xb6f6 un dibujo de dentro de la ROM del MSX
+C 0xb6f9 8 lineas de un caracter
+C 0xb6fc celeste
+C 0xb6fe lo pinta
+B 0xB702 Pinta un dibujo sin mascara en la pantalla: L, la linea; H, la columna; DE, el dibujo; C, las lineas; B, los caracteres; A, el color
+L 0xb702 pinta_trozo
+C 0xb707 el color que habia
+C 0xb70a 0xD098: la linea
+C 0xb70d la columna
+C 0xb710 0xD09A: el dibujo
+C 0xb718 0xD0A0: las lineas
+C 0xb71e 0xD0A2: los caracteres
+C 0xb725 el color
+C 0xb729 lo pinta la biblioteca
+C 0xb72d y el color de antes
+L 0xb732 opciones
+C 0xb732 cinco vidas
+C 0xb737 fila 5, columna 6
+C 0xb73d el texto
+D 0xb740 0xb74e t_teclado 1-TECLADO
+L 0xb74e opciones_2
+C 0xb74e la partida empezara de cero
+C 0xb753 fila 7, columna 6
+D 0xb75c 0xb76b t_joystick 2-JOYSTICK
+L 0xb76b opciones_3
+C 0xb76b fila 9, columna 10
+D 0xb774 0xb77e t_empezar 3-EMPEZAR
+L 0xb77e opciones_4
+C 0xb77e fila 11, columna 10
+D 0xb787 0xb794 t_pasar 4-PASAR FASE
+L 0xb794 opciones_autor
+C 0xb794 fila 17, columna 3
+D 0xb79d 0xb7b7 t_programa PROGRAMA POR ANTONIO RUIZ
+L 0xb7b7 opciones_graficos
+C 0xb7b7 fila 19, columna 2
+D 0xb7c0 0xb7dd t_graficos GRAFICOS POR ROBERTO HERRERA
+L 0xb7dd opciones_copyright
+C 0xb7dd fila 23, columna 5
+D 0xb7e6 0xb7fd t_copyright COPYRIGHT DINAMIC.1988
+L 0xb7fd opciones_velocidad
+C 0xb7fd la nave, a su paso normal: 3 lineas
+C 0xb805 y 2 medios caracteres. Es el unico sitio donde se quita la velocidad
+L 0xb80e menu
+C 0xb80e borra
+C 0xb811 las opciones y las vidas
+C 0xb814 la flecha
+C 0xb817 la cancion
+C 0xb81d suena
+C 0xb820 linea 0, columna 0
+C 0xb826 24 lineas de 6 caracteres
+C 0xb829 azul
+C 0xb82b el logotipo, arriba a la izquierda
+C 0xb82e columna 26
+C 0xb834 24 lineas de 6 caracteres
+C 0xb837 azul
+C 0xb839 y arriba a la derecha
+C 0xb83c linea 1, columna 7
+C 0xb842 24 lineas de 18 caracteres
+C 0xb845 rojo
+C 0xb847 el rotulo
+C 0xb84a el jr de 0xD7DC, como estaba
+L 0xb84f menu_espera
+C 0xb84f una pausa
+L 0xb854 menu_mira
+C 0xb854 la tecla 1
+C 0xb859 elegir teclas
+C 0xb85c partida nueva cuando se empiece
+C 0xb861 la tecla 2
+C 0xb866 joystick
+C 0xb869 la tecla 3
+C 0xb86e a jugar
+C 0xb86f la tecla 4
+C 0xb874 la clave
+L 0xb87a elige_teclas
+B 0xB87A Pide las siete teclas, una a una, y las escribe dentro de las instrucciones de 0xA118. No mira si se repiten
+C 0xb87a fila 14, columna 11
+D 0xb883 0xb88a t_arriba ARRIBA
+L 0xb88a elige_arriba
+C 0xb88a para que se suelte la tecla de antes
+L 0xb88f elige_arriba_espera
+C 0xb88f dos nop, y se vuelve a mirar
+C 0xb896 ninguna
+C 0xb899 arriba
+C 0xb89c una pausa
+C 0xb8a1 fila 14, columna 11
+D 0xb8aa 0xb8b1 t_abajo ABAJO
+L 0xb8b1 elige_abajo_espera
+C 0xb8b7 ninguna
+C 0xb8ba abajo
+C 0xb8bd una pausa
+C 0xb8c2 fila 14, columna 11
+D 0xb8cb 0xb8d3 t_derecha DERECHA
+L 0xb8d3 elige_derecha_espera
+C 0xb8d9 ninguna
+C 0xb8dc derecha
+C 0xb8df una pausa
+C 0xb8e4 fila 14, columna 11
+D 0xb8ed 0xb8f7 t_izquierda IZQUIERDA
+L 0xb8f7 elige_izquierda_espera
+C 0xb8fd ninguna
+C 0xb900 izquierda
+C 0xb903 una pausa
+C 0xb908 fila 14, columna 11
+D 0xb911 0xb91b t_disparo DISPARO
+L 0xb91b elige_disparo_espera
+C 0xb921 ninguna
+C 0xb924 disparo
+C 0xb927 y para salir de la pausa
+C 0xb92a una pausa
+C 0xb92f fila 14, columna 11
+D 0xb938 0xb942 t_pausa PAUSA
+L 0xb942 elige_pausa_espera
+C 0xb948 ninguna
+C 0xb94b pausa
+C 0xb94e una pausa
+C 0xb953 fila 14, columna 11
+D 0xb95c 0xb964 t_abortar ABORTAR
+L 0xb964 elige_abortar_espera
+C 0xb96a ninguna
+C 0xb96d abortar
+C 0xb970 una pausa
+C 0xb975 fila 14, columna 11
+D 0xb97e 0xb989 t_blancos Diez espacios, para borrar el rotulo
+L 0xb989 elige_fin
+C 0xb989 las opciones, enteras
+C 0xb98c la flecha, en la primera
+C 0xb991 la pinta
+L 0xb9a1 elige_joystick
+B 0xB9A1 Las teclas 0x48-0x4F son la palanca del primer mando: la biblioteca la lee como si fuera otra fila del teclado
+C 0xb9a1 palanca arriba
+C 0xb9a6 abajo
+C 0xb9ab derecha
+C 0xb9b0 izquierda
+C 0xb9b5 el boton
+C 0xb9ba y para salir de la pausa
+C 0xb9bd SHIFT: pausa
+C 0xb9c2 CTRL: abortar
+C 0xb9cc ya estaba
+C 0xb9d2 las opciones, para borrar la flecha
+C 0xb9d5 la flecha, en la segunda
+C 0xb9da la pinta
+D 0xb9e5 0xb9e6 vidas Las vidas
+B 0xB9E6 ===== LAS VIDAS ===== Una menos; con 0, el final de la partida
+L 0xb9e6 quita_vida
+C 0xb9ef quedan
+C 0xb9f2 el 0, al marcador
+L 0xb9f8 pon_vida
+L 0xb9ff pinta_vidas
+C 0xb9ff fila 21, columna 27
+C 0xba05 sin ceros de delante
+B 0xBA11 ===== LA CLAVE ===== Se teclea un numero de hasta cinco cifras y se compara como dos bytes: vale tambien el que tenga los dos bytes iguales
+B 0xBA11 sumandole 65536, o en negativo
+L 0xba11 pide_clave
+C 0xba11 fila 13, columna 0
+C 0xba17 sin efecto: la cambia el INPUT al acabar
+D 0xba1f 0xba3b t_codigo INTRODUCE CODIGO DE ACCESO
+L 0xba3b lee_clave
+C 0xba3b INPUT de un numero, de la biblioteca
+C 0xba3f fila 13, columna 0
+C 0xba45 borra el texto
+D 0xba48 0xba6b t_blancos2 34 espacios
+L 0xba6b mira_clave
+C 0xba6c un sitio de la zona del INPUT, a 0
+C 0xba71 26719: la segunda fase
+C 0xba7e buena
+L 0xba81 pulsa_play
+C 0xba82 calla la musica
+C 0xba85 fila 13, columna 5
+D 0xba8e 0xba99 t_play PULSA PLAY
+L 0xba99 lee_fase
+C 0xba99 donde estaba la fase anterior
+C 0xba9f de la cinta
+L 0xbaa5 carga_fase2
+C 0xbaa5 la b, el nombre del fichero
+C 0xbaaa pide la cinta y lo lee
+C 0xbab0 ha fallado
+C 0xbab6 ha fallado
+L 0xbabc carga_fase2_mal
+C 0xbabc lo dice, y otra vez
+L 0xbac2 fase2_lista
+C 0xbac2 los numeros de esta fase
+C 0xbac5 borra el texto
+C 0xbac8 sigue la musica
+C 0xbacb y al menu: hay que elegir empezar
+L 0xbace se_acabo
+C 0xbace tira la vuelta
+C 0xbacf fila 7
+C 0xbad4 columna 11
+D 0xbadc 0xbae6 t_gameover GAME OVER
+L 0xbae6 se_acabo_espera
+C 0xbae6 espera una tecla
+L 0xbaec mira_clave3
+C 0xbaec 16640: la tercera fase
+C 0xbaf1 no es ninguna de las dos: al menu
+L 0xbaf9 carga_fase3
+C 0xbaf9 la c, el nombre del fichero
+C 0xbafe pide la cinta y lo lee
+C 0xbb04 ha fallado
+C 0xbb0a ha fallado
+L 0xbb10 carga_fase3_mal
+C 0xbb10 lo dice, y otra vez
+L 0xbb16 fase3_lista
+C 0xbb16 los numeros de esta fase
+C 0xbb19 borra el texto
+C 0xbb1c el cartel de la flecha, fuera
+C 0xbb21 sigue la musica
+L 0xbb27 dice_error
+C 0xbb27 fila 13, columna 5
+D 0xbb30 0xbb3f t_error ERROR DE CARGA
+L 0xbb3f dice_error_espera
+C 0xbb3f 255 pausas
+C 0xbb44 y lo borra
+L 0xbb48 borra_error
+C 0xbb48 fila 13, columna 5
+D 0xbb51 0xbb62 t_blancos3 16 espacios
+L 0xbb62 borra_error_fin
+D 0xbb63 0xbb80 resto_bb63 Notas de un efecto que no se usa
+B 0xBB80 ===== LOS EFECTOS ===== Tres canales, un efecto en cada uno. Cada nota son dos bytes: volumen (bits 4-7), solo tono (bit 2) y tono; 0xFF acaba
+L 0xbb80 v_efecto
+L 0xbb82 v_calla_efectos
+L 0xbb84 v_prepara_efectos
+C 0xbb80 0xD098, el canal; 0xD09A, el efecto
+C 0xbb82 quitar la rutina de la interrupcion: no lo pide nadie
+C 0xbb84 callar los tres canales y ponerla
+D 0xbb86 0xbb89 varEfectos Si espera, los cuadros de cada nota y el registro 7 del PSG
+L 0xbb89 prepara_efectos
+C 0xbb8b los tres canales, libres
+C 0xbb94 tonos si, ruidos no
+C 0xbb99 la rutina de la interrupcion
+L 0xbb9c pon_efectos
+C 0xbb9d en el call de la interrupcion
+C 0xbba0 registro 7
+C 0xbba4 al PSG
+C 0xbba7 registro 6, el ruido
+C 0xbbab al PSG
+L 0xbbb0 calla_efectos
+C 0xbbb0 un ret: nada
+L 0xbbb5 pide_efecto
+C 0xbbba canal B
+C 0xbbbc canal A
+C 0xbbbe canal C
+L 0xbbc4 pide_canal_a
+L 0xbbca pide_canal_b
+L 0xbbce pide_mira
+C 0xbbd2 no hay que esperar: pisa al que suene
+C 0xbbd4 suena algo?
+C 0xbbd7 si
+L 0xbbd8 pide_pone
+C 0xbbdc en marcha
+C 0xbbe0 ya
+C 0xbbe4 sus notas
+L 0xbbec abre_psg
+C 0xbbec GICINI
+L 0xbbf1 calla_canal
+C 0xbbf1 nadie llega aqui
+L 0xbbf6 suena_algo
+L 0xbbff toca_efectos
+B 0xBBFF Entra en cada cuadro por la interrupcion
+L 0xbc05 toca_canal
+C 0xbc0a libre
+C 0xbc10 nota nueva
+C 0xbc12 la de antes, un cuadro mas
+L 0xbc17 toca_nota
+C 0xbc23 volumen, ruido y tono
+C 0xbc26 no ha acabado
+C 0xbc28 canal libre
+C 0xbc2f tono si, ruido no
+C 0xbc36 registro 7
+C 0xbc38 al PSG
+C 0xbc3b volumen 0
+L 0xbc3f toca_nota_mezcla
+C 0xbc43 bit 2: con ruido o con tono
+C 0xbc47 con ruido
+L 0xbc4c toca_nota_tono
+L 0xbc4f toca_nota_pone
+C 0xbc53 registro 7
+C 0xbc55 al PSG
+C 0xbc59 el byte bajo del tono
+C 0xbc61 su registro
+C 0xbc65 al PSG
+C 0xbc69 los dos bits altos
+C 0xbc6e al PSG
+C 0xbc72 y el volumen
+L 0xbc7a toca_volumen
+L 0xbc7d toca_canal_sig
+C 0xbc7d ocho bytes por canal
+L 0xbc86 pone_volumen
+C 0xbc86 el registro del volumen del canal
+L 0xbc89 escribe_psg
+C 0xbc8a WRTPSG
+D 0xbc8f 0xbca7 canales Los tres canales: en marcha, cuadros, puntero de notas, las dos mascaras del registro 7, registro del tono y del volumen
+F 0xbc8f 8
+D 0xbca7 0xbcac resto_bca7 Cinco bytes sin uso conocido
+B 0xBCAC ===== LA MUSICA ===== Solo en el menu. Tres canales; cada nota, cuadros y tono, con una envolvente de 30 volumenes
+L 0xbcac v_para_musica
+L 0xbcae v_musica
+L 0xbcb0 v_sigue_musica
+L 0xbcb2 v_efecto_con_musica
+C 0xbcac callar
+C 0xbcae empezar la cancion de 0xD098
+C 0xbcb0 seguir por donde iba
+C 0xbcb2 un efecto en el canal B sin parar la musica: no lo pide nadie
+D 0xbcb4 0xbcb7 varMusica No repetir, ritmo de los efectos y si se pisan
+L 0xbcb7 musica
+C 0xbcb7 la lista de la cancion
+C 0xbcbb para volver al final
+L 0xbcbe musica_lista
+L 0xbcc1 musica_trozo
+C 0xbcc4 los tres canales
+C 0xbcc8 tres
+L 0xbcca musica_canal
+C 0xbcca volumen al principio
+C 0xbcce nota nueva ya
+C 0xbcd2 las notas de este canal
+C 0xbcd8 0xFFFF: se acabo la lista
+C 0xbcdf hay que parar?
+C 0xbce5 si
+C 0xbce7 no: otra vez desde el principio
+L 0xbcec musica_canal_pone
+C 0xbcf2 ocho bytes por canal
+C 0xbcf9 y la envolvente
+C 0xbd04 30 volumenes
+C 0xbd07 se copian
+L 0xbd09 sigue_musica
+L 0xbd0c pon_musica
+C 0xbd0d registro 7
+C 0xbd0f tonos si, ruidos no
+C 0xbd11 al PSG
+C 0xbd18 en el call de la interrupcion
+L 0xbd1d para_musica
+C 0xbd1d solo los efectos que van con la musica
+L 0xbd22 efecto_con_musica
+C 0xbd27 el canal B de la cancion esta en uso
+C 0xbd2c no hay otro
+C 0xbd32 hay otro, y no se pisa
+L 0xbd33 efecto_con_musica_pone
+C 0xbd3a en marcha y sin espera
+C 0xbd40 registro 9
+C 0xbd44 al PSG
+C 0xbd47 registro 6
+C 0xbd4b al PSG
+L 0xbd50 musica_ei
+L 0xbd53 musica_ei_2
+C 0xbd50 GICINI
+C 0xbd53 mientras se cambia de trozo dentro de la interrupcion, este ei pasa a ser un nop (0xBD8C)
+L 0xbd55 calla_b
+C 0xbd55 nadie llega aqui
+L 0xbd5a toca_musica
+B 0xBD5A Entra en cada cuadro por la interrupcion, en el menu
+L 0xbd60 toca_musica_canal
+C 0xbd61 sus notas
+C 0xbd69 este canal no toca
+C 0xbd6f nota nueva
+C 0xbd71 la de antes, un cuadro mas
+L 0xbd76 toca_musica_nota
+C 0xbd76 los cuadros que dura
+C 0xbd7b la envolvente, desde el principio
+C 0xbd80 su registro
+C 0xbd83 el tono
+C 0xbd89 sigue la nota
+C 0xbd8b 0xFF: el trozo siguiente de los tres canales
+C 0xbd92 y el ei, como estaba
+L 0xbd9a toca_musica_apunta
+L 0xbda0 toca_musica_envolvente
+C 0xbda3 la envolvente se queda en el decimo volumen
+L 0xbdaa toca_musica_volumen
+C 0xbdaa el volumen que toca
+L 0xbdad toca_musica_sig
+C 0xbdad ocho bytes por canal
+L 0xbdb5 toca_efecto_solo
+C 0xbdb9 no hay ninguno
+C 0xbdbe nota nueva
+C 0xbdc4 la de antes, un cuadro mas
+L 0xbdc5 efecto_solo_nota
+C 0xbdd1 no ha acabado
+C 0xbdd7 volumen 0
+L 0xbddb efecto_solo_mezcla
+C 0xbddc bit 2: con ruido o con tono
+C 0xbde0 con ruido
+L 0xbde4 efecto_solo_tono
+L 0xbde6 efecto_solo_pone
+C 0xbde6 registro 7
+C 0xbde8 al PSG
+C 0xbdec el tono
+C 0xbdf1 registro 2
+C 0xbdf4 al PSG
+C 0xbdf8 los dos bits altos
+C 0xbdfd al PSG
+C 0xbe01 y el volumen
+L 0xbe09 volumen_b
+C 0xbe09 registro 9
+L 0xbe0d escribe_tono
+C 0xbe0e el byte bajo
+C 0xbe10 al PSG
+C 0xbe15 y el alto
+L 0xbe19 volumen_de_nota
+C 0xbe1f tono 0: es un silencio
+C 0xbe26 la envolvente
+L 0xbe2e volumen_pone
+C 0xbe2e el registro del volumen del canal
+L 0xbe31 escribe_psg_m
+C 0xbe32 WRTPSG
+D 0xbe37 0xbe3b pListaMusica Por donde va la lista de la cancion y donde empieza
+D 0xbe3b 0xbe53 canalesMusica Los tres canales: volumen, cuadros, notas, envolvente, registro del tono y del volumen
+F 0xbe3b 8
+D 0xbe53 0xbe57 efectoMusica El efecto que va con la musica: en marcha, cuadros y notas
+D 0xbe57 0xbe75 envolvente La envolvente que suena: 30 volumenes
+F 0xbe57 10
+D 0xbe75 0xbe99 resto_be75 Notas sueltas, como las de 0xBB63. No las apunta nadie
+B 0xBE99 ===== LAS PATRULLAS ===== Varias naves que hacen el mismo recorrido, una detras de otra. Solo hay una patrulla a la vez. Su ficha:
+B 0xBE99 [sin uso][dibujo][naves][pasos][cuadros entre naves menos uno][hacia donde sale la siguiente][y cuanto: Y, X][Y][X][avance en Y][en X] y
+B 0xBE99 detras los pasos, en direcciones de la palanca
+D 0xbe99 0xbea4 resto_be99 Once bytes sin uso conocido
+D 0xbea4 0xbeb8 posNaves La Y y la X de cada nave: sitio para diez
+D 0xbeb8 0xbec2 estadoNaves En que esta cada nave: 1 espera, 0 vuela, 2 a 6 explota, 10 ya no esta
+D 0xbec2 0xbecb varPatrulla El recorrido, los cuadros que lleva, las naves que quedan, la que se mira, el paso y la ficha
+L 0xbecb patrulla
+C 0xbed0 en marcha
+C 0xbed5 ninguna: toca sacar otra?
+C 0xbed8 acaba de salir
+C 0xbedc los pasos empiezan 12 bytes mas alla
+C 0xbee6 cuadro 0
+C 0xbeeb pone cada nave en su sitio
+C 0xbef4 5: en marcha
+C 0xbef9 tantas como naves
+C 0xbeff 1: esperan
+L 0xbf01 patrulla_espera
+L 0xbf08 coloca_naves
+C 0xbf11 su X
+C 0xbf14 y su Y
+C 0xbf17 se guarda lo que avanza
+C 0xbf21 y se pone lo que separa una nave de otra
+L 0xbf2d coloca_nave
+C 0xbf35 todas
+C 0xbf3b hacia donde
+C 0xbf3e el sitio de la siguiente
+L 0xbf44 coloca_naves_fin
+L 0xbf4f mueve_patrulla
+L 0xbf63 mueve_nave
+C 0xbf66 esperando
+C 0xbf6b volando
+C 0xbf70 ya no esta
+C 0xbf73 explotando
+L 0xbf76 nave_vuela
+C 0xbf76 le toca moverse?
+C 0xbf79 no
+C 0xbf7c cuanto tarda en salir
+C 0xbf83 su paso: los cuadros menos esa espera
+C 0xbf84 lo escribe dentro de la instruccion siguiente
+C 0xbf87 la direccion
+C 0xbf8a se mueve, se pinta y se miran los choques
+L 0xbf8d nave_siguiente
+C 0xbf91 era la ultima
+C 0xbf98 su Y y su X
+L 0xbf9d patrulla_cuadro
+C 0xbfa0 un cuadro mas
+L 0xbfa5 nave_explota
+C 0xbfaa 2: el dibujo 0
+C 0xbfaf 3: el 1
+C 0xbfb4 4: el 2
+C 0xbfb9 5: el 3
+C 0xbfbe 6: el 4 y se acaba
+L 0xbfc3 nave_explota_0
+L 0xbfca nave_explota_1
+L 0xbfd1 nave_explota_2
+L 0xbfd8 nave_explota_3
+L 0xbfdf nave_explota_4
+C 0xbfdf ya no esta
+C 0xbfe6 era la ultima: se acaba la patrulla
+C 0xbfec el dibujo 4
+L 0xbfee nave_explota_pinta
+C 0xbff0 su Y
+C 0xbff2 su X
+C 0xbff3 HL, el dibujo
+C 0xbffa lo pinta
+B 0xC006 Mira si la nave tiene paso que dar: Z si aun espera o ya ha acabado
+L 0xc006 le_toca
+C 0xc006 cuanto tarda en salir
+C 0xc00d los cuadros menos esa espera
+C 0xc012 aun espera, o ya no le quedan pasos
+C 0xc015 volando
+C 0xc01a no es 0x64: vuelve con NZ
+L 0xc01d no_le_toca
+C 0xc020 esperando, o explotando
+C 0xc023 ha acabado el recorrido
+C 0xc02a era la ultima
+L 0xc030 no_le_toca_fin
+C 0xc032 vuelve con Z
+L 0xc035 espera_de_nave
+C 0xc03c que nave es, desde 0
+L 0xc041 espera_de_nave_suma
+C 0xc041 nave x (separacion + 1)
+L 0xc047 nave_paso
+C 0xc049 su Y
+C 0xc04b su X
+C 0xc04c se mueve
+C 0xc053 HL, su dibujo
+C 0xc05a la pinta
+C 0xc06c la nave del jugador, cuatro medios caracteres de lado
+C 0xc071 y esta, cinco
+C 0xc073 se tocan?
+C 0xc07b le han dado?
+L 0xc07f dibujo_de_patrulla
+C 0xc07f el de su ficha
+L 0xc082 busca_dibujo
+C 0xc085 el primero
+C 0xc089 147 bytes cada uno
+L 0xc08c busca_dibujo_suma
+B 0xC093 Como 0xA5C7, con lo que avanza en los bytes 10 y 11 de la ficha
+L 0xc093 mueve_nave_en
+C 0xc095 quieta
+C 0xc098 hacia arriba
+C 0xc0a7 hacia abajo
+C 0xc0b6 derecha
+C 0xc0b9 izquierda
+L 0xc0bc nave_arriba
+C 0xc0be 8: y a la izquierda
+C 0xc0c3 2: y a la derecha
+C 0xc0c7 lo que avanza en Y
+L 0xc0cd nave_abajo
+C 0xc0cf 6: y a la izquierda
+C 0xc0d4 4: y a la derecha
+C 0xc0d7 lo que avanza en Y
+L 0xc0dd nave_izquierda
+C 0xc0de lo que avanza en X
+C 0xc0e3 para que no case con ninguna otra direccion
+L 0xc0e6 nave_derecha
+C 0xc0e6 lo que avanza en X
+C 0xc0eb lo mismo
+B 0xC0EE Los tiros contra una nave de la patrulla. Igual que 0xA69D
+L 0xc0ee tiros_y_patrulla
+C 0xc0f4 su Y
+C 0xc0f6 su X
+C 0xc0f7 los seis primeros tiros
+L 0xc0ff tiros_y_patrulla_uno
+C 0xc105 libre
+C 0xc10a triple
+C 0xc10f de la clase 7 no hay ninguno
+C 0xc114 de la clase 5, tampoco
+C 0xc119 doble
+C 0xc11d su Y
+C 0xc11f su X
+C 0xc123 dos medios caracteres de lado
+C 0xc128 y la nave, seis
+C 0xc12c se tocan?
+C 0xc131 si
+C 0xc134 no
+L 0xc137 tiros_y_patrulla_salta
+L 0xc13c tiros_y_patrulla_sig
+L 0xc149 patrulla_dada
+C 0xc149 el tiro se gasta
+L 0xc14f patrulla_tocada
+C 0xc14f empieza a explotar
+C 0xc15c canal B
+C 0xc161 cuadros de espera entre notas
+C 0xc168 suena
+L 0xc177 triple_y_patrulla
+C 0xc17e dos medios caracteres de lado
+C 0xc183 y la nave, seis
+C 0xc188 le da el del centro?
+C 0xc18e si
+C 0xc194 el de abajo
+C 0xc196 dos
+C 0xc19b seis
+C 0xc1a0 le da?
+C 0xc1a6 si
+C 0xc1a9 el de arriba
+C 0xc1b3 dos
+C 0xc1b8 seis
+C 0xc1bc le da?
+C 0xc1c1 si
+C 0xc1c4 ninguno
+L 0xc1c7 centro_da_p
+C 0xc1ca la primera vez
+C 0xc1cf ese tiro ya se gasto
+L 0xc1d2 centro_da_p_si
+L 0xc1da abajo_da_p
+C 0xc1dd la primera vez
+C 0xc1e2 ese tiro ya se gasto
+L 0xc1e5 abajo_da_p_si
+L 0xc1ed arriba_da_p
+C 0xc1f0 la primera vez
+C 0xc1f5 ese tiro ya se gasto
+L 0xc1f8 arriba_da_p_si
+L 0xc200 doble_y_patrulla
+C 0xc207 tres medios caracteres de lado
+C 0xc20c y la nave, seis
+C 0xc210 se tocan?
+C 0xc215 si, y el tiro doble no se gasta
+C 0xc218 no
+B 0xC21B ===== DOS CUERPOS ===== Se tocan? En BC, la esquina del primero; en DE, la del segundo; A y 0xC2BD, sus lados en medios caracteres. El alto
+B 0xC21B sale del lado: 5 x lado - 6 lineas. Mira si alguna esquina del segundo cae dentro del primero. Z si se tocan
+L 0xc21b esquina_dentro
+C 0xc21d la X, a la izquierda del primero
+C 0xc224 el borde derecho
+C 0xc225 cae dentro
+C 0xc22a NZ: fuera
+L 0xc22d esquina_borde_x
+C 0xc22d justo en el borde vale
+L 0xc235 esquina_dentro_y
+C 0xc237 la Y, por encima
+C 0xc23e el borde de abajo
+C 0xc23f cae dentro
+C 0xc244 NZ: fuera
+L 0xc247 esquina_borde_y
+C 0xc247 justo en el borde vale
+L 0xc24f esquina_si
+C 0xc251 Z: dentro
+L 0xc254 se_tocan
+C 0xc258 por cinco
+L 0xc25a se_tocan_alto1
+C 0xc25f menos seis
+C 0xc26b por cinco
+L 0xc26d se_tocan_alto2
+C 0xc272 menos seis
+C 0xc277 arriba a la izquierda
+C 0xc281 la esquina de la derecha
+C 0xc283 arriba a la derecha
+C 0xc28d la de abajo
+C 0xc28f abajo a la izquierda
+C 0xc298 la ultima
+C 0xc29a abajo a la derecha
+C 0xc2a2 NZ: no se tocan
+L 0xc2a5 se_tocan_si
+C 0xc2a7 Z: se tocan
+L 0xc2aa patrulla_mata
+C 0xc2af tira lo que habia guardado
+C 0xc2b1 y la nave de la patrulla explota tambien
+C 0xc2b4 la patrulla queda para empezar otra vez
+D 0xc2ba 0xc2cf varChoques Lados, altos, contadores y punteros de los choques; algunos no los usa nadie
+B 0xC2CF Saca una patrulla si la columna que entra es la suya, como 0xA817
+L 0xc2cf patrulla_acaba
+C 0xc2cf tira la vuelta
+L 0xc2d0 sale_patrulla
+C 0xc2d9 las listas van con 0x35E8 de menos
+C 0xc2df la columna de su salida
+C 0xc2e7 no es
+C 0xc2ec no es
+C 0xc2ef la siguiente de la lista
+C 0xc300 el puntero de su ficha
+C 0xc304 tambien con 0x35E8 de menos
+C 0xc30c que empiece
+C 0xc312 IX, su ficha
+L 0xc317 sale_patrulla_no
+C 0xc317 10: ninguna
+D 0xc31d 0xc350 resto_c31d Restos: un trozo de la lista de fichas de solitarios de la primera fase, entre ceros. No los lee nadie
+B 0xC350 ===== LA PANTALLA DEL JUEGO =====
+D 0xc350 0xc41f fichasCuadro Las 23 fichas del cuadro: ocho lineas y su color
+F 0xc350 9
+D 0xc41f 0xc544 fichasVacias Sitio para mas fichas, a cero
+D 0xc544 0xc844 cuadro El cuadro: 32 columnas de 24 fichas, de arriba abajo
+F 0xc544 24
+D 0xc844 0xc865 ceros_c844 Ceros
+D 0xc865 0xc92c resto_c865 Un trozo de un programa de MSX-DOS (llama a 0x0005 con C = 0x0F, abrir un fichero): lo que habia en la memoria al grabar
+B 0xC92C ===== LA CANCION ===== Una lista de trozos; cada uno, las notas de los tres canales y la envolvente. 0xFFFF la acaba y vuelve a empezar
+D 0xc92c 0xca2c cancion 31 trozos y el final. La envolvente es siempre 0xCF4E
+F 0xc92c w4
+D 0xca2c 0xcf4e notas Las notas: cuadros, tono (byte alto y bajo); un tono 0 es un silencio, y 0xFF acaba el trozo
+F 0xca2c 24
+D 0xcf4e 0xcf6c envolventeCancion Los 30 volumenes de cada nota; solo se llega al decimo
+F 0xcf4e 10
+B 0xCF6C ===== LOS SONIDOS ===== Dos bytes por nota: volumen, ruido y tono
+D 0xcf6c 0xcfad s_disparo El disparo de la nave; detras, cuatro ceros
+F 0xcf6c 16
+D 0xcfad 0xcfda s_enemigo El disparo de los enemigos; detras, seis ceros
+F 0xcfad 16
+D 0xcfda 0xcfee s_pared Un tiro que da en el fondo; detras, tres ceros
+F 0xcfda 16
+D 0xcfee 0xd034 s_explosion Un enemigo destruido, y tambien la nave; detras, un cero
+F 0xcfee 16
+D 0xd034 0xd054 s_premio Coger una capsula
+F 0xd034 16
+D 0xd054 0xd066 ceros_d054 Ceros
+D 0xd066 0xd099 resto_d066 Otro trozo de un programa de MSX-DOS: escribir letras y textos con 0x0005. Los ultimos bytes los tapan los parametros de la biblioteca
+L 0xd24c pinta_pieza_lib
+L 0xd334 vpoke
+L 0xd358 arranca
+L 0xd4ac nada_de_musica
+L 0xd4ca cls
+L 0xd4f0 enciende_pantalla
+L 0xd501 apaga_pantalla
+L 0xd53c llena
+L 0xd5de mira_tecla
+L 0xd66c input_numero
+L 0xd769 divide_byte
+L 0xd7c4 pausa
+L 0xd7c7 espera_tecla_lib
+L 0xd7f9 imprime_byte
+L 0xd7fc imprime_numero
+L 0xd8b8 imprime_texto
+L 0xd341 vpoke_sigue
+C 0x88cf a el final de la lista de tapado
+C 0x88d3 el final de la lista de tapado
+C 0x8913 a el dibujo o el sonido
+C 0x8922 el dibujo o el sonido
+C 0x895b los limites de la ventana
+C 0x898a la ultima columna
+C 0x8996 la primera linea
+C 0x899f la ultima linea
+C 0x89a9 la primera linea
+C 0x89b9 la ultima linea
+C 0x89e5 la linea que se va a poner
+C 0x89ec escribe dentro de la instruccion de 0x8A21
+C 0x8a6d la linea que se va a poner
+C 0x8b6c el bufer de patrones
+C 0x8b6f a por donde va en los patrones
+C 0x8b72 el bufer de colores
+C 0x8b75 a por donde va en los colores
+C 0x8b83 escribe dentro de la instruccion de 0x8BEE
+C 0x8b86 escribe dentro de la instruccion de 0x8C21
+C 0x8b96 por donde va en los patrones
+C 0x8b9d a por donde va en los patrones
+C 0x8bb3 por donde va en los patrones
+C 0x8beb por donde va en los patrones
+C 0x8c1e por donde va en los colores
+C 0x8c26 a por donde va en los colores
+C 0x8c2e la columna
+C 0x8c35 el ancho
+C 0x8c59 la fila, la linea o el canal
+C 0x8c77 la ventana, 104 lineas de 29 bytes
+C 0x8c7a a el bufer de patrones
+C 0x8c80 a el bufer de colores
+C 0x9c42 a el registro 7 del VDP
+C 0x9c4a escribe dentro de la instruccion de 0xB696
+C 0x9c93 a donde empieza la letra
+C 0x9ca0 a su segunda linea
+C 0x9ca3 a su tercera linea
+C 0x9ca6 a su cuarta linea
+C 0x9cae a su sexta linea
+C 0x9cb1 a su septima linea
+C 0x9cb4 a su octava linea
+C 0x9d02 el fondo esta parado
+C 0x9d0d 10: no se mueven los enemigos
+C 0x9d1b hay puntos que sumar
+C 0x9d38 hay que empezar partida
+C 0x9d4d la ventana, 104 lineas de 29 bytes
+C 0x9d5b a la columna que entra por la derecha
+C 0x9d60 a medias fichas hasta la columna siguiente
+C 0x9d71 a la columna desde la que se vuelve
+C 0x9d79 a una variable que no lee nadie
+C 0x9d7c a el fondo esta parado
+C 0x9d7f a hay un tiro triple en el aire
+C 0x9d88 a hay que empezar partida
+C 0x9d8b a el disparo doble esta a la vista
+C 0x9d8e a el disparo triple esta a la vista
+C 0x9d91 a la vida esta a la vista
+C 0x9d94 a la velocidad esta a la vista
+C 0x9d97 a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0x9d9a a siempre es 0
+C 0x9d9d la fase, desde 0
+C 0x9db5 a fila del cursor
+C 0x9dba a columna del cursor
+C 0x9dc9 a fila del cursor
+C 0x9dce a columna del cursor
+C 0x9ddd a fila del cursor
+C 0x9de2 a columna del cursor
+C 0x9df3 a fila del cursor
+C 0x9df8 a columna del cursor
+C 0x9e05 a fila del cursor
+C 0x9e0a a columna del cursor
+C 0x9e15 a las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+C 0x9e1b a la lista de columnas de las patrullas
+C 0x9e1e a las patrullas, para volver: columnas
+C 0x9e24 a la lista de fichas de las patrullas
+C 0x9e27 a las patrullas, para volver: fichas
+C 0x9e2d a la lista de columnas de los solitarios
+C 0x9e30 a los solitarios, para volver: columnas
+C 0x9e36 a la lista de fichas de los solitarios
+C 0x9e39 a los solitarios, para volver: fichas
+C 0x9e40 a donde aparece la nave: Y y X
+C 0x9e43 a la nave: Y y X
+C 0x9e48 a las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+C 0x9e4e los tiros: ocho de cinco bytes
+C 0x9e5a a los puntos
+C 0x9e64 el icono del disparo normal
+C 0x9e70 la nave ha chocado
+C 0x9e78 la nave esta explotando
+C 0x9e94 la nave: Y y X
+C 0x9e98 el dibujo de la nave
+C 0x9e9b siempre es 0
+C 0x9ea5 el sonido de la explosion
+C 0x9ea8 a el dibujo o el sonido
+C 0x9eb8 a la nave esta explotando
+C 0x9ec2 a la nave ha chocado
+C 0x9ec5 los dibujos de la explosion de la nave
+C 0x9ec8 a por donde va la explosion
+C 0x9ecd a lo que falta de explosion
+C 0x9ed0 por donde va la explosion
+C 0x9ed7 a el dibujo de la nave
+C 0x9ede lo que falta de explosion
+C 0x9ee2 a lo que falta de explosion
+C 0x9ef6 a la columna que entra por la derecha
+C 0x9ef9 la nave
+C 0x9efc a el dibujo de la nave
+C 0x9f01 a el fondo esta parado
+C 0x9f04 a la nave ha chocado
+C 0x9f07 a una variable que no lee nadie
+C 0x9f0a a los satelites: 0 no hay, 2 a la vista, 1 puestos
+C 0x9f0d a el arma: 0 normal, 1 doble, 2 triple
+C 0x9f10 a el disparo doble esta a la vista
+C 0x9f13 a el disparo triple esta a la vista
+C 0x9f16 a la vida esta a la vista
+C 0x9f19 a la velocidad esta a la vista
+C 0x9f1c a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0x9f1f a el cartel esta cruzando
+C 0x9f22 a el arma: 0 normal, 1 doble, 2 triple
+C 0x9f25 a la nave esta explotando
+C 0x9f28 a 10: no se mira el teclado
+C 0x9f2b a 10: no se mueven los enemigos
+C 0x9f2e a siempre es 0
+C 0x9f31 a hay un tiro triple en el aire
+C 0x9f34 la ventana, 104 lineas de 29 bytes
+C 0x9f4a a fila del cursor
+C 0x9f4f a columna del cursor
+C 0x9f60 a fila del cursor
+C 0x9f65 a columna del cursor
+C 0x9f7e a las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+C 0x9f87 a la lista de columnas de las patrullas
+C 0x9f8a las patrullas, para volver: fichas
+C 0x9f8d a la lista de fichas de las patrullas
+C 0x9f90 los solitarios, para volver: columnas
+C 0x9f93 a la lista de columnas de los solitarios
+C 0x9f96 los solitarios, para volver: fichas
+C 0x9f99 a la lista de fichas de los solitarios
+C 0x9f9c donde aparece la nave: Y y X
+C 0x9f9f a la nave: Y y X
+C 0x9fa5 los tiros: ocho de cinco bytes
+C 0x9fb2 los solitarios en marcha
+C 0x9fb5 cuantos solitarios hay en marcha
+C 0x9fc7 a cuantos solitarios hay en marcha
+C 0x9fe1 la ventana, 104 lineas de 29 bytes
+C 0xa05b a las estrellas que faltan
+C 0xa05e el fondo esta parado
+C 0xa064 1: sin estrellas
+C 0xa06a las estrellas
+C 0xa06e lo pintado de las estrellas
+C 0xa072 su linea
+C 0xa07b si es rapida
+C 0xa08c su bit
+C 0xa090 su bit
+C 0xa096 su bit
+C 0xa0a8 su bit
+C 0xa0ac su bit
+C 0xa0b2 su bit
+C 0xa0ba su columna
+C 0xa0c0 su columna
+C 0xa0c8 su columna
+C 0xa0cb las estrellas que faltan
+C 0xa0d0 a las estrellas que faltan
+C 0xa0e1 su direccion
+C 0xa0e7 cuantas hay pintadas
+C 0xa0f5 lo pintado de las estrellas
+C 0xa0f9 cuantas hay pintadas
+C 0xa100 su direccion
+C 0xa103 su direccion
+C 0xa114 a cuantas hay pintadas
+C 0xa11b 10: no se mira el teclado
+C 0xa13e la nave: Y y X
+C 0xa150 a la nave: Y y X
+C 0xa153 los tres satelites: Y y X
+C 0xa15f la Y del primero
+C 0xa16a la Y del segundo
+C 0xa175 la Y del tercero
+C 0xa197 la nave: Y y X
+C 0xa1a0 a la nave: Y y X
+C 0xa1a3 los tres satelites: Y y X
+C 0xa1b8 la Y del segundo
+C 0xa1c2 la Y del tercero
+C 0xa1e4 la X de la nave
+C 0xa1ed a la X de la nave
+C 0xa1f0 los tres satelites: Y y X
+C 0xa1fb la X del primero
+C 0xa205 la X del segundo
+C 0xa20f la X del tercero
+C 0xa231 la X de la nave
+C 0xa245 a la X de la nave
+C 0xa248 los tres satelites: Y y X
+C 0xa254 la X del primero
+C 0xa25f la X del segundo
+C 0xa26a la X del tercero
+C 0xa276 siempre es 0
+C 0xa27e el boton sigue pulsado
+C 0xa284 el sonido del disparo
+C 0xa287 a el dibujo o el sonido
+C 0xa28c a los cuadros de espera entre notas
+C 0xa297 a el boton sigue pulsado
+C 0xa29a los tiros: ocho de cinco bytes
+C 0xa2ae la nave: Y y X
+C 0xa2c4 su dibujo
+C 0xa2c8 el arma: 0 normal, 1 doble, 2 triple
+C 0xa2d5 el tiro
+C 0xa2d9 uno de cada dos disparos es doble
+C 0xa2dd a uno de cada dos disparos es doble
+C 0xa2e4 a uno de cada dos disparos es doble
+C 0xa2e9 el tiro doble
+C 0xa2ed hay un tiro triple en el aire
+C 0xa2f6 a hay un tiro triple en el aire
+C 0xa2fb el tiro triple
+C 0xa301 a la nave ha chocado
+C 0xa307 a el boton sigue pulsado
+C 0xa323 los tiros: ocho de cinco bytes
+C 0xa349 su X
+C 0xa353 su X
+C 0xa357 su Y
+C 0xa35a su dibujo
+C 0xa35d su dibujo
+C 0xa36a su clase
+C 0xa371 a un contador que no mira nadie
+C 0xa37e su X
+C 0xa389 su X
+C 0xa394 su X
+C 0xa39f su X
+C 0xa3a2 cuales de los tres tiros han dado ya
+C 0xa3ac cuanto se han separado los tres tiros
+C 0xa3b1 a cuanto se han separado los tres tiros
+C 0xa3ba su Y
+C 0xa3bf cuales de los tres tiros han dado ya
+C 0xa3c9 cuanto se han separado los tres tiros
+C 0xa3cd su Y
+C 0xa3d2 cuales de los tres tiros han dado ya
+C 0xa3eb su Y
+C 0xa3ee su dibujo
+C 0xa3f1 su dibujo
+C 0xa3fe a cuanto se han separado los tres tiros
+C 0xa404 su clase
+C 0xa407 a cuales de los tres tiros han dado ya
+C 0xa40a a cuanto se han separado los tres tiros
+C 0xa415 su X
+C 0xa418 su dibujo
+C 0xa41b su dibujo
+C 0xa426 su Y
+C 0xa429 su X
+C 0xa438 el sonido del tiro contra el fondo
+C 0xa43b a el dibujo o el sonido
+C 0xa440 a los cuadros de espera entre notas
+C 0xa468 su Y
+C 0xa46b su X de salida
+C 0xa470 su X
+C 0xa483 su explosion
+C 0xa4a1 su X
+C 0xa4a4 su Y
+C 0xa4ad su X
+C 0xa4b3 los dibujos de la fase
+C 0xa4c3 su X
+C 0xa4d1 su X
+C 0xa4d4 su Y
+C 0xa4d7 la nave: Y y X
+C 0xa4dd a el lado del segundo cuerpo
+C 0xa4e9 a la nave ha chocado
+C 0xa4ee 0: acaba de salir
+C 0xa4f7 su paso
+C 0xa4fb cuantos pasos tiene
+C 0xa4fe su paso
+C 0xa504 hacia donde va su tiro
+C 0xa50e su explosion
+C 0xa514 hacia donde va su tiro
+C 0xa529 hacia donde va su tiro
+C 0xa530 hacia donde va su tiro
+C 0xa533 su Y
+C 0xa538 la Y de su tiro
+C 0xa53b su X
+C 0xa540 la X de su tiro
+C 0xa543 el sonido del tiro enemigo
+C 0xa546 a el dibujo o el sonido
+C 0xa54b a los cuadros de espera entre notas
+C 0xa550 a la fila, la linea o el canal
+C 0xa55e hacia donde va su tiro
+C 0xa565 la X de su tiro
+C 0xa56a la X de su tiro
+C 0xa573 hacia donde va su tiro
+C 0xa576 su explosion
+C 0xa57f la X de su tiro
+C 0xa584 la X de su tiro
+C 0xa58b la X de su tiro
+C 0xa58e la Y de su tiro
+C 0xa591 el satelite, que tambien es el tiro enemigo
+C 0xa59b la X de su tiro
+C 0xa59e la Y de su tiro
+C 0xa5a1 la nave: Y y X
+C 0xa5ac a el lado del segundo cuerpo
+C 0xa5b5 los satelites: 0 no hay, 2 a la vista, 1 puestos
+C 0xa5be a la nave ha chocado
+C 0xa5c3 hacia donde va su tiro
+C 0xa5f3 lo que avanza en Y
+C 0xa603 lo que avanza en Y
+C 0xa60a lo que avanza en X
+C 0xa612 lo que avanza en X
+C 0xa61a su explosion
+C 0xa648 hacia donde va su tiro
+C 0xa652 hacia donde va su tiro
+C 0xa659 su explosion
+C 0xa661 0: acaba de salir
+C 0xa669 su explosion
+C 0xa66e su explosion
+C 0xa672 su explosion
+C 0xa675 su X
+C 0xa678 su Y
+C 0xa686 hacia donde va su tiro
+C 0xa68e su explosion
+C 0xa694 0: acaba de salir
+C 0xa69f su X
+C 0xa6a2 su Y
+C 0xa6a7 a los tiros que faltan por mirar
+C 0xa6aa los tiros: ocho de cinco bytes
+C 0xa6ae a el tiro que se mira
+C 0xa6d3 a el lado del segundo cuerpo
+C 0xa6ea los tiros que faltan por mirar
+C 0xa6ee a los tiros que faltan por mirar
+C 0xa6f9 el tiro que se mira
+C 0xa6fd el sonido de la explosion
+C 0xa700 a el dibujo o el sonido
+C 0xa705 a los cuadros de espera entre notas
+C 0xa718 a hay puntos que sumar
+C 0xa71d su explosion
+C 0xa72c a el lado del segundo cuerpo
+C 0xa73d cuanto se han separado los tres tiros
+C 0xa744 a el lado del segundo cuerpo
+C 0xa756 cuanto se han separado los tres tiros
+C 0xa761 a el lado del segundo cuerpo
+C 0xa773 cuales de los tres tiros han dado ya
+C 0xa77f a cuales de los tres tiros han dado ya
+C 0xa785 cuales de los tres tiros han dado ya
+C 0xa791 a cuales de los tres tiros han dado ya
+C 0xa797 cuales de los tres tiros han dado ya
+C 0xa7a3 a cuales de los tres tiros han dado ya
+C 0xa7b2 a el lado del segundo cuerpo
+C 0xa7c7 cuantos solitarios hay en marcha
+C 0xa7ce los solitarios en marcha
+C 0xa7d5 su explosion
+C 0xa7ee 0: acaba de salir
+C 0xa7f1 cuantos solitarios hay en marcha
+C 0xa7f5 a cuantos solitarios hay en marcha
+C 0xa801 0: acaba de salir
+C 0xa804 su Y de salida
+C 0xa807 su explosion
+C 0xa817 la columna que entra por la derecha
+C 0xa81a la lista de columnas de los solitarios
+C 0xa837 a la lista de columnas de los solitarios
+C 0xa840 la lista de fichas de los solitarios
+C 0xa851 a la lista de fichas de los solitarios
+C 0xa854 cuantos solitarios hay en marcha
+C 0xa857 los solitarios en marcha
+C 0xa866 cuantos solitarios hay en marcha
+C 0xa86a a cuantos solitarios hay en marcha
+C 0xa88c la vida esta a la vista
+C 0xa894 la columna que entra por la derecha
+C 0xa897 la columna de la vida
+C 0xa8a1 la columna de la vida
+C 0xa8a4 a la columna desde la que se vuelve
+C 0xa8ad a las patrullas, para volver: columnas
+C 0xa8b1 a las patrullas, para volver: fichas
+C 0xa8b7 a los solitarios, para volver: columnas
+C 0xa8bc a los solitarios, para volver: fichas
+C 0xa8c2 a donde aparece la nave: Y y X
+C 0xa8c7 a la vida esta a la vista
+C 0xa8cc a la vida: Y y X
+C 0xa8d1 a la X de la vida
+C 0xa8d4 la X de la vida
+C 0xa8d9 a la X de la vida
+C 0xa8e3 a la vida esta a la vista
+C 0xa8e7 la vida: Y y X
+C 0xa8ee la vida: Y y X
+C 0xa8f2 la nave: Y y X
+C 0xa8f8 a el lado del segundo cuerpo
+C 0xa909 a la vida esta a la vista
+C 0xa912 el disparo triple esta a la vista
+C 0xa91a la columna que entra por la derecha
+C 0xa91d la columna del disparo triple
+C 0xa927 la columna del disparo triple
+C 0xa92f a la columna desde la que se vuelve
+C 0xa938 a las patrullas, para volver: columnas
+C 0xa93c a las patrullas, para volver: fichas
+C 0xa942 a los solitarios, para volver: columnas
+C 0xa947 a los solitarios, para volver: fichas
+C 0xa94d a donde aparece la nave: Y y X
+C 0xa952 a el disparo triple esta a la vista
+C 0xa957 a el disparo triple: Y y X
+C 0xa95c a su X
+C 0xa95f su X
+C 0xa964 a su X
+C 0xa96e a el disparo triple esta a la vista
+C 0xa972 el disparo triple: Y y X
+C 0xa979 el disparo triple: Y y X
+C 0xa97d la nave: Y y X
+C 0xa983 a el lado del segundo cuerpo
+C 0xa992 el icono del disparo triple
+C 0xa99f a el arma: 0 normal, 1 doble, 2 triple
+C 0xa9a4 a el disparo triple esta a la vista
+C 0xa9ad el disparo doble esta a la vista
+C 0xa9b5 la columna que entra por la derecha
+C 0xa9b8 la columna del disparo doble
+C 0xa9c2 la columna del disparo doble
+C 0xa9ca a la columna desde la que se vuelve
+C 0xa9d3 a las patrullas, para volver: columnas
+C 0xa9d7 a las patrullas, para volver: fichas
+C 0xa9dd a los solitarios, para volver: columnas
+C 0xa9e2 a los solitarios, para volver: fichas
+C 0xa9e8 a donde aparece la nave: Y y X
+C 0xa9ed a el disparo doble esta a la vista
+C 0xa9f2 a el disparo doble: Y y X
+C 0xa9f7 a su X
+C 0xa9fa su X
+C 0xa9ff a su X
+C 0xaa09 a el disparo doble esta a la vista
+C 0xaa0d el disparo doble: Y y X
+C 0xaa14 el disparo doble: Y y X
+C 0xaa18 la nave: Y y X
+C 0xaa1e a el lado del segundo cuerpo
+C 0xaa2d el icono del disparo doble
+C 0xaa3a a el arma: 0 normal, 1 doble, 2 triple
+C 0xaa3f a el disparo doble esta a la vista
+C 0xaa48 la velocidad esta a la vista
+C 0xaa50 la columna que entra por la derecha
+C 0xaa53 la columna de la velocidad
+C 0xaa5d la columna de la velocidad
+C 0xaa65 a la columna desde la que se vuelve
+C 0xaa6e a las patrullas, para volver: columnas
+C 0xaa72 a las patrullas, para volver: fichas
+C 0xaa78 a los solitarios, para volver: columnas
+C 0xaa7d a los solitarios, para volver: fichas
+C 0xaa83 a donde aparece la nave: Y y X
+C 0xaa88 a la velocidad esta a la vista
+C 0xaa8d a la velocidad: Y y X
+C 0xaa92 a su X
+C 0xaa95 su X
+C 0xaa9a a su X
+C 0xaaa4 a la velocidad esta a la vista
+C 0xaaa8 la velocidad: Y y X
+C 0xaab4 la velocidad: Y y X
+C 0xaab8 la nave: Y y X
+C 0xaabe a el lado del segundo cuerpo
+C 0xaacc escribe dentro de la instruccion de 0xA141
+C 0xaad4 escribe dentro de la instruccion de 0xA1E7
+C 0xaadc a la velocidad esta a la vista
+C 0xaae3 la X de la nave
+C 0xaaeb el resto de la division
+C 0xaaf3 la X de la nave
+C 0xaaf7 a la X de la nave
+C 0xaafd la nave: Y y X
+C 0xab05 el resto de la division
+C 0xab0b la nave: Y y X
+C 0xab0f a la nave: Y y X
+C 0xab16 el dibujo de la capsula: 0 a 3
+C 0xab1f a el dibujo de la capsula: 0 a 3
+C 0xab22 la capsula, primer dibujo
+C 0xab2e a el dibujo de la capsula: 0 a 3
+C 0xab31 la capsula, segundo dibujo
+C 0xab3d a el dibujo de la capsula: 0 a 3
+C 0xab40 la capsula, tercer dibujo
+C 0xab48 a el dibujo de la capsula: 0 a 3
+C 0xab4b la capsula, segundo dibujo
+C 0xab52 el sonido de coger una capsula
+C 0xab55 a el dibujo o el sonido
+C 0xab5a a la fila, la linea o el canal
+C 0xab7c los satelites: 0 no hay, 2 a la vista, 1 puestos
+C 0xab89 la columna que entra por la derecha
+C 0xab8c la columna de los satelites
+C 0xab96 la columna de los satelites
+C 0xab9e a la columna desde la que se vuelve
+C 0xaba7 a las patrullas, para volver: columnas
+C 0xabab a las patrullas, para volver: fichas
+C 0xabb1 a los solitarios, para volver: columnas
+C 0xabb6 a los solitarios, para volver: fichas
+C 0xabbc a donde aparece la nave: Y y X
+C 0xabc1 a los satelites: 0 no hay, 2 a la vista, 1 puestos
+C 0xabc6 a los satelites: Y y X
+C 0xabcb a su X
+C 0xabce su X
+C 0xabd3 a su X
+C 0xabdd a los satelites: 0 no hay, 2 a la vista, 1 puestos
+C 0xabe1 los satelites: Y y X
+C 0xabe8 los satelites: Y y X
+C 0xabec la nave: Y y X
+C 0xabf2 a el lado del segundo cuerpo
+C 0xac00 a los satelites: 0 no hay, 2 a la vista, 1 puestos
+C 0xac09 los tres satelites: Y y X
+C 0xac0d por donde va cada satelite en la vuelta
+C 0xac11 la nave: Y y X
+C 0xac16 la Y del primero
+C 0xac19 la X de la nave
+C 0xac1e la X del primero
+C 0xac21 la X del primero
+C 0xac24 la Y del primero
+C 0xac3e la X del segundo
+C 0xac58 la X del tercero
+C 0xac5d la Y del primero
+C 0xac62 la X del primero
+C 0xac67 la Y del segundo
+C 0xac6b los tres satelites: Y y X
+C 0xac6f por donde va cada satelite en la vuelta
+C 0xac73 la Y del primero
+C 0xac79 la Y del primero
+C 0xac7d la Y del primero
+C 0xac80 la X del primero
+C 0xac86 la Y del primero
+C 0xac89 la X del primero
+C 0xac8f la X del primero
+C 0xac95 la X del primero
+C 0xac99 la Y del segundo
+C 0xac9c la X del segundo
+C 0xaca2 la Y del segundo
+C 0xaca5 la X del segundo
+C 0xacab la Y del segundo
+C 0xacb1 la Y del segundo
+C 0xacb5 la Y del tercero
+C 0xacb8 la X del tercero
+C 0xacbe la Y del tercero
+C 0xacc1 la X del tercero
+C 0xacd1 la vuelta de los satelites
+C 0xacda el satelite, que tambien es el tiro enemigo
+C 0xad46 el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0xad58 la columna que entra por la derecha
+C 0xad5b la columna del guardian
+C 0xad67 a los tiros que lleva
+C 0xad6c a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0xad71 a el guardian: Y y X
+C 0xad76 a la X del guardian
+C 0xad79 la X del guardian
+C 0xad7d a la X del guardian
+C 0xad87 a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0xad8b el guardian: Y y X
+C 0xad8f la nave: Y y X
+C 0xad95 a el lado del segundo cuerpo
+C 0xada3 el guardian: Y y X
+C 0xada7 el guardian
+C 0xadb0 a la nave ha chocado
+C 0xadb5 a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0xadbb a los tiros que faltan por mirar
+C 0xadbe el guardian: Y y X
+C 0xadc2 los tiros: ocho de cinco bytes
+C 0xadc6 a el tiro que se mira
+C 0xadeb a el lado del segundo cuerpo
+C 0xae02 los tiros que faltan por mirar
+C 0xae06 a los tiros que faltan por mirar
+C 0xae0d el tiro que se mira
+C 0xae12 los tiros que lleva
+C 0xae16 a los tiros que lleva
+C 0xae23 a una variable que no lee nadie
+C 0xae29 a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0xae2c el guardian: Y y X
+C 0xae3d a la X del guardian
+C 0xae41 el guardian
+C 0xae48 la fase, desde 0
+C 0xae52 a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0xae55 la X de la nave
+C 0xae5e a la X de la nave
+C 0xae62 la ventana, 104 lineas de 29 bytes
+C 0xae70 a una variable que no lee nadie
+C 0xae73 a 10: no se mira el teclado
+C 0xae76 a el fondo esta parado
+C 0xae7b a fila del cursor
+C 0xae80 a columna del cursor
+C 0xae9d a fila del cursor
+C 0xaea2 a columna del cursor
+C 0xaebf a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0xaed8 a las patrullas, para volver: columnas
+C 0xaede a las patrullas, para volver: fichas
+C 0xaee4 a los solitarios, para volver: columnas
+C 0xaeea a los solitarios, para volver: fichas
+C 0xaef0 a la columna desde la que se vuelve
+C 0xaef5 a el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+C 0xaef8 a una variable que no lee nadie
+C 0xaefb a 10: no se mira el teclado
+C 0xaefe a el fondo esta parado
+C 0xaf0b escribe dentro de la instruccion de 0x9E3E
+C 0xaf11 escribe dentro de la instruccion de 0xA8AA
+C 0xaf17 escribe dentro de la instruccion de 0xA8B4
+C 0xaf1d a la columna de la vida
+C 0xaf23 escribe dentro de la instruccion de 0xA935
+C 0xaf29 escribe dentro de la instruccion de 0xA93F
+C 0xaf2f a la columna del disparo triple
+C 0xaf34 escribe dentro de la instruccion de 0xA94A
+C 0xaf39 escribe dentro de la instruccion de 0xA94A
+C 0xaf42 escribe dentro de la instruccion de 0xA9D0
+C 0xaf48 escribe dentro de la instruccion de 0xA9DA
+C 0xaf4e a la columna del disparo doble
+C 0xaf54 escribe dentro de la instruccion de 0xAA6B
+C 0xaf5a escribe dentro de la instruccion de 0xAA75
+C 0xaf60 a la columna de la velocidad
+C 0xaf65 escribe dentro de la instruccion de 0xAA80
+C 0xaf6a escribe dentro de la instruccion de 0xAA80
+C 0xaf6f escribe dentro de la instruccion de 0xAA8B
+C 0xaf78 escribe dentro de la instruccion de 0xABA4
+C 0xaf7e escribe dentro de la instruccion de 0xABAE
+C 0xaf84 a la columna de los satelites
+C 0xaf89 escribe dentro de la instruccion de 0xA8CA
+C 0xaf8e a la fase, desde 0
+C 0xaf94 a la columna del guardian
+C 0xaf99 a el color de la ficha 0, que es el de la ventana
+C 0xafa3 escribe dentro de la instruccion de 0xAA98
+C 0xafa8 escribe dentro de la instruccion de 0x9E3E
+C 0xafae escribe dentro de la instruccion de 0xA8AA
+C 0xafb4 escribe dentro de la instruccion de 0xA8B4
+C 0xafba a la columna de la vida
+C 0xafc0 escribe dentro de la instruccion de 0xA935
+C 0xafc6 escribe dentro de la instruccion de 0xA93F
+C 0xafcc a la columna del disparo triple
+C 0xafd1 escribe dentro de la instruccion de 0xA94A
+C 0xafd6 escribe dentro de la instruccion de 0xA94A
+C 0xafdf escribe dentro de la instruccion de 0xA9D0
+C 0xafe5 escribe dentro de la instruccion de 0xA9DA
+C 0xafeb a la columna del disparo doble
+C 0xaff0 escribe dentro de la instruccion de 0xA9E5
+C 0xaff5 escribe dentro de la instruccion de 0xA9E5
+C 0xaffb escribe dentro de la instruccion de 0xAA6B
+C 0xb001 escribe dentro de la instruccion de 0xAA75
+C 0xb007 a la columna de la velocidad
+C 0xb00c escribe dentro de la instruccion de 0xAA80
+C 0xb011 escribe dentro de la instruccion de 0xAA80
+C 0xb01a escribe dentro de la instruccion de 0xABA4
+C 0xb020 escribe dentro de la instruccion de 0xABAE
+C 0xb026 a la columna de los satelites
+C 0xb02b escribe dentro de la instruccion de 0xA9F0
+C 0xb033 a la fase, desde 0
+C 0xb038 a el color de la ficha 0, que es el de la ventana
+C 0xb03f los puntos
+C 0xb047 a los puntos
+C 0xb04c a hay puntos que sumar
+C 0xb051 a fila del cursor
+C 0xb056 a columna del cursor
+C 0xb05b a los ceros de delante
+C 0xb05e los puntos
+C 0xb065 la fase, desde 0
+C 0xb06b la columna que entra por la derecha
+C 0xb078 a el fondo esta parado
+C 0xb07d a una variable que no lee nadie
+C 0xb080 los puntos
+C 0xb087 a los puntos
+C 0xb08d el dibujo de la nave
+C 0xb090 la nave: Y y X
+C 0xb09d la nave: Y y X
+C 0xb0a7 a la nave: Y y X
+C 0xb0b1 a la nave: Y y X
+C 0xb0b9 a la nave: Y y X
+C 0xb0c3 a la nave: Y y X
+C 0xb0c6 el dibujo de la nave
+C 0xb0c9 la nave: Y y X
+C 0xb0db la X de la nave
+C 0xb0e5 a la X de la nave
+C 0xb0eb el dibujo de la nave
+C 0xb0ee la nave: Y y X
+C 0xb0fb la nave: Y y X
+C 0xb105 a la nave: Y y X
+C 0xb10b la ventana, 104 lineas de 29 bytes
+C 0xb116 a una variable que no lee nadie
+C 0xb11e a el fondo esta parado
+C 0xb121 a una variable que no lee nadie
+C 0xb12b a fila del cursor
+C 0xb130 a columna del cursor
+C 0xb157 a la nave: Y y X
+C 0xb15a a donde aparece la nave: Y y X
+C 0xb163 a la columna que entra por la derecha
+C 0xb166 a la columna desde la que se vuelve
+C 0xb16b a medias fichas hasta la columna siguiente
+C 0xb175 los satelites: 0 no hay, 2 a la vista, 1 puestos
+C 0xb183 a las patrullas, para volver: columnas
+C 0xb189 a las patrullas, para volver: fichas
+C 0xb18f a los solitarios, para volver: columnas
+C 0xb195 a los solitarios, para volver: fichas
+C 0xb19a a una variable que no lee nadie
+C 0xb19f a las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+C 0xb20f medias fichas hasta la columna siguiente
+C 0xb213 a medias fichas hasta la columna siguiente
+C 0xb21c la columna que entra por la derecha
+C 0xb227 a la columna que entra por la derecha
+C 0xb230 las columnas de la fase
+C 0xb239 las columnas de la fase
+C 0xb23f a por donde va en la columna de fichas
+C 0xb244 la columna 29 de la ventana, la que no se ve
+C 0xb247 a por donde va en la columna 29 de la ventana
+C 0xb24a por donde va en la columna de fichas
+C 0xb24f a por donde va en la columna de fichas
+C 0xb25a por donde va en la columna 29 de la ventana
+C 0xb25f por donde va en la columna 29 de la ventana
+C 0xb268 a por donde va en la columna 29 de la ventana
+C 0xb274 a medias fichas hasta la columna siguiente
+C 0xb27a las fichas de la fase
+C 0xb27d las fichas de la fase
+C 0xb291 la fase, desde 0
+C 0xb297 el cartel esta cruzando
+C 0xb29f la columna que entra por la derecha
+C 0xb2ad a el cartel esta cruzando
+C 0xb2b2 a el cartel: Y y X
+C 0xb2b7 a la X del cartel
+C 0xb2ba la X del cartel
+C 0xb2be a la X del cartel
+C 0xb2c8 a el cartel esta cruzando
+C 0xb2ce a las patrullas, para volver: columnas
+C 0xb2d4 a las patrullas, para volver: fichas
+C 0xb2da a los solitarios, para volver: columnas
+C 0xb2e0 a los solitarios, para volver: fichas
+C 0xb2e6 a la columna desde la que se vuelve
+C 0xb2ea el cartel: Y y X
+C 0xb2ee el cartel de la flecha
+C 0xb2f5 la fase, desde 0
+C 0xb2fb la columna que entra por la derecha
+C 0xb307 la ventana, 104 lineas de 29 bytes
+C 0xb318 a fila del cursor
+C 0xb31d a columna del cursor
+C 0xb342 a fila del cursor
+C 0xb347 a columna del cursor
+C 0xb37d la fase, desde 0
+C 0xb383 la columna que entra por la derecha
+C 0xb38f el recorrido de quien se sube al coche
+C 0xb392 a el recorrido de quien se sube al coche
+C 0xb395 el recorrido del coche
+C 0xb398 a el recorrido del coche
+C 0xb39d a los pasos que faltan
+C 0xb3a9 los pasos que faltan
+C 0xb3ad a los pasos que faltan
+C 0xb3b6 el recorrido de quien se sube al coche
+C 0xb3c0 quien se sube al coche
+C 0xb3c7 a el recorrido de quien se sube al coche
+C 0xb3ce el recorrido del coche
+C 0xb3dc a el recorrido del coche
+C 0xb3e0 el coche
+C 0xb3f1 la ventana, 104 lineas de 29 bytes
+C 0xb3ff a fila del cursor
+C 0xb404 a columna del cursor
+C 0xb427 a fila del cursor
+C 0xb42c a columna del cursor
+C 0xb44f a fila del cursor
+C 0xb454 a columna del cursor
+C 0xb491 a los colores de esta columna
+C 0xb494 a donde van los colores
+C 0xb49a a los patrones de esta columna
+C 0xb49d a donde van los patrones
+C 0xb4a0 el cuadro, ficha a ficha
+C 0xb4a3 a por donde va el cuadro
+C 0xb4a8 a columnas que faltan
+C 0xb4ad a filas que faltan
+C 0xb4b0 por donde va el cuadro
+C 0xb4b5 a por donde va el cuadro
+C 0xb4be donde van los colores
+C 0xb4c5 a donde van los colores
+C 0xb4c8 donde van los patrones
+C 0xb4cc a donde van los patrones
+C 0xb4cf filas que faltan
+C 0xb4d6 a filas que faltan
+C 0xb4dc los colores de esta columna
+C 0xb4e3 a donde van los colores
+C 0xb4e6 a los colores de esta columna
+C 0xb4e9 los patrones de esta columna
+C 0xb4ed a donde van los patrones
+C 0xb4f0 a los patrones de esta columna
+C 0xb4f3 columnas que faltan
+C 0xb4f8 a columnas que faltan
+C 0xb4fe las fichas del cuadro
+C 0xb501 las fichas del cuadro
+C 0xb514 donde van los patrones
+C 0xb517 a el dibujo o el sonido
+C 0xb51b a la fila, la linea o el canal
+C 0xb523 a la fila, la linea o el canal
+C 0xb52e donde van los colores
+C 0xb531 a el dibujo o el sonido
+C 0xb538 a la fila, la linea o el canal
+C 0xb542 a la fila, la linea o el canal
+C 0xb5a0 la columna que entra por la derecha
+C 0xb5b6 las columnas de la fase
+C 0xb5cf cuantas fichas matan
+C 0xb5d3 las fichas que matan
+C 0xb5e8 cuantas fichas paran
+C 0xb5ec las fichas que paran
+C 0xb5f7 cuantas fichas matan
+C 0xb5fb las fichas que matan
+C 0xb60f a cuantas fichas quedan por mirar
+C 0xb628 cuantas fichas quedan por mirar
+C 0xb62f a cuantas fichas quedan por mirar
+C 0xb63c a cuantas fichas quedan por mirar
+C 0xb64a cuantas fichas quedan por mirar
+C 0xb651 a cuantas fichas quedan por mirar
+C 0xb702 la fila, la linea o el canal
+C 0xb72e a el color de las letras
+C 0xb734 a las vidas
+C 0xb73a a fila del cursor
+C 0xb750 a hay que empezar partida
+C 0xb756 a fila del cursor
+C 0xb76e a fila del cursor
+C 0xb781 a fila del cursor
+C 0xb797 a fila del cursor
+C 0xb7ba a fila del cursor
+C 0xb7e0 a fila del cursor
+C 0xb7ff escribe dentro de la instruccion de 0xA141
+C 0xb802 escribe dentro de la instruccion de 0xA19A
+C 0xb807 escribe dentro de la instruccion de 0xA1E7
+C 0xb80a escribe dentro de la instruccion de 0xA234
+C 0xb81a a la fila, la linea o el canal
+C 0xb823 el logotipo de Dinamic
+C 0xb831 el logotipo de Dinamic
+C 0xb83f el rotulo MEGANOVA
+C 0xb85e a hay que empezar partida
+C 0xb87d a fila del cursor
+C 0xb891 la ultima tecla
+C 0xb8a4 a fila del cursor
+C 0xb8b2 la ultima tecla
+C 0xb8c5 a fila del cursor
+C 0xb8d4 la ultima tecla
+C 0xb8e7 a fila del cursor
+C 0xb8f8 la ultima tecla
+C 0xb90b a fila del cursor
+C 0xb91c la ultima tecla
+C 0xb932 a fila del cursor
+C 0xb943 la ultima tecla
+C 0xb956 a fila del cursor
+C 0xb965 la ultima tecla
+C 0xb978 a fila del cursor
+C 0xb98e a la altura de la flecha del menu
+C 0xb996 a ya esta puesto el joystick
+C 0xb99b a una variable que no lee nadie
+C 0xb9a3 escribe dentro de la instruccion de 0xA118
+C 0xb9a8 escribe dentro de la instruccion de 0xA178
+C 0xb9ad escribe dentro de la instruccion de 0xA1C5
+C 0xb9b2 escribe dentro de la instruccion de 0xA212
+C 0xb9b7 escribe dentro de la instruccion de 0xA26D
+C 0xb9bf escribe dentro de la instruccion de 0xA30A
+C 0xb9c4 escribe dentro de la instruccion de 0xA318
+C 0xb9c7 ya esta puesto el joystick
+C 0xb9cf ya esta puesto el joystick
+C 0xb9d7 a la altura de la flecha del menu
+C 0xb9df a ya esta puesto el joystick
+C 0xb9e6 las vidas
+C 0xb9ea a las vidas
+C 0xb9f8 las vidas
+C 0xb9fc a las vidas
+C 0xba02 a fila del cursor
+C 0xba07 a los ceros de delante
+C 0xba0a las vidas
+C 0xba14 a fila del cursor
+C 0xba19 a con que tecla acaba el INPUT
+C 0xba42 a fila del cursor
+C 0xba6e a un sitio de la zona del INPUT
+C 0xba88 a fila del cursor
+C 0xbaa7 escribe dentro de la instruccion de 0xB696
+C 0xbad1 a fila del cursor
+C 0xbad6 a columna del cursor
+C 0xbafb escribe dentro de la instruccion de 0xB696
+C 0xbb1e a el cartel esta cruzando
+C 0xbb2a a fila del cursor
+C 0xbb4b a fila del cursor
+C 0xbb8e a el canal B
+C 0xbb91 a el canal C
+C 0xbb96 a el registro 7 del PSG
+C 0xbbb5 la fila, la linea o el canal
+C 0xbbc4 el canal A de los efectos
+C 0xbbca el canal B
+C 0xbbce si un efecto espera a que acabe el otro
+C 0xbbd8 el dibujo o el sonido
+C 0xbbe7 sus notas
+C 0xbbf6 sus notas
+C 0xbbf9 sus notas
+C 0xbbff el canal A de los efectos
+C 0xbc06 en marcha
+C 0xbc0c los cuadros de la nota
+C 0xbc17 los cuadros de espera entre notas
+C 0xbc1a los cuadros de la nota
+C 0xbc1d sus notas
+C 0xbc20 sus notas
+C 0xbc2c el registro 7 del PSG
+C 0xbc33 a el registro 7 del PSG
+C 0xbc40 el registro 7 del PSG
+C 0xbc4c su mascara de ruido
+C 0xbc50 a el registro 7 del PSG
+C 0xbc5b sus notas
+C 0xbc5e sus notas
+C 0xbcbe a por donde va la lista de la cancion
+C 0xbcc1 por donde va la lista de la cancion
+C 0xbcdc la cancion no se repite
+C 0xbce2 a la cancion no se repite
+C 0xbcec sus notas
+C 0xbcef sus notas
+C 0xbcfd a por donde va la lista de la cancion
+C 0xbd00 la envolvente
+C 0xbd15 a hay un efecto con musica
+C 0xbd22 las notas del canal B
+C 0xbd28 hay un efecto con musica
+C 0xbd2e no pisar un efecto con otro
+C 0xbd33 el dibujo o el sonido
+C 0xbd37 a por donde va
+C 0xbd3d a hay un efecto con musica
+C 0xbd5a los tres canales de la cancion
+C 0xbd64 sus notas
+C 0xbd6b los cuadros de la nota
+C 0xbd78 los cuadros de la nota
+C 0xbd8c escribe dentro de la instruccion de 0xBD53
+C 0xbd94 escribe dentro de la instruccion de 0xBD53
+C 0xbd9a sus notas
+C 0xbd9d sus notas
+C 0xbda0 por donde va la envolvente
+C 0xbda7 por donde va la envolvente
+C 0xbdb5 hay un efecto con musica
+C 0xbdba los cuadros de su nota
+C 0xbdc1 a los cuadros de su nota
+C 0xbdc5 el ritmo del efecto con musica
+C 0xbdc8 a los cuadros de su nota
+C 0xbdcb por donde va
+C 0xbdd4 a hay un efecto con musica
+C 0xbdee a por donde va
+C 0xbe21 por donde va la envolvente
+C 0xbe29 su envolvente
+C 0xbecb las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+C 0xbee3 a el recorrido de la patrulla
+C 0xbee8 a los cuadros de la patrulla
+C 0xbeee cuantas naves
+C 0xbef1 a las naves que quedan
+C 0xbef6 a las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+C 0xbefc en que esta cada nave
+C 0xbf08 cuantas naves
+C 0xbf0b a la nave que se mira
+C 0xbf0e las naves de la patrulla: Y y X
+C 0xbf1a lo que avanza en X
+C 0xbf1d a el paso de la patrulla
+C 0xbf24 cuanto, en X
+C 0xbf27 lo que avanza en Y
+C 0xbf2a lo que avanza en X
+C 0xbf31 la nave que se mira
+C 0xbf38 a la nave que se mira
+C 0xbf44 el paso de la patrulla
+C 0xbf48 lo que avanza en Y
+C 0xbf4b lo que avanza en X
+C 0xbf4f las naves de la patrulla: Y y X
+C 0xbf52 en que esta cada nave
+C 0xbf55 la ficha de la patrulla
+C 0xbf59 el recorrido de la patrulla
+C 0xbf5d cuantas naves
+C 0xbf60 a la nave que se mira
+C 0xbf80 los cuadros de la patrulla
+C 0xbf8d la nave que se mira
+C 0xbf94 a la nave que se mira
+C 0xbf9d los cuadros de la patrulla
+C 0xbfa1 a los cuadros de la patrulla
+C 0xbfe2 las naves que quedan
+C 0xbfe9 a las naves que quedan
+C 0xc00a los cuadros de la patrulla
+C 0xc00e cuantos pasos
+C 0xc026 las naves que quedan
+C 0xc02d a las naves que quedan
+C 0xc035 la nave que se mira
+C 0xc039 cuantas naves
+C 0xc03d los cuadros entre naves
+C 0xc068 la nave: Y y X
+C 0xc06e a el lado del segundo cuerpo
+C 0xc082 los dibujos de la fase
+C 0xc0f0 a en que esta la nave de la patrulla
+C 0xc0f9 a los tiros que faltan
+C 0xc0fc los tiros: ocho de cinco bytes
+C 0xc100 a el tiro que se mira
+C 0xc125 a el lado del segundo cuerpo
+C 0xc13c los tiros que faltan
+C 0xc140 a los tiros que faltan
+C 0xc14b el tiro que se mira
+C 0xc151 en que esta la nave de la patrulla
+C 0xc156 el sonido de la explosion
+C 0xc159 a el dibujo o el sonido
+C 0xc15e a la fila, la linea o el canal
+C 0xc171 a hay puntos que sumar
+C 0xc180 a el lado del segundo cuerpo
+C 0xc191 cuanto se han separado los tres tiros
+C 0xc198 a el lado del segundo cuerpo
+C 0xc1aa cuanto se han separado los tres tiros
+C 0xc1b5 a el lado del segundo cuerpo
+C 0xc1c7 cuales de los tres tiros han dado ya
+C 0xc1d4 a cuales de los tres tiros han dado ya
+C 0xc1da cuales de los tres tiros han dado ya
+C 0xc1e7 a cuales de los tres tiros han dado ya
+C 0xc1ed cuales de los tres tiros han dado ya
+C 0xc1fa a cuales de los tres tiros han dado ya
+C 0xc209 a el lado del segundo cuerpo
+C 0xc220 el lado del primero
+C 0xc23a el alto del primero
+C 0xc254 a el lado del primero
+C 0xc261 a el alto del primero
+C 0xc264 el lado del segundo cuerpo
+C 0xc267 a el lado del segundo
+C 0xc274 a el alto del segundo
+C 0xc27e el lado del segundo
+C 0xc28a el alto del segundo
+C 0xc295 el lado del segundo
+C 0xc2ac a la nave ha chocado
+C 0xc2b6 a las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+C 0xc2d0 la columna que entra por la derecha
+C 0xc2d3 la lista de columnas de las patrullas
+C 0xc2f4 a la lista de columnas de las patrullas
+C 0xc2fb la lista de fichas de las patrullas
+C 0xc309 a la lista de fichas de las patrullas
+C 0xc30e a las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+C 0xc319 a las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+L 0x8b65 vuelca_ventana_lib_1

@@ -1,0 +1,176 @@
+B 0x9C40 ===== EL ARRANQUE ===== El BASIC entra aqui con USR. Carga la primera fase, que en la cinta va detras.
+L 0x9c40 arranque
+* 9c40:borde negro ; 9c45:RAM en la pagina 1 e interrupcion propia ; 9c48:la A: el nombre del fichero que se busca ; 9c4d:a la RAM de la pagina 1 ; 9c50:hasta aqui ; 9c53:lo lee de la cinta ; 9c56:DE vuelve a 0 si todo ha ido bien ; 9c59:con un error de cinta, reinicia el MSX ; 9c62:y sigue
+D 0x9c65 0x9c67 resto_9c65 Dos bytes sin uso conocido
+D 0x9c67 0x9c69 volverColumna La columna desde la que se sigue al perder una vida
+D 0x9c69 0x9c71 volverListas Por donde van las cuatro listas de enemigos en ese sitio
+D 0x9c71 0x9c72 fondoParado 1 con el fondo parado
+D 0x9c72 0x9c73 sinLector_9c72 La ponen a 0 y no la mira nadie
+D 0x9c73 0x9c76 sinTiros Con un valor distinto de 0 no se podria disparar; nadie lo escribe
+D 0x9c76 0x9c77 empiezaPartida 1 para empezar partida en la vuelta siguiente
+D 0x9c77 0x9c78 hayTriple 1 con un tiro triple en el aire
+D 0x9c78 0x9c79 cuentaDoble De dos en dos: un tiro doble y otro normal
+D 0x9c79 0x9c7a botonPulsado 1 mientras no se suelta el boton
+D 0x9c7a 0x9c7c pNave El dibujo de la nave: el suyo o el de la explosion
+D 0x9c7c 0x9c80 resto_9c7c Cuatro bytes que no lee nadie; los dos ultimos son 20000
+D 0x9c80 0x9c88 cuentaTiros Un contador que solo baja 0xA36D, y siete ceros
+D 0x9c88 0x9c89 fichasPorMirar Las que faltan en un choque con el fondo
+D 0x9c89 0x9c8e resto_9c89 Cinco bytes sin uso conocido
+L 0x9c8e prepara
+* 9c8e:sin efecto: A cambia enseguida ; 9c90:las letras que ha dejado la pantalla de carga ; 9c96:celeste sobre negro ; 9c98:el color de la ventana es el de la ficha 0 del cuadro ; 9c9b:las letras, de dos colores: azul claro arriba ; 9c9d:cuatro lineas ; 9ca9:y verde abajo ; 9cab:las otras cuatro ; 9cb7:el nop de 0xD8D3 pasa a ser inc de: un color por linea ; 9cbc:nada tapado
+L 0x9cbf al_menu
+B 0x9CBF Aqui se vuelve al acabar una partida
+* 9cbf:el menu, hasta que se elige empezar ; 9cc2:calla la musica ; 9cc5:y prepara los efectos
+B 0x9CC8 ===== EL BUCLE ===== Una vuelta por cada medio caracter que avanza el fondo
+L 0x9cc8 bucle
+* 9cc8:si hay que empezar, pone la pantalla y las variables ; 9ccb:la nave: su dibujo o su explosion ; 9cce:solo en la segunda fase: el cartel ; 9cd1:los satelites ; 9cd4:las vidas ; 9cd7:los tiros ; 9cda:las estrellas ; 9cdd:espera al cuadro ; 9cde:y una pausa fija
+L 0x9ce0 bucle_pausa
+L 0x9ce2 bucle_pausa_dentro
+* 9ce2:240 veces, y cuatro veces todo ; 9ce8:la ventana, a la pantalla ; 9ceb:quita las estrellas ; 9cee:y los dibujos ; 9cf1:solo en la tercera fase: el final ; 9cf4:solo en la primera: la entrada en Sanmuloc ; 9cf7:siempre es 0 ; 9cff:el teclado
+L 0x9d02 bucle_fondo
+* 9d07:parado con el guardian vencido ; 9d0a:corre el fondo
+L 0x9d0d bucle_enemigos
+* 9d12:parados mientras explota la nave ; 9d15:los que van sueltos ; 9d18:las patrullas
+L 0x9d1b bucle_resto
+* 9d20:cinco puntos mas y al marcador ; 9d23:los premios: la velocidad ; 9d26:el guardian ; 9d29:solo en la segunda fase: su final ; 9d2c:la vida ; 9d2f:el disparo triple ; 9d32:el disparo doble ; 9d35:y otra vez
+L 0x9d38 mira_si_empieza
+* 9d3d:partida nueva
+L 0x9d41 ret_9d41
+C 0x9d41 a este ret y a lo que sigue no llega nadie
+D 0x9d42 0x9d4d resto_9d42 Restos de otra version: borraba 377 bytes desde 0xB414, que hoy son codigo
+B 0x9D4D Limpia la ventana y hace pasar 57 medios caracteres de fondo de golpe: al acabar esta llena
+L 0x9d4d llena_ventana
+* 9d50:104 x 29 bytes ; 9d56:57 pasos ; 9d58:desde la columna de volver ; 9d5e:y con la primera columna por entrar
+L 0x9d63 llena_ventana_paso
+B 0x9D6B ===== EMPEZAR PARTIDA =====
+L 0x9d6b empieza
+* 9d6e:la primera columna del recorrido ; 9d77:todo a cero ; 9d82:sin satelites ; 9d85:con el disparo normal ; 9da2:si no es la segunda fase, el 0 o el 2 se queda
+L 0x9da7 empieza_pantalla
+* 9da7:solo la segunda fase empieza sin estrellas ; 9daa:apaga la pantalla mientras pinta ; 9dad:el cuadro del juego ; 9db3:fila 19 ; 9db8:columna 2 ; 9dc7:fila 21 ; 9dcc:columna 2 ; 9ddb:fila 17 ; 9de0:columna 12 ; 9df1:fila 19 ; 9df6:columna 25 ; 9e03:fila 21 ; 9e08:columna 26 ; 9e13:ninguna patrulla todavia ; 9e18:los principios de las cuatro listas, con 0x35E8 de menos ; 9e3c:la X ; 9e3e:y la Y; el numero lo cambia cada fase (0xAF0B y 0xAFA8) ; 9e4b:ningun solitario ; 9e51:los ocho tiros
+D 0x9dc0 0x9dc7 t_puntos PUNTOS
+D 0x9dd4 0x9ddb t_ceros Seis ceros: el ultimo no cambia nunca, y por eso los puntos van de diez en diez
+D 0x9de8 0x9df1 t_municion MUNICION, encima del icono del arma
+D 0x9dfe 0x9e03 t_vida VIDA
+D 0x9e10 0x9e13 t_ceros2 00
+L 0x9e61 icono_normal
+* 9e61:linea 152, columna 13 ; 9e67:24 lineas de 6 caracteres ; 9e6a:amarillo ; 9e6c:lo pinta
+B 0x9E70 ===== LA NAVE ===== La pinta, y si ha chocado lleva la cuenta de la explosion
+L 0x9e70 nave_del_jugador
+* 9e75:acaba de chocar ; 9e7d:ya estaba explotando ; 9e80:D, la X; E, la Y ; 9e85:seis lineas mas abajo de su borde ; 9e88:dos fichas de alto ; 9e8a:y en su morro: seis medios caracteres a la derecha ; 9e8c:hay una ficha que mata?
+L 0x9e94 nave_pinta
+* 9ea0:siempre es 0 ; 9ea1:la pinta
+L 0x9ea5 nave_choca
+* 9ead:cuadros de espera entre notas ; 9eb0:canal B ; 9eb3:suena ; 9ebb:ni teclado ; 9ebe:ni enemigos ; 9ecb:nueve pasos
+L 0x9ed0 nave_explosion
+* 9ed3:el dibujo que toca ; 9edb:y el siguiente ; 9ee5:no ha acabado ; 9ee8:quita los dibujos ; 9eef:la nave, a un sitio cualquiera: luego se cambia ; 9ef3:0x2D50, fuera del recorrido: luego tambien se cambia ; 9eff:todo a cero: se pierden el arma y los satelites
+L 0x9f3d nave_otra_vez
+* 9f3d:la ventana, vacia ; 9f40:una vida menos; con 0, GAME OVER y no vuelve ; 9f43:un ret en la rutina que da color a las letras ; 9f45:asi salen del color de la ventana ; 9f48:fila 6 ; 9f4d:columna 12 ; 9f5e:fila 8 ; 9f63:columna 13 ; 9f71:y se deja como estaba (ld a,l) ; 9f79:el fondo desde la columna de volver ; 9f81:espera una tecla ; 9f84:y todo como estaba en ese sitio ; 9fa2:cuadra la Y y la X ; 9fae:el icono, el normal
+D 0x9f55 0x9f5e t_player PLAYER 1. No hay segundo jugador
+D 0x9f6b 0x9f71 t_ready READY
+B 0x9FB2 Vacia la lista de solitarios y deja sus fichas a punto para otra vez
+L 0x9fb2 quita_solitarios
+L 0x9fbe quita_solitario
+* 9fbe:la ficha del enemigo ; 9fc2:que empiece de nuevo la proxima vez
+D 0x9fcb 0x9fdd explosionNave Los dibujos 5, 6, 7, 8, 9, 7, 9, 7 y 9 de la fase: la explosion de la nave
+F 0x9fcb w9
+D 0x9fdd 0x9fdf pExplosion Por donde va
+D 0x9fdf 0x9fe0 cuentaExplosion Los pasos que faltan
+D 0x9fe0 0x9fe1 explotando 10 mientras explota
+B 0x9FE1 Un byte de la ventana: B, la columna y C, la linea
+L 0x9fe1 sitio_en_ventana
+L 0x9fe5 sitio_columna
+L 0x9ff1 sitio_linea
+* 9fed:29 bytes por linea
+B 0x9FF5 ===== LAS ESTRELLAS ===== Puntos que se mueven solos. No los hay en la primera mitad de la segunda fase
+D 0x9ff5 0xa025 estrellas Doce estrellas: linea, columna, si es rapida y el bit que se ve
+F 0x9ff5 4
+D 0xa025 0xa057 estrellasPintadas Donde se han pintado y que habia: tres bytes por estrella
+D 0xa057 0xa059 cuentaEstrellas Las que faltan y las pintadas
+L 0xa059 mueve_estrellas
+* a059:doce ; a063:con el fondo parado, no
+L 0xa072 estrella
+* a075:linea y columna ; a078:HL, su byte en la ventana ; a083:solo si ahi no hay nada ; a089:se apunta para quitarla
+L 0xa090 estrella_lenta
+* a093:un punto a la izquierda ; a099:sale del byte ; a09c:sigue en el
+L 0xa09f estrella_rapida
+* a0a2:solo si ahi no hay nada
+L 0xa0ac estrella_rapida_mueve
+* a0af:tres puntos a la izquierda ; a0b7:sigue en el byte
+L 0xa0ba estrella_columna
+* a0bd:un caracter a la izquierda ; a0c3:sigue en la ventana ; a0c6:vuelve por la derecha
+L 0xa0cb estrella_siguiente
+* a0cf:acaba la cuenta ; a0d3:cuatro bytes por estrella
+L 0xa0de apunta_estrella
+* a0de:donde esta ; a0e4:que habia ; a0eb:una mas
+L 0xa0f5 quita_estrellas
+* a0fe:ninguna
+L 0xa100 quita_estrella
+* a106:lo que habia
+B 0xA118 ===== EL MANDO ===== Los numeros de tecla estan dentro de las instrucciones, y el menu los cambia. Tambien lo que avanza la nave:
+B 0xA118 3 lineas y 2 medios caracteres o, con la capsula de velocidad, 5 y 3. Los satelites se mueven con ella.
+L 0xa118 mando
+* a118:arriba: Q de fabrica ; a120:explotando o yendose ; a122:pulsada? ; a128:D, la X; E, la Y ; a12c:un caracter a la derecha de su borde ; a12e:en su borde de arriba ; a130:cinco medios caracteres ; a132:que hay? ; a137:una ficha que para: no sube ; a13b:una que mata: choca ; a141:lo que sube; el numero lo cambian 0xAACC y 0xB7FF ; a143:el tope de arriba ; a145:cabe ; a147:se saldria: no sube
+D 0xa149 0xa150 resto_a149 Restos: una salida que dejaba la nave en la linea 0x4A. No llega nadie
+L 0xa150 mando_sube
+* a157:y los satelites con ella ; a15b:la Y del primero ; a166:la del segundo ; a171:la del tercero
+L 0xa178 mando_abajo
+* a178:abajo: A de fabrica ; a17b:pulsada? ; a181:D, la X; E, la Y ; a187:24 lineas mas abajo: justo debajo ; a190:una ficha que para ; a194:una que mata ; a19a:lo que baja; lo cambian 0xAACF y 0xB802 ; a19c:el tope de abajo ; a1a7:los satelites ; a1ae:la Y del primero ; a1b1:la del segundo ; a1bb:la del tercero
+L 0xa1c5 mando_derecha
+* a1c5:derecha: P de fabrica ; a1c8:pulsada? ; a1ce:D, la X; E, la Y ; a1d2:un caracter antes ; a1d5:seis lineas mas abajo ; a1d8:dos fichas de alto ; a1da:su morro ; a1e1:choca ; a1e7:lo que avanza; lo cambian 0xAAD4 y 0xB807 ; a1e9:el tope de la derecha ; a1f4:los satelites ; a1fe:la X del segundo ; a208:la del tercero
+L 0xa212 mando_izquierda
+* a212:izquierda: O de fabrica ; a215:pulsada? ; a21b:D, la X; E, la Y ; a21f:un caracter despues ; a222:seis lineas mas abajo ; a225:0xFF: mira un caracter a la izquierda ; a227:dos fichas de alto ; a22e:choca ; a234:lo que retrocede; lo cambian 0xAAD7 y 0xB80A ; a236:el tope de la izquierda ; a238:cabe ; a23a:el tope justo tambien vale ; a23c:se saldria: no se mueve
+D 0xa23e 0xa245 resto_a23e Restos, como los de 0xA149
+L 0xa245 mando_retrocede
+* a24c:los satelites ; a250:la X del primero ; a25b:la del segundo ; a266:la del tercero
+L 0xa26d mando_dispara
+* a26d:disparo: espacio de fabrica ; a270:pulsado? ; a27b:siempre 0 ; a283:hasta que no se suelte no vuelve a tirar, y mientras tampoco se miran la pausa ni abortar ; a28a:cuadros de espera entre notas ; a28f:canal B ; a292:suena ; a29d:diez sitios, aunque solo se mueven ocho
+L 0xa29f busca_tiro
+* a2a2:este esta libre ; a2aa:no hay sitio; tampoco se miran
+L 0xa2ab nuevo_tiro
+* a2b2:sale a la altura de la mitad de la nave ; a2b5:su Y ; a2b8:su X ; a2bb:de que clase ; a2be:la clase ; a2c1:su dibujo
+L 0xa2c8 que_tiro
+* a2cd:doble ; a2d1:triple
+L 0xa2d3 tiro_normal
+* a2d3:clase 1
+L 0xa2d9 tiro_doble
+* a2e0:este, normal ; a2e2:cada dos ; a2e7:clase 4: va el doble de rapido
+L 0xa2ed tiro_triple
+* a2f2:solo puede haber uno en el aire: los demas, normales ; a2f9:clase 6: son tres
+L 0xa2ff mando_choca
+L 0xa305 mando_pausa
+* a305:suelto: ya se puede volver a tirar ; a30a:pausa: RETURN de fabrica ; a30c:pulsada?
+L 0xa311 pausa_juego
+* a311:se sale con el boton de disparo elegido en el menu; de fabrica aqui pone 0x30, SHIFT ; a313:pulsado?
+L 0xa318 mando_aborta
+* a318:abortar: CTRL de fabrica ; a31a:pulsada? ; a31e:tira la vuelta al bucle ; a31f:y al menu
+D 0xa322 0xa323 ret_a322 Un ret al que no llega nadie
+B 0xA323 ===== LOS TIROS ===== Ocho sitios de cinco bytes en 0xFDE8: clase, Y, X y dibujo. Clase 0, libre
+L 0xa323 mueve_tiros
+L 0xa328 mueve_tiro
+* a329:normal ; a32e:doble ; a333:triple ; a338:el siguiente
+L 0xa33f tiro_uno
+* a344:un valor que no usa la rutina siguiente ; a346:choca con el fondo? ; a34c:cuatro medios caracteres por vuelta ; a34e:se sale por la derecha
+L 0xa357 tiro_pinta
+* a360:lo pinta ; a365:un valor cualquiera, para que las comparaciones que siguen no entren
+L 0xa368 tiro_acaba
+* a368:sitio libre ; a36d:nadie mira esta cuenta
+L 0xa379 tiro_cuatro
+* a381:ocho medios caracteres; este no choca con el fondo ; a385:se acaba
+L 0xa38f tiro_seis
+* a397:cuatro medios caracteres; tampoco choca ; a39b:se acaban los tres ; a3a5:ha dado ya el del centro? ; a3a9:lo pinta
+L 0xa3ac tiro_seis_abajo
+* a3af:se separan ocho lineas mas ; a3b4:hasta 34 ; a3bd:el de abajo ; a3c2:ha dado ya? ; a3c6:lo pinta
+L 0xa3c9 tiro_seis_arriba
+* a3d0:el de arriba ; a3d5:ha dado ya? ; a3d9:lo pinta
+L 0xa3dc tiro_seis_fin
+L 0xa3df tiro_seis_todos
+* a3df:han dado los tres: se acaba
+L 0xa3eb pinta_centro
+L 0xa3fc tope_separacion
+L 0xa402 tiro_seis_acaba
+* a402:sitio libre ; a40d:ya se puede tirar otro triple
+L 0xa415 pinta_lado
+L 0xa426 tiro_y_fondo
+* a42c:un caracter por delante ; a42e:dos fichas de alto ; a430:hay una que mata? ; a437:no
+L 0xa438 tiro_choca
+* a43e:cuadros de espera entre notas ; a443:canal B ; a448:suena ; a44d:tira la vuelta: el tiro se acaba

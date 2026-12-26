@@ -1,0 +1,254 @@
+B 0xA452 ===== LOS SOLITARIOS ===== HL, la ficha. Los 13 primeros bytes son sus variables y su cabecera; detras, sus pasos, de dos bytes:
+B 0xA452 la direccion (1 arriba, 3 derecha, 5 abajo, 7 izquierda, como la palanca; 0 quieto), con el bit 7 si dispara y el 6 si dispara hacia
+B 0xA452 la izquierda, y el dibujo. Devuelve 10 cuando ha terminado.
+L 0xa452 solitario
+* a455:los pasos empiezan 13 bytes mas alla ; a45c:0: acaba de salir ; a463:su Y de salida ; a466:siempre par, como la X ; a475:primer paso ; a478:sin explotar ; a47b:sin tiro ; a480:ya esta en marcha
+L 0xa483 solitario_paso
+* a488:explotando ; a48b:el paso que toca ; a491:el primero
+L 0xa494 solitario_busca_paso
+* a494:dos bytes por paso
+L 0xa49a solitario_mueve
+* a49a:la direccion ; a49d:sin los bits del disparo ; a4a7:lo mueve ; a4aa:su Y y su X ; a4b0:el dibujo ; a4bd:147 bytes cada uno
+L 0xa4c0 solitario_dibujo
+L 0xa4c3 solitario_pinta
+* a4ca:lo pinta ; a4db:la nave, cuatro medios caracteres de lado ; a4e0:el enemigo, cinco ; a4e2:se tocan? ; a4e7:la nave explota ; a4ec:y el enemigo desaparece ; a4f1:ha terminado
+L 0xa4f4 solitario_sigue
+* a4f4:le ha dado un tiro? ; a502:quedan pasos ; a509:sin tiro en el aire: ha terminado ; a50c:10: solo queda el tiro
+L 0xa514 solitario_dispara
+* a519:ya hay uno ; a51c:bit 7: en este paso tira ; a521:bit 6: hacia que lado ; a527:2: a la derecha
+L 0xa52e solitario_dispara_izq
+* a52e:1: a la izquierda
+L 0xa533 solitario_tiro_nuevo
+* a536:sale de su mitad ; a549:cuadros de espera entre notas ; a54e:canal A ; a557:suena
+L 0xa55e tiro_enemigo
+* a563:a la derecha ; a568:cuatro medios caracteres ; a56f:sigue en la ventana
+L 0xa571 tiro_enemigo_acaba
+* a57b:y el que tiro ya no estaba
+L 0xa57f tiro_enemigo_derecha
+* a589:se sale
+L 0xa58b tiro_enemigo_pinta
+* a596:lo pinta ; a5a5:la nave, cinco lineas mas abajo ; a5aa:dos medios caracteres de lado ; a5af:y la nave, cuatro ; a5b1:se tocan? ; a5b8:los satelites paran los tiros ; a5bc:sin ellos, la nave explota
+L 0xa5c1 tiro_enemigo_gasta
+B 0xA5C7 Mueve un enemigo en una de las ocho direcciones de la palanca. C, la Y; B, la X; ficha +5 y +6, lo que avanza
+L 0xa5c7 mueve_en
+* a5c9:quieto ; a5cc:1, 2 y 8: hacia arriba ; a5d8:4, 5 y 6: hacia abajo ; a5e4:3: derecha ; a5e6:7: izquierda
+L 0xa5e8 mueve_arriba
+* a5ea:8: arriba y a la izquierda ; a5ef:2: arriba y a la derecha
+L 0xa5f9 mueve_abajo
+* a5fb:6: abajo y a la izquierda ; a600:4: abajo y a la derecha
+L 0xa609 mueve_izquierda
+* a60f:para que no case con ninguna otra direccion
+L 0xa612 mueve_derecha
+* a617:lo mismo
+L 0xa61a solitario_explota
+* a61f:solo queda su tiro ; a627:el dibujo 0
+L 0xa62d solitario_explota_1
+* a631:el dibujo 1
+L 0xa637 solitario_explota_2
+* a63b:el dibujo 2
+L 0xa641 solitario_explota_3
+* a645:el dibujo 3
+L 0xa652 solitario_explota_fin
+* a65c:aun hay un tiro suyo en el aire ; a664:ha terminado
+L 0xa667 solitario_deja_tiro
+L 0xa66e solitario_explota_paso
+L 0xa675 solitario_explota_pinta
+* a67f:lo pinta
+L 0xa692 solitario_acaba
+* a692:la ficha queda lista para otra vez ; a697:10: que lo quiten de la lista
+D 0xa69a 0xa69b tirosPorMirar Los que faltan
+D 0xa69b 0xa69d pTiroMirado El que se mira
+B 0xA69D Los tiros contra un solitario. Solo mira los seis primeros de los ocho
+L 0xa69d tiros_y_solitario
+* a6a5:seis
+L 0xa6ad tiros_y_solitario_uno
+* a6b3:libre ; a6b8:triple ; a6bd:de la clase 7 no hay ninguno ; a6c2:de la clase 5, tampoco ; a6c7:doble ; a6cb:su Y ; a6cd:su X ; a6d1:dos medios caracteres de lado ; a6d6:y el enemigo, seis ; a6da:se tocan? ; a6df:si ; a6e2:no
+L 0xa6e5 tiros_y_solitario_salta
+L 0xa6ea tiros_y_solitario_sig
+L 0xa6f7 solitario_dado
+* a6f7:el tiro se gasta
+L 0xa6fd solitario_tocado
+* a703:cuadros de espera entre notas ; a708:canal B ; a70f:suena ; a71b:empieza a explotar
+L 0xa723 triple_y_solitario
+* a72a:dos medios caracteres de lado ; a72f:y el enemigo, seis ; a734:le da el del centro? ; a73a:si ; a740:el de abajo ; a742:dos ; a747:seis ; a74c:le da? ; a752:si ; a755:el de arriba ; a75f:dos ; a764:seis ; a768:le da? ; a76d:si ; a770:ninguno
+L 0xa773 centro_da
+* a776:la primera vez ; a77a:ese tiro ya se gasto
+L 0xa77d centro_da_si
+L 0xa785 abajo_da
+* a788:la primera vez ; a78c:ese tiro ya se gasto
+L 0xa78f abajo_da_si
+L 0xa797 arriba_da
+* a79a:la primera vez ; a79e:ese tiro ya se gasto
+L 0xa7a1 arriba_da_si
+L 0xa7a9 doble_y_solitario
+* a7b0:tres medios caracteres de lado ; a7b5:y el enemigo, seis ; a7b9:se tocan? ; a7be:si, y el tiro doble no se gasta ; a7c1:no
+L 0xa7c4 solitarios
+* a7c4:toca sacar otro? ; a7cc:ninguno
+L 0xa7d2 solitarios_uno
+* a7d2:su ficha ; a7db:lo mueve y lo pinta ; a7e3:ha terminado
+L 0xa7ea solitarios_sig
+L 0xa7ed solitarios_quita
+* a7f4:uno menos ; a7f8:era el unico ; a7fa:cuantos hay detras en la lista ; a7fb:era el ultimo
+L 0xa7fe solitarios_junta
+* a7fe:los de detras, un sitio adelante
+B 0xA817 Saca un solitario si la columna que entra es la suya. Tiene que ser esa justa: la lista va en orden y no se salta ninguno
+L 0xa817 sale_solitario
+* a820:las listas van con 0x35E8 de menos ; a826:la columna de su salida ; a82e:no es ; a831:no es ; a832:el siguiente de la lista ; a848:el puntero de su ficha ; a84c:tambien con 0x35E8 de menos ; a85c:la lista de los que hay, vacia
+L 0xa85f sale_solitario_hueco
+L 0xa863 sale_solitario_apunta
+* a863:su ficha, al final de la lista ; a869:uno mas
+D 0xa86e 0xa882 enMarcha Los solitarios en marcha: sitio para diez punteros
+D 0xa882 0xa883 cuantosEnMarcha Cuantos hay
+D 0xa883 0xa887 pSolitarios Por donde van las dos listas de solitarios
+B 0xA887 ===== LAS CAPSULAS ===== Cinco premios, cada uno en su columna de cada fase. Los cinco hacen lo mismo: salen por la derecha, van
+B 0xA887 hacia la izquierda y se van en el borde izquierdo de la ventana. Al salir una, el sitio desde el que se sigue al perder una vida pasa a
+B 0xA887 ser ese, aunque no se coja. Los numeros los cambian 0xAF05 y 0xAF9D en cada fase.
+D 0xa887 0xa88c vida La vida: la columna en la que sale, su Y, su X y si esta a la vista
+L 0xa88c premio_vida
+* a891:ya ha salido ; a89d:no es su columna ; a8a0:no es su columna ; a8a7:de una lista a la otra hay 50 bytes ; a8aa:las patrullas que toquen despues ; a8b4:y los solitarios ; a8ba:los solitarios, 100 bytes mas alla ; a8bf:donde aparecera la nave ; a8ca:sale a esta altura ; a8cf:por la derecha
+L 0xa8d4 premio_vida_mueve
+* a8d7:dos medios caracteres a la izquierda ; a8dc:sigue en la ventana? ; a8e1:se va
+L 0xa8e7 premio_vida_pinta
+* a8eb:la capsula ; a8f6:cuatro medios caracteres de lado ; a8fb:la nave, cinco ; a8fd:se tocan? ; a901:suena ; a904:una vida mas
+D 0xa90d 0xa912 triple El disparo triple: la columna en la que sale, su Y, su X y si esta a la vista
+L 0xa912 premio_triple
+* a917:ya ha salido ; a923:no es su columna ; a926:no es su columna ; a92d:34 columnas antes ; a935:las patrullas que toquen despues ; a93f:y los solitarios ; a945:los solitarios, 100 bytes mas alla ; a94a:donde aparecera la nave ; a955:sale a esta altura ; a95a:por la derecha
+L 0xa95f premio_triple_mueve
+* a962:dos medios caracteres a la izquierda ; a967:sigue en la ventana? ; a96c:se va
+L 0xa972 premio_triple_pinta
+* a976:la capsula ; a981:cuatro medios caracteres de lado ; a986:la nave, cinco ; a988:se tocan? ; a98c:suena ; a98f:linea 152, columna 13 ; a995:24 lineas de 6 caracteres ; a998:amarillo ; a99a:cambia el icono ; a99d:el arma, la triple
+D 0xa9a8 0xa9ad doble El disparo doble: la columna en la que sale, su Y, su X y si esta a la vista
+L 0xa9ad premio_doble
+* a9b2:ya ha salido ; a9be:no es su columna ; a9c1:no es su columna ; a9c8:40 columnas antes ; a9d0:las patrullas que toquen despues ; a9da:y los solitarios ; a9e0:los solitarios, 100 bytes mas alla ; a9e5:donde aparecera la nave ; a9f0:sale a esta altura ; a9f5:por la derecha
+L 0xa9fa premio_doble_mueve
+* a9fd:dos medios caracteres a la izquierda ; aa02:sigue en la ventana? ; aa07:se va
+L 0xaa0d premio_doble_pinta
+* aa11:la capsula ; aa1c:cuatro medios caracteres de lado ; aa21:la nave, cinco ; aa23:se tocan? ; aa27:suena ; aa2a:linea 152, columna 13 ; aa30:24 lineas de 6 caracteres ; aa33:amarillo ; aa35:cambia el icono ; aa38:el arma, la doble
+D 0xaa43 0xaa48 velocidad La velocidad: la columna en la que sale, su Y, su X y si esta a la vista
+L 0xaa48 premio_velocidad
+* aa4d:ya ha salido ; aa59:no es su columna ; aa5c:no es su columna ; aa63:34 columnas antes ; aa6b:las patrullas que toquen despues ; aa75:y los solitarios ; aa7b:los solitarios, 100 bytes mas alla ; aa80:donde aparecera la nave ; aa8b:sale a esta altura ; aa90:por la derecha
+L 0xaa95 premio_velocidad_mueve
+* aa98:hacia la izquierda; en la segunda fase la primera instruccion cambia ; aa9d:sigue en la ventana? ; aaa2:se va
+L 0xaaa8 premio_velocidad_pinta
+* aaac:la capsula ; aab1:escribe en la ROM: no hace nada ; aabc:cuatro medios caracteres de lado ; aac1:la nave, cinco ; aac3:se tocan? ; aac7:suena ; aaca:cinco lineas en vez de tres, dentro de las instrucciones del mando ; aacf:y al bajar ; aad2:tres medios caracteres en vez de dos ; aad7:y al retroceder ; aadf:cuadra la Y y la X
+L 0xaae2 premio_velocidad_fin
+B 0xAAE3 Lleva la nave a una X que da resto 2 al dividirla por 3 y a una Y que da resto 4 al dividirla por 5: con los pasos de la velocidad, 3 y
+B 0xAAE3 5, uno de los topes se compara por igualdad y hay que caer en el
+L 0xaae3 cuadra_nave
+* aae6:entre 3 ; aaf0:ya esta ; aaf6:o una mas y otra vez
+L 0xaafd cuadra_nave_y
+* ab00:entre 5 ; ab0a:ya esta ; ab0e:o una mas y otra vez
+D 0xab15 0xab16 giro Que dibujo de la capsula toca
+B 0xAB16 La capsula gira: un dibujo en cada vuelta, 1, 2, 3, 2
+L 0xab16 capsula
+L 0xab28 capsula_1
+L 0xab37 capsula_2
+L 0xab46 capsula_3
+* ab46:y vuelta a empezar
+L 0xab4e capsula_pinta
+* ab4e:BC, donde
+L 0xab52 suena_premio
+* ab58:canal C ; ab5d:suena
+D 0xab61 0xab66 satelites La columna en la que salen, su Y, su X y en que estado estan
+D 0xab66 0xab73 vuelta La vuelta de los satelites, en direcciones de la palanca: 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7 y 8, con un 0 delante
+F 0xab66 13
+D 0xab73 0xab79 posSatelites La Y y la X de los tres
+D 0xab79 0xab7c pasoSatelites Por donde va cada uno en la vuelta
+L 0xab7c premio_satelites
+* ab81:ya los lleva ; ab86:la capsula esta a la vista ; ab92:no es su columna ; ab95:no es su columna ; ab9c:40 columnas antes ; aba4:las patrullas que toquen despues ; abae:y los solitarios ; abb4:los solitarios, 100 bytes mas alla ; abb9:donde aparecera la nave ; abc4:sale a esta altura ; abc9:por la derecha
+L 0xabce premio_satelites_mueve
+* abd1:dos medios caracteres a la izquierda ; abd6:sigue en la ventana? ; abdb:se va
+L 0xabe1 premio_satelites_pinta
+* abe5:la capsula ; abf0:cuatro medios caracteres de lado ; abf5:la nave, cinco ; abf7:se tocan? ; abfb:suena ; ac03:los pone alrededor de la nave ; ac06:y los pinta
+L 0xac09 pone_satelites
+* ac14:el primero, 12 lineas mas abajo ; ac1c:y un caracter por delante ; ac27:los otros, dando la vuelta: arriba ; ac2c:otra vez ; ac31:arriba y derecha ; ac36:derecha ; ac3b:el segundo ; ac41:derecha ; ac46:abajo y derecha ; ac4b:abajo ; ac50:otra vez ; ac55:el tercero ; ac5b:cada uno, cuatro pasos por delante del anterior
+L 0xac6b mueve_satelites
+* ac76:B, la direccion que toca ; ac83:se mueve ; ac8c:y se pinta ; ac92:el segundo ; ac9f:se mueve ; aca8:y se pinta ; acae:el tercero ; acbb:se mueve ; acc4:y se pinta
+L 0xacc8 direccion_satelite
+* acc9:la vuelta tiene doce pasos ; acce:y se empieza otra vez en el primero
+L 0xacd0 direccion_satelite_lee
+L 0xacd5 direccion_satelite_busca
+L 0xacda pinta_satelite
+* ace1:lo pinta
+B 0xACE9 Como 0xA5C7, con el paso fijo: 6 lineas y 2 medios caracteres
+L 0xace9 mueve_satelite
+* acee:hacia arriba ; acfd:hacia abajo ; ad0c:derecha ; ad0f:izquierda
+L 0xad12 satelite_arriba
+* ad14:8: y a la izquierda ; ad19:2: y a la derecha ; ad1d:seis lineas
+L 0xad22 satelite_abajo
+* ad24:6: y a la izquierda ; ad29:4: y a la derecha ; ad2c:seis lineas
+L 0xad31 satelite_izquierda
+* ad36:para que no case con ninguna otra direccion
+L 0xad39 satelite_derecha
+* ad3d:lo mismo
+B 0xAD40 ===== EL GUARDIAN ===== Al final de la primera fase y en medio de la segunda. Hay que darle 18 tiros normales mientras viene. Si
+B 0xAD40 llega al borde izquierdo de la ventana se va y ya no vuelve.
+D 0xad40 0xad46 guardianVar La columna en la que sale, su Y, su X, en que estado esta y los tiros que lleva
+L 0xad46 guardian
+* ad4b:viene ; ad50:vencido: se va ; ad55:ya se ha ido: la nave se marcha ; ad61:no es su columna ; ad64:no es su columna ; ad6f:sale a esta altura ; ad74:por la derecha
+L 0xad79 guardian_viene
+* ad7c:medio caracter por vuelta ; ad80:sigue en la ventana? ; ad85:se escapa
+L 0xad8b guardian_mira
+* ad93:cuatro medios caracteres de lado ; ad98:la nave, cinco ; ad9a:se tocan? ; ada0:le han dado? ; adaa:lo pinta
+L 0xadae guardian_mata
+B 0xADB9 Los tiros contra el guardian: solo cuentan los normales
+L 0xadb9 tiros_y_guardian
+* adb9:los seis primeros
+L 0xadc5 tiros_y_guardian_uno
+* adcb:libre ; add0:los triples no le hacen nada ; add5:ni esta clase, que no se usa ; adda:ni esta ; addf:ni los dobles ; ade3:su Y ; ade5:su X ; ade9:cuatro medios caracteres de lado ; adee:y el guardian, seis ; adf2:se tocan? ; adf7:si
+L 0xadfd tiros_y_guardian_salta
+L 0xae02 tiros_y_guardian_sig
+L 0xae0d guardian_dado
+* ae10:el tiro se gasta ; ae19:18 ; ae1b:aun aguanta ; ae1e:el fondo se para ; ae21:10 ; ae26:sin teclado
+L 0xae2c guardian_se_va
+* ae31:y el guardian retrocede ; ae35:hasta salirse ; ae44:lo pinta
+L 0xae48 guardian_fuera
+* ae4d:en la segunda fase, se sigue ; ae50:en la primera, la nave se marcha
+L 0xae55 nave_se_marcha
+* ae58:medio caracter por vuelta ; ae5b:ya esta fuera
+L 0xae62 acaba_fase1
+B 0xAE62 ===== EL FINAL DE LA PRIMERA FASE ===== La clave de la segunda, en dos lineas. LABERINTOH se escribe al reves
+* ae65:104 x 29 bytes ; ae68:la ventana, vacia ; ae79:fila 6 ; ae7e:columna 6
+D 0xae86 0xae9b t_clave1 LA CLAVE DE ACCESO A
+L 0xae9b acaba_fase1_2
+* ae9b:fila 8 ; aea0:columna 6
+D 0xaea8 0xaebd t_clave2 HOTNIREBAL ES-26719-
+L 0xaebd acaba_fase1_espera
+* aec2:255 pausas ; aec7:el jr de 0xD7DC, como estaba ; aecc:espera una tecla ; aecf:y otra ; aed2:al menu
+B 0xAED5 Vencido el guardian de la segunda fase. Lo que se cambia aqui es el sitio de volver: la columna 0x2204
+L 0xaed5 sigue_fase2
+* aed5:las patrullas que toquen despues ; aee1:y los solitarios ; aef3:la vuelta de siempre ; af01:y desde aqui, con estrellas
+B 0xAF05 ===== LOS NUMEROS DE CADA FASE ===== Las columnas de los premios y las listas desde las que se sigue, escritos dentro de sus rutinas.
+B 0xAF05 Los de la primera ya estan puestos en la cinta; por eso no se puede volver a ella sin cargarlo todo.
+L 0xaf05 numeros_fase2
+* af06:un nop donde habia un dec a: la capsula de velocidad va a la mitad de paso ; af09:la nave empieza a esta altura ; af0e:la vida: patrullas ; af14:y solitarios ; af1a:y su columna ; af20:el disparo triple: patrullas ; af26:y solitarios ; af2c:y su columna ; af32:donde aparecera la nave ; af37:y a que altura ; af3c:y la capsula ; af3f:el disparo doble: patrullas ; af45:y solitarios ; af4b:y su columna ; af51:la velocidad: patrullas ; af57:y solitarios ; af5d:y su columna ; af63:donde aparecera la nave: Y ; af68:X ; af6d:la altura de la capsula de velocidad ; af72:donde aparecera la nave tras la vida ; af75:los satelites: patrullas ; af7b:y solitarios ; af81:y su columna ; af87:la altura de la capsula de la vida ; af8c:segunda fase ; af91:la columna del guardian ; af97:la ventana, amarilla
+L 0xaf9d numeros_fase3
+* af9e:el guardian, en una columna que no existe ; afa1:el dec a, otra vez en su sitio ; afa6:la nave empieza a esta altura ; afab:la vida: patrullas ; afb1:y solitarios ; afb7:y su columna ; afbd:el disparo triple: patrullas ; afc3:y solitarios ; afc9:y su columna ; afcf:donde aparecera la nave ; afd4:y a que altura ; afd9:y la capsula ; afdc:el disparo doble: patrullas ; afe2:y solitarios ; afe8:y su columna ; afee:donde aparecera la nave: Y ; aff3:X ; aff8:la velocidad: patrullas ; affe:y solitarios ; b004:y su columna ; b00a:donde aparecera la nave: Y ; b00f:X ; b014:la altura de la capsula ; b017:los satelites: patrullas ; b01d:y solitarios ; b023:y su columna ; b029:la altura del disparo doble ; b02e:donde aparecera la nave tras la vida ; b031:tercera fase ; b036:la ventana, blanca
+D 0xb03c 0xb03d sinLector_b03c La escriben cinco rutinas y no la mira nadie
+D 0xb03d 0xb03f puntos Los puntos, entre diez
+B 0xB03F ===== LOS PUNTOS ===== Cincuenta por enemigo; en el marcador, el 0 del final es fijo
+L 0xb03f suma_puntos
+L 0xb044 suma_puntos_uno
+* b042:cinco
+L 0xb04f pinta_puntos
+* b04f:fila 21 ; b054:columna 2 ; b059:con los ceros de delante
+B 0xB065 ===== LA ENTRADA EN SANMULOC ===== En la columna 0x2334 de la primera fase la nave va sola hasta salirse: 120.000 puntos y pantalla nueva
+L 0xb065 entra_en_sanmuloc
+* b06a:solo en la primera fase ; b071:no es esta columna ; b075:ni esta ; b076:el fondo, quieto ; b083:12.000, que con el 0 del marcador son 120.000
+L 0xb08d sanmuloc_centra
+* b094:la nave ; b097:a la pantalla ; b09a:y quitada ; b0a0:hasta la linea 0x78 ; b0a5:subiendo ; b0af:justo
+L 0xb0b7 sanmuloc_baja
+* b0b7:o bajando
+L 0xb0c6 sanmuloc_avanza
+* b0cd:la nave ; b0d0:a la pantalla ; b0d3:y quitada ; b0d6:una pausa ; b0de:hasta la columna 0x69 ; b0e3:cuatro medios caracteres
+L 0xb0eb sanmuloc_cae
+* b0f2:la nave ; b0f5:a la pantalla ; b0f8:y quitada ; b0fe:y baja hasta salirse ; b103:cuatro lineas
+L 0xb10b sanmuloc_texto
+* b10e:104 x 29 bytes ; b111:la ventana, vacia ; b124:un ret: letras sin color propio ; b129:fila 8 ; b12e:columna 5
+D 0xb136 0xb14e t_sanmuloc HAS ENTRADO EN SANMULOC
+L 0xb14e sanmuloc_sigue
+* b14e:como estaba ; b153:la nave, a la izquierda ; b15d:57 pasos de fondo ; b15f:desde la columna 0x2335
+L 0xb16e sanmuloc_fondo
+* b16f:llena el bufer ; b17d:los satelites, con la nave
+L 0xb180 sanmuloc_listas
+* b180:desde aqui se sigue si se pierde una vida ; b1a2:ningun solitario ; b1a5:espera una tecla

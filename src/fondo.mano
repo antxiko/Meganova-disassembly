@@ -1,0 +1,276 @@
+B 0xB1A9 ===== EL FONDO ===== Corre la ventana entera cuatro puntos a la izquierda: rld pasa medio byte de cada uno al de al lado. 104 lineas de
+B 0xB1A9 29 bytes, sin bucle por linea
+L 0xb1a9 corre_ventana
+* b1a9:desde el final hacia atras ; b1ac:104 lineas
+L 0xb1ae corre_linea
+C 0xb1ae las 29 veces, una detras de otra
+D 0xb208 0xb20a pColumna29 Por donde va en la columna 29 de la ventana
+D 0xb20a 0xb20d ceros_b20a Ceros
+D 0xb20d 0xb20f pFicha Por donde va en la columna de fichas
+B 0xB20F Una de cada dos veces solo corre; la otra, antes, pone en la columna 29 las 13 fichas de la columna siguiente
+L 0xb20f fondo
+* b216:toca columna nueva
+L 0xb21c columna_nueva
+* b21f:el recorrido, con 0x3780 de menos ; b224:que columna es ; b226:y para la proxima ; b22d:la 0, sin cuentas
+L 0xb236 columna_nueva_busca
+* b236:13 fichas cada una
+L 0xb23c columna_nueva_suma
+L 0xb23f columna_nueva_pinta
+* b242:13 fichas
+L 0xb24a columna_ficha
+* b24d:que ficha ; b253:DE, su dibujo ; b257:ocho lineas
+L 0xb259 columna_ficha_linea
+* b263:a la linea de abajo ; b26d:el noveno byte es su color y se salta ; b272:dos medios caracteres hasta la proxima
+B 0xB27A El dibujo de la ficha A, en DE: se busca sumando nueve A veces
+L 0xb27a busca_ficha
+L 0xb286 busca_ficha_suma
+D 0xb28e 0xb290 posCartel El cartel: Y y X
+D 0xb290 0xb291 estadoCartel 10 mientras cruza. La tercera fase deja 0x64
+B 0xB291 El cartel de la flecha: cruza la segunda fase al acabar el vacio. No se toca con nada; al salirse, el sitio desde el que se sigue pasa
+B 0xB291 a ser este
+L 0xb291 cruza_cartel
+* b296:solo en la segunda fase ; b29c:ya esta cruzando ; b2a7:no es su columna ; b2aa:ni esta ; b2b0:su altura ; b2b5:entra por la derecha
+L 0xb2ba cartel_mueve
+* b2bd:medio caracter: va con el fondo ; b2c3:no ha salido ; b2cb:las patrullas que toquen despues ; b2d7:y los solitarios
+L 0xb2ea cartel_pinta
+* b2f1:lo pinta
+B 0xB2F5 ===== EL FINAL DE LA SEGUNDA FASE ===== En la columna 0x2440. No hay guardian: basta con llegar
+L 0xb2f5 acaba_fase2
+* b2fa:solo en la segunda fase ; b303:no es esta columna ; b306:ni esta ; b30a:104 x 29 bytes ; b30d:la ventana, vacia ; b316:fila 6 ; b31b:columna 2
+D 0xb323 0xb340 t_ultima HAS LLEGADO A LA ULTIMA FASE
+L 0xb340 acaba_fase2_2
+* b340:fila 8 ; b345:columna 2
+D 0xb34d 0xb36a t_clave3 LA CLAVE DE ACCESO ES-16640-
+L 0xb36a acaba_fase2_espera
+* b36a:250 pausas ; b36f:espera una tecla ; b372:y otra ; b375:al menu
+D 0xb378 0xb37d finalPunteros Por donde van los dos recorridos del final y los pasos que faltan
+B 0xB37D ===== EL FINAL DEL JUEGO ===== En la columna 0x2484 de la tercera fase
+L 0xb37d acaba_fase3
+* b382:solo en la tercera fase ; b38b:no es esta columna ; b38e:ni esta ; b39b:61 pasos
+L 0xb3a0 final_paso
+* b3a0:los dos dibujos ; b3a3:a la pantalla ; b3a6:y quitados ; b3b0:fin
+L 0xb3b6 final_dibujos
+* b3ba:su X ; b3bd:su Y ; b3c3:la pareja siguiente ; b3cb:lo pinta ; b3d2:su X ; b3d5:su Y ; b3d8:la pareja siguiente ; b3e3:lo pinta ; b3e6:una pausa
+L 0xb3ec final_textos
+* b3ec:20 pausas ; b3f4:104 x 29 bytes ; b3f7:la ventana, vacia ; b3fd:fila 5 ; b402:columna 3
+D 0xb40a 0xb425 t_final1 HAS DEMOSTRADO QUE ERES EL
+L 0xb425 final_textos_2
+* b425:fila 7 ; b42a:columna 3
+D 0xb432 0xb44d t_final2 MEJOR PERO ESTO NO A HECHO
+L 0xb44d final_textos_3
+* b44d:fila 9 ; b452:columna 3
+D 0xb45a 0xb474 t_final3 MAS QUE EMPEZAR TE ESPERO
+L 0xb474 final_espera
+* b474:250 pausas ; b479:espera una tecla ; b47c:y otra ; b47f:al menu
+D 0xb482 0xb48e pCuadro Punteros y cuentas para pintar el cuadro
+B 0xB48E ===== EL CUADRO ===== La pantalla del juego, 32 columnas de 24 fichas de nueve bytes. La ventana son fichas 0, y su color es el de esa ficha
+L 0xb48e pinta_cuadro
+* b48e:los colores ; b497:los patrones ; b4a6:32 columnas
+L 0xb4ab cuadro_columna
+* b4ab:de 24 filas
+L 0xb4b0 cuadro_ficha
+* b4b3:que ficha ; b4b8:DE, su dibujo ; b4bb:la pinta ; b4c1:una fila mas abajo ; b4d3:acaba la columna
+L 0xb4dc cuadro_columna_sig
+* b4df:ocho bytes: la columna siguiente ; b4f7:acaba
+L 0xb4fe ficha_de_cuadro
+* b507:nueve bytes por ficha
+L 0xb50a ficha_de_cuadro_suma
+L 0xb512 pinta_ficha
+* b512:siete lineas, y antes una ; b51e:VPOKE
+L 0xb522 pinta_ficha_linea
+* b522:con la direccion ya puesta ; b52a:las otras siete ; b534:el color ; b535:cambiado
+L 0xb53e pinta_ficha_color
+* b545:el mismo en las ocho lineas
+B 0xB54B Pasa el color de la ficha, un numero de 0 a 7, a uno del MSX. Lo que no sea 1, 4, 6 o 7 se queda como esta
+L 0xb54b cambia_color
+L 0xb560 color_4
+C 0xb560 verde sobre negro
+L 0xb563 color_6
+C 0xb563 amarillo sobre negro
+L 0xb566 color_7
+C 0xb566 blanco sobre negro
+L 0xb569 color_1
+C 0xb569 tambien amarillo
+B 0xB56C ===== CHOQUES CON EL FONDO ===== Que ficha hay en la X de D y la Y de E. Fuera de la ventana, la 0
+L 0xb56c ficha_en
+* b56f:a la derecha de la ventana ; b575:a la izquierda ; b57b:por debajo ; b581:por encima ; b588:de medios caracteres a columnas ; b58d:D, la columna ; b592:de lineas a filas ; b597:E, la fila ; b59a:29 menos la columna: lo que falta hasta la que entra ; b5a4:el recorrido ; b5ab:que columna de fichas ; b5af:la 0 esta vacia ; b5b3:13 fichas cada una
+L 0xb5b9 ficha_en_suma
+* b5c1:la ficha
+L 0xb5c3 ficha_en_ninguna
+L 0xb5c6 mata
+* b5c6:la ficha ; b5cb:la 0 no hace nada
+L 0xb5d6 mata_mira
+* b5d8:es de las que matan
+L 0xb5de mata_no
+L 0xb5e1 mata_si
+L 0xb5e4 para_o_mata
+* b5e4:la ficha
+L 0xb5ef para_mira
+* b5f1:es de las que paran
+L 0xb5fe para_o_mata_mira
+* b600:es de las que matan
+L 0xb609 para_si
+C 0xb609 1: para
+L 0xb60c para_mata
+C 0xb60c 2: mata
+B 0xB60F Mira A fichas hacia abajo, en una X que esta B medios caracteres a la derecha de D (o dos a la izquierda, con 0xFF). A = 1 si alguna mata
+L 0xb60f choca_de_lado
+* b613:a la izquierda
+L 0xb61e choca_de_lado_izq
+L 0xb620 choca_de_lado_mira
+* b621:mata? ; b627:si ; b633:una ficha mas abajo
+L 0xb639 choca_nada
+B 0xB63C Mira A medios caracteres hacia la derecha, a la altura E + B. A = 1 si alguna para, 2 si alguna mata
+L 0xb63c choca_de_alto
+L 0xb642 choca_de_alto_mira
+* b643:para o mata? ; b649:si ; b655:medio caracter mas alla
+D 0xb65b 0xb65d pilaCinta La pila, para salir de un error de cinta
+B 0xB65D ===== LA CINTA =====
+L 0xb65d carga_en_88b8
+* b65d:cargaria la primera fase en 0x88B8, donde dice su cabecera; ahora ahi esta el juego y nadie llama aqui ; b663:de la cinta
+B 0xB667 Lee un BIN de la cinta y lo deja en DE, sin mirar la direccion que trae. Del nombre solo mira la primera letra (0xB697). Devuelve DE = 0 si va bien
+L 0xb667 carga
+* b66b:busca la cabecera ; b66e:y salta las direcciones; HL, cuantos bytes
+L 0xb671 carga_byte
+* b671:un byte ; b674:a su sitio ; b67b:TAPIOF: para la cinta ; b67e:sin error
+L 0xb682 busca_cabecera
+* b682:0xD0: las cabeceras de un BIN empiezan con diez
+L 0xb684 busca_cabecera_tono
+* b684:TAPION: espera un tono ; b687:diez
+L 0xb689 busca_cabecera_byte
+* b689:un byte ; b68d:no es una cabecera de BIN: a por el siguiente tono ; b691:seis letras ; b693:la primera ; b696:A, b o c; la escriben 0x9C4A, 0xBAA7 y 0xBAFB ; b698:es otro fichero: error
+L 0xb69b salta_nombre
+* b69b:las otras cinco ; b6a0:TAPIOF
+L 0xb6a4 salta_direcciones
+* b6a4:TAPION: el tono de los datos ; b6a7:HL, hasta donde hay que llenar ; b6a8:principio, final y arranque
+L 0xb6aa lee_direccion
+* b6aa:el byte bajo ; b6ae:y el alto ; b6b5:se tiran las tres ; b6ba:menos donde empieza ; b6bc:HL, los bytes
+L 0xb6be tapion
+* b6c1:TAPION
+L 0xb6c6 tapin
+* b6c9:TAPIN
+L 0xb6cc tapin_error
+* b6cc:carry: fallo de lectura
+L 0xb6d2 error_de_cinta
+* b6d2:TAPIOF ; b6d5:la pila de cuando empezo ; b6d9:DE distinto de 0: ha fallado
+D 0xb6dd 0xb6df posInicial Donde aparece la nave: Y y X
+D 0xb6df 0xb6ea variables_b6df Variables: sin estrellas, teclado y enemigos parados, la fase y la flecha del menu
+B 0xB6EA ===== EL MENU =====
+L 0xb6ea borra_pantalla
+* b6eb:la de la biblioteca
+L 0xb6f0 pinta_flecha
+* b6f0:columna 9 ; b6f2:a la altura de la opcion elegida ; b6f6:un dibujo de dentro de la ROM del MSX ; b6f9:8 lineas de un caracter ; b6fc:celeste ; b6fe:lo pinta
+B 0xB702 Pinta un dibujo sin mascara en la pantalla: L, la linea; H, la columna; DE, el dibujo; C, las lineas; B, los caracteres; A, el color
+L 0xb702 pinta_trozo
+* b707:el color que habia ; b70a:0xD098: la linea ; b70d:la columna ; b710:0xD09A: el dibujo ; b718:0xD0A0: las lineas ; b71e:0xD0A2: los caracteres ; b725:el color ; b729:lo pinta la biblioteca ; b72d:y el color de antes
+L 0xb732 opciones
+* b732:cinco vidas ; b737:fila 5, columna 6 ; b73d:el texto
+D 0xb740 0xb74e t_teclado 1-TECLADO
+L 0xb74e opciones_2
+* b74e:la partida empezara de cero ; b753:fila 7, columna 6
+D 0xb75c 0xb76b t_joystick 2-JOYSTICK
+L 0xb76b opciones_3
+* b76b:fila 9, columna 10
+D 0xb774 0xb77e t_empezar 3-EMPEZAR
+L 0xb77e opciones_4
+* b77e:fila 11, columna 10
+D 0xb787 0xb794 t_pasar 4-PASAR FASE
+L 0xb794 opciones_autor
+* b794:fila 17, columna 3
+D 0xb79d 0xb7b7 t_programa PROGRAMA POR ANTONIO RUIZ
+L 0xb7b7 opciones_graficos
+* b7b7:fila 19, columna 2
+D 0xb7c0 0xb7dd t_graficos GRAFICOS POR ROBERTO HERRERA
+L 0xb7dd opciones_copyright
+* b7dd:fila 23, columna 5
+D 0xb7e6 0xb7fd t_copyright COPYRIGHT DINAMIC.1988
+L 0xb7fd opciones_velocidad
+* b7fd:la nave, a su paso normal: 3 lineas ; b805:y 2 medios caracteres. Es el unico sitio donde se quita la velocidad
+L 0xb80e menu
+* b80e:borra ; b811:las opciones y las vidas ; b814:la flecha ; b817:la cancion ; b81d:suena ; b820:linea 0, columna 0 ; b826:24 lineas de 6 caracteres ; b829:azul ; b82b:el logotipo, arriba a la izquierda ; b82e:columna 26 ; b834:24 lineas de 6 caracteres ; b837:azul ; b839:y arriba a la derecha ; b83c:linea 1, columna 7 ; b842:24 lineas de 18 caracteres ; b845:rojo ; b847:el rotulo ; b84a:el jr de 0xD7DC, como estaba
+L 0xb84f menu_espera
+* b84f:una pausa
+L 0xb854 menu_mira
+* b854:la tecla 1 ; b859:elegir teclas ; b85c:partida nueva cuando se empiece ; b861:la tecla 2 ; b866:joystick ; b869:la tecla 3 ; b86e:a jugar ; b86f:la tecla 4 ; b874:la clave
+L 0xb87a elige_teclas
+B 0xB87A Pide las siete teclas, una a una, y las escribe dentro de las instrucciones de 0xA118. No mira si se repiten
+* b87a:fila 14, columna 11
+D 0xb883 0xb88a t_arriba ARRIBA
+L 0xb88a elige_arriba
+C 0xb88a para que se suelte la tecla de antes
+L 0xb88f elige_arriba_espera
+* b88f:dos nop, y se vuelve a mirar ; b896:ninguna ; b899:arriba ; b89c:una pausa ; b8a1:fila 14, columna 11
+D 0xb8aa 0xb8b1 t_abajo ABAJO
+L 0xb8b1 elige_abajo_espera
+* b8b7:ninguna ; b8ba:abajo ; b8bd:una pausa ; b8c2:fila 14, columna 11
+D 0xb8cb 0xb8d3 t_derecha DERECHA
+L 0xb8d3 elige_derecha_espera
+* b8d9:ninguna ; b8dc:derecha ; b8df:una pausa ; b8e4:fila 14, columna 11
+D 0xb8ed 0xb8f7 t_izquierda IZQUIERDA
+L 0xb8f7 elige_izquierda_espera
+* b8fd:ninguna ; b900:izquierda ; b903:una pausa ; b908:fila 14, columna 11
+D 0xb911 0xb91b t_disparo DISPARO
+L 0xb91b elige_disparo_espera
+* b921:ninguna ; b924:disparo ; b927:y para salir de la pausa ; b92a:una pausa ; b92f:fila 14, columna 11
+D 0xb938 0xb942 t_pausa PAUSA
+L 0xb942 elige_pausa_espera
+* b948:ninguna ; b94b:pausa ; b94e:una pausa ; b953:fila 14, columna 11
+D 0xb95c 0xb964 t_abortar ABORTAR
+L 0xb964 elige_abortar_espera
+* b96a:ninguna ; b96d:abortar ; b970:una pausa ; b975:fila 14, columna 11
+D 0xb97e 0xb989 t_blancos Diez espacios, para borrar el rotulo
+L 0xb989 elige_fin
+* b989:las opciones, enteras ; b98c:la flecha, en la primera ; b991:la pinta
+L 0xb9a1 elige_joystick
+B 0xB9A1 Las teclas 0x48-0x4F son la palanca del primer mando: la biblioteca la lee como si fuera otra fila del teclado
+* b9a1:palanca arriba ; b9a6:abajo ; b9ab:derecha ; b9b0:izquierda ; b9b5:el boton ; b9ba:y para salir de la pausa ; b9bd:SHIFT: pausa ; b9c2:CTRL: abortar ; b9cc:ya estaba ; b9d2:las opciones, para borrar la flecha ; b9d5:la flecha, en la segunda ; b9da:la pinta
+D 0xb9e5 0xb9e6 vidas Las vidas
+B 0xB9E6 ===== LAS VIDAS ===== Una menos; con 0, el final de la partida
+L 0xb9e6 quita_vida
+* b9ef:quedan ; b9f2:el 0, al marcador
+L 0xb9f8 pon_vida
+L 0xb9ff pinta_vidas
+* b9ff:fila 21, columna 27 ; ba05:sin ceros de delante
+B 0xBA11 ===== LA CLAVE ===== Se teclea un numero de hasta cinco cifras y se compara como dos bytes: vale tambien el que tenga los dos bytes iguales
+B 0xBA11 sumandole 65536, o en negativo
+L 0xba11 pide_clave
+* ba11:fila 13, columna 0 ; ba17:sin efecto: la cambia el INPUT al acabar
+D 0xba1f 0xba3b t_codigo INTRODUCE CODIGO DE ACCESO
+L 0xba3b lee_clave
+* ba3b:INPUT de un numero, de la biblioteca ; ba3f:fila 13, columna 0 ; ba45:borra el texto
+D 0xba48 0xba6b t_blancos2 34 espacios
+L 0xba6b mira_clave
+* ba6c:un sitio de la zona del INPUT, a 0 ; ba71:26719: la segunda fase ; ba7e:buena
+L 0xba81 pulsa_play
+* ba82:calla la musica ; ba85:fila 13, columna 5
+D 0xba8e 0xba99 t_play PULSA PLAY
+L 0xba99 lee_fase
+* ba99:donde estaba la fase anterior ; ba9f:de la cinta
+L 0xbaa5 carga_fase2
+* baa5:la b, el nombre del fichero ; baaa:pide la cinta y lo lee ; bab0:ha fallado ; bab6:ha fallado
+L 0xbabc carga_fase2_mal
+* babc:lo dice, y otra vez
+L 0xbac2 fase2_lista
+* bac2:los numeros de esta fase ; bac5:borra el texto ; bac8:sigue la musica ; bacb:y al menu: hay que elegir empezar
+L 0xbace se_acabo
+* bace:tira la vuelta ; bacf:fila 7 ; bad4:columna 11
+D 0xbadc 0xbae6 t_gameover GAME OVER
+L 0xbae6 se_acabo_espera
+* bae6:espera una tecla
+L 0xbaec mira_clave3
+* baec:16640: la tercera fase ; baf1:no es ninguna de las dos: al menu
+L 0xbaf9 carga_fase3
+* baf9:la c, el nombre del fichero ; bafe:pide la cinta y lo lee ; bb04:ha fallado ; bb0a:ha fallado
+L 0xbb10 carga_fase3_mal
+* bb10:lo dice, y otra vez
+L 0xbb16 fase3_lista
+* bb16:los numeros de esta fase ; bb19:borra el texto ; bb1c:el cartel de la flecha, fuera ; bb21:sigue la musica
+L 0xbb27 dice_error
+* bb27:fila 13, columna 5
+D 0xbb30 0xbb3f t_error ERROR DE CARGA
+L 0xbb3f dice_error_espera
+* bb3f:255 pausas ; bb44:y lo borra
+L 0xbb48 borra_error
+* bb48:fila 13, columna 5
+D 0xbb51 0xbb62 t_blancos3 16 espacios
+L 0xbb62 borra_error_fin

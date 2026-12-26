@@ -1,0 +1,52 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200f0000006d616b655453582076302e382e3562",
+   "info": "META TSX.RIPPER = makeTSX v0.8.5b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200d000000424c4f4144224341533a222c52",
+   "info": "META TSX.LOAD = BLOAD\"CAS:\",R"
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d452020202020203b0000004d6567616e6f7661202831393838292844696e616d6963292853696465204229284553295b215d5b52554e274341532d275d5b76302e382e35625d",
+   "info": "META TOSEC.NAME = Meganova (1988)(Dinamic)(Side B)(ES)[!][RUN'CAS-'][v0.8.5b]"
+  },
+  {
+   "id": 50,
+   "head": "39000900084d6567616e6f7661010744696e616d6963020744696e616d696303043139383804026573050467616d65060007000806536964652042",
+   "info": "ARCHIVE 0x00=Meganova | 0x01=Dinamic | 0x02=Dinamic | 0x03=1988 | 0x04=es | 0x05=game | 0x06= | 0x07= | 0x08=Side B"
+  },
+  {
+   "id": 75,
+   "head": "6004bf02fe777e05bf022454",
+   "info": "KCS  pause=1120ms pilot=30718x703T bit0=1406T bit1=703T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block04.raw"
+  },
+  {
+   "id": 75,
+   "head": "be39bf02001e7e05bf022454",
+   "info": "KCS  pause=14782ms pilot=7680x703T bit0=1406T bit1=703T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block05.raw"
+  },
+  {
+   "id": 75,
+   "head": "6204bf02ff777e05bf022454",
+   "info": "KCS  pause=1122ms pilot=30719x703T bit0=1406T bit1=703T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block06.raw"
+  },
+  {
+   "id": 75,
+   "head": "0000bf02ff1d7e05bf022454",
+   "info": "KCS  pause=0ms pilot=7679x703T bit0=1406T bit1=703T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block07.raw"
+  }
+ ]
+}

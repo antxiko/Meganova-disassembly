@@ -1,0 +1,20 @@
+0x9C40  # el BASIC: DEFUSR1=40000 (0x9C40)
+!skip 0xD8B8 0z  # imprime_texto: detras de la llamada va el texto, hasta un 0
+0x8A59  # 0x8947 la mete en el call de 0x8A10
+0x8BDD  # 0x8B65 la mete en el call de 0x8B90
+0x8C16  # sigue a un ret puesto encima: 0x8C15
+0x8C3F  # 0x8B5A la mete en el call de 0x8C23
+0x8C4B  # 0x8B68 la mete en el call de 0x8C23
+0x8B4F  # tabla de saltos de la ventana: leer
+0x8B51  # tabla de saltos de la ventana: volcar
+0x8B57  # la entrada de leer; 0x8B4F salta aqui
+0x9D41  # detras de un ret; nadie llega
+0x9FE1  # la llama 0xA078
+0xB65D  # cargar la fase 1 en 0x88B8: nadie la llama
+0xBB82  # tabla de saltos de los efectos: callar
+0xBBF1  # detras de un ret; nadie llega
+0xBBFF  # 0xBB99 la pone en el gancho de la interrupcion (0xD49B)
+0xBCB2  # tabla de saltos de la musica: efecto encima de la musica
+0xBD55  # detras de un ret; nadie llega
+0xBD5A  # 0xBD09 la pone en el gancho
+0xBDB5  # 0xBD1D la pone en el gancho

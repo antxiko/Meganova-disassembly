@@ -1,0 +1,205 @@
+4102 fila del cursor
+4103 columna del cursor
+410F la ultima tecla
+4110 su letra
+4116 un sitio de la zona del INPUT
+411A el resto de la division
+4123 con que tecla acaba el INPUT
+4268 las fichas de la fase
+4B68 las columnas de la fase
+5C30 cuantas fichas matan
+5C31 las fichas que matan
+5C94 cuantas fichas paran
+5C95 las fichas que paran
+5CF8 los dibujos de la fase
+7D02 el icono del disparo normal
+7D94 el icono del disparo doble
+7E26 el icono del disparo triple
+8854 la nave: Y y X
+8855 la X de la nave
+8856 las patrullas: 0 empieza, 5 en marcha, 10 ninguna
+8858 la lista de columnas de las patrullas
+885A la lista de fichas de las patrullas
+885C cuanto se han separado los tres tiros
+885D cuales de los tres tiros han dado ya
+885E la nave ha chocado
+885F la columna que entra por la derecha
+8863 medias fichas hasta la columna siguiente
+8864 hay puntos que sumar
+8886 el arma: 0 normal, 1 doble, 2 triple
+88C4 los limites de la ventana
+88C8 el final de la lista de tapado
+8A79 la linea que se va a poner
+8B53 por donde va en los patrones
+8B55 por donde va en los colores
+8C96 la direccion de cada linea
+9C67 la columna desde la que se vuelve
+9C69 las patrullas, para volver: columnas
+9C6B las patrullas, para volver: fichas
+9C6D los solitarios, para volver: columnas
+9C6F los solitarios, para volver: fichas
+9C71 el fondo esta parado
+9C72 una variable que no lee nadie
+9C73 siempre es 0
+9C76 hay que empezar partida
+9C77 hay un tiro triple en el aire
+9C78 uno de cada dos disparos es doble
+9C79 el boton sigue pulsado
+9C7A el dibujo de la nave
+9C80 un contador que no mira nadie
+9C88 cuantas fichas quedan por mirar
+9FCB los dibujos de la explosion de la nave
+9FDD por donde va la explosion
+9FDF lo que falta de explosion
+9FE0 la nave esta explotando
+9FF5 las estrellas
+A025 lo pintado de las estrellas
+A057 las estrellas que faltan
+A058 cuantas hay pintadas
+A69A los tiros que faltan por mirar
+A69B el tiro que se mira
+A86E los solitarios en marcha
+A882 cuantos solitarios hay en marcha
+A883 la lista de fichas de los solitarios
+A885 la lista de columnas de los solitarios
+A887 la columna de la vida
+A889 la vida: Y y X
+A88A la X de la vida
+A88B la vida esta a la vista
+A90D la columna del disparo triple
+A90F el disparo triple: Y y X
+A910 su X
+A911 el disparo triple esta a la vista
+A9A8 la columna del disparo doble
+A9AA el disparo doble: Y y X
+A9AB su X
+A9AC el disparo doble esta a la vista
+AA43 la columna de la velocidad
+AA45 la velocidad: Y y X
+AA46 su X
+AA47 la velocidad esta a la vista
+AB15 el dibujo de la capsula: 0 a 3
+AB61 la columna de los satelites
+AB63 los satelites: Y y X
+AB64 su X
+AB65 los satelites: 0 no hay, 2 a la vista, 1 puestos
+AB66 la vuelta de los satelites
+AB73 los tres satelites: Y y X
+AB79 por donde va cada satelite en la vuelta
+AD40 la columna del guardian
+AD41 el byte alto de la columna del guardian
+AD42 el guardian: Y y X
+AD43 la X del guardian
+AD44 el guardian: 0 no hay, 1 viene, 10 se va, 15 la nave se marcha
+AD45 los tiros que lleva
+B03C una variable que no lee nadie
+B03D los puntos
+B208 por donde va en la columna 29 de la ventana
+B20D por donde va en la columna de fichas
+B28E el cartel: Y y X
+B28F la X del cartel
+B290 el cartel esta cruzando
+B378 el recorrido de quien se sube al coche
+B37A el recorrido del coche
+B37C los pasos que faltan
+B482 los patrones de esta columna
+B484 donde van los patrones
+B486 los colores de esta columna
+B488 donde van los colores
+B48A columnas que faltan
+B48B filas que faltan
+B48C por donde va el cuadro
+B65B la pila, para salir de un error
+B6DD donde aparece la nave: Y y X
+B6DF 1: sin estrellas
+B6E1 una variable que no lee nadie
+B6E2 una variable que no lee nadie
+B6E3 10: no se mira el teclado
+B6E4 10: no se mueven los enemigos
+B6E5 siempre es 0
+B6E6 siempre es 0
+B6E7 la fase, desde 0
+B6E8 ya esta puesto el joystick
+B6E9 la altura de la flecha del menu
+B9E5 las vidas
+BB86 si un efecto espera a que acabe el otro
+BB87 los cuadros de espera entre notas
+BB88 el registro 7 del PSG
+BC8F el canal A de los efectos
+BC97 el canal B
+BC9F el canal C
+BCB4 la cancion no se repite
+BCB5 el ritmo del efecto con musica
+BCB6 no pisar un efecto con otro
+BE37 por donde va la lista de la cancion
+BE39 el principio de la lista
+BE3B los tres canales de la cancion
+BE45 las notas del canal B
+BE53 hay un efecto con musica
+BE54 los cuadros de su nota
+BE55 por donde va
+BE57 la envolvente
+BEA4 las naves de la patrulla: Y y X
+BEB8 en que esta cada nave
+BEC2 el recorrido de la patrulla
+BEC4 los cuadros de la patrulla
+BEC5 las naves que quedan
+BEC6 la nave que se mira
+BEC7 el paso de la patrulla
+BEC9 la ficha de la patrulla
+C2BD el lado del segundo cuerpo
+C2BE el lado del primero
+C2BF el lado del segundo
+C2C0 el alto del segundo
+C2C1 el alto del primero
+C2C6 los tiros que faltan
+C2CB el tiro que se mira
+C2CD en que esta la nave de la patrulla
+C350 las fichas del cuadro
+C358 el color de la ficha 0, que es el de la ventana
+C544 el cuadro, ficha a ficha
+CF6C el sonido del disparo
+CFAD el sonido del tiro enemigo
+CFDA el sonido del tiro contra el fondo
+CFEE el sonido de la explosion
+D034 el sonido de coger una capsula
+D098 la fila, la linea o el canal
+D099 la columna
+D09A el dibujo o el sonido
+D0A0 el alto
+D0A2 el ancho
+D1B1 los ceros de delante
+D1B6 el bufer de patrones
+D1B8 el bufer de colores
+D1BC el color de las letras
+D1BD su segunda linea
+D1BE su tercera linea
+D1BF su cuarta linea
+D1C0 su quinta linea
+D1C1 su sexta linea
+D1C2 su septima linea
+D1C3 su octava linea
+D1CB el registro 7 del VDP
+D1CC donde empieza la letra
+DEA8 la ventana, 104 lineas de 29 bytes
+DEC4 la columna 29 de la ventana, la que no se ve
+EA6F el ultimo byte de la ventana
+EAC4 la lista de lo que tapan los dibujos
+FDE8 los tiros: ocho de cinco bytes
+9088 el coche
+924A quien se sube al coche
+92AE el cartel de la flecha
+9346 el recorrido del coche
+93C0 el recorrido de quien se sube al coche
+9470 la capsula, primer dibujo
+9503 la capsula, segundo dibujo
+9596 la capsula, tercer dibujo
+9629 la nave
+96BC el satelite, que tambien es el tiro enemigo
+96CF el tiro
+96E2 el tiro doble
+9705 el tiro triple
+9728 el guardian
+9876 el rotulo MEGANOVA
+9A2E el logotipo de Dinamic
+C92C la cancion del menu

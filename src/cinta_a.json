@@ -1,0 +1,76 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200f0000006d616b655453582076302e382e3562",
+   "info": "META TSX.RIPPER = makeTSX v0.8.5b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200900000052554e224341533a22",
+   "info": "META TSX.LOAD = RUN\"CAS:\""
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d452020202020203b0000004d6567616e6f7661202831393838292844696e616d6963292853696465204129284553295b215d5b52554e274341532d275d5b76302e382e35625d",
+   "info": "META TOSEC.NAME = Meganova (1988)(Dinamic)(Side A)(ES)[!][RUN'CAS-'][v0.8.5b]"
+  },
+  {
+   "id": 50,
+   "head": "39000900084d6567616e6f7661010744696e616d6963020744696e616d696303043139383804026573050467616d65060007000806536964652041",
+   "info": "ARCHIVE 0x00=Meganova | 0x01=Dinamic | 0x02=Dinamic | 0x03=1988 | 0x04=es | 0x05=game | 0x06= | 0x07= | 0x08=Side A"
+  },
+  {
+   "id": 75,
+   "head": "4d01bd02ec737a05bd022454",
+   "info": "KCS  pause=333ms pilot=29676x701T bit0=1402T bit1=701T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block04.raw"
+  },
+  {
+   "id": 75,
+   "head": "2d05cd02fe1d9a05cd022454",
+   "info": "KCS  pause=1325ms pilot=7678x717T bit0=1434T bit1=717T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block05.raw"
+  },
+  {
+   "id": 75,
+   "head": "5c04bd02ff777a05bd022454",
+   "info": "KCS  pause=1116ms pilot=30719x701T bit0=1402T bit1=701T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block06.raw"
+  },
+  {
+   "id": 75,
+   "head": "8715bd02ff1d7a05bd022454",
+   "info": "KCS  pause=5511ms pilot=7679x701T bit0=1402T bit1=701T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block07.raw"
+  },
+  {
+   "id": 75,
+   "head": "5904bd02ff777a05bd022454",
+   "info": "KCS  pause=1113ms pilot=30719x701T bit0=1402T bit1=701T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block08.raw"
+  },
+  {
+   "id": 75,
+   "head": "d40fbd02ff1d7a05bd022454",
+   "info": "KCS  pause=4052ms pilot=7679x701T bit0=1402T bit1=701T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block09.raw"
+  },
+  {
+   "id": 75,
+   "head": "5c04bd02ff777a05bd022454",
+   "info": "KCS  pause=1116ms pilot=30719x701T bit0=1402T bit1=701T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block10.raw"
+  },
+  {
+   "id": 75,
+   "head": "0000cd02ff1d9a05cd022454",
+   "info": "KCS  pause=0ms pilot=7679x717T bit0=1434T bit1=717T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block11.raw"
+  }
+ ]
+}

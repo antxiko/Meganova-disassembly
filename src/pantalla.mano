@@ -1,0 +1,55 @@
+# La pantalla de carga: el dibujo, un programa que lo lleva a la pantalla, la biblioteca del compilador (src/biblioteca.mano) y las letras.
+B 0xB3B0 ===== LA PANTALLA DE CARGA =====
+D 0xb3b0 0xcbb0 dibujo 6.144 bytes: los 256 x 192 puntos, linea a linea, 32 bytes cada una
+F 0xb3b0 32
+D 0xcbb0 0xceb0 colores 768 bytes: un color por caracter, ya en los del MSX
+F 0xcbb0 32
+D 0xceb0 0xcf08 resto_ceb0 Restos de la memoria al grabar: un trozo de un dibujo con mascara
+F 0xceb0 6
+L 0xcf08 inicio
+* cf08:BLOAD"cas:",R entra por aqui: RAM, interrupcion y pantalla en blanco ; cf0b:y a pintar
+B 0xCF0E Una rutina de ventanas: leer un trozo de pantalla o volcarlo desde un bufer. Los numeros los escribe dentro de sus instrucciones
+L 0xcf0e v_lee_pantalla
+L 0xcf10 v_vuelca_pantalla
+* cf0e:leer: nadie lo pide ; cf10:volcar: el programa entra directamente en 0xCF1E
+D 0xcf12 0xcf16 punteros Por donde van los patrones y los colores
+L 0xcf16 lee_pantalla
+* cf16:leer: las rutinas que usan IN ; cf19:y la de los colores ; cf1c:lo demas es igual
+L 0xcf1e vuelca_pantalla
+* cf1e:las rutinas que usan OUT ; cf21:y la de los colores
+L 0xcf24 pantalla_prepara
+* cf24:quedan escritas en el call de 0xCF4B ; cf27:y en el de 0xCFE0 ; cf2b:los patrones ; cf31:y los colores ; cf37:HL, la direccion en la pantalla ; cf3b:los caracteres de cada fila ; cf44:las filas
+L 0xcf47 pantalla_fila
+* cf4a:que no entre la interrupcion a medias ; cf4b:los patrones: 0xCF62 o 0xCF98 ; cf4e:los colores ; cf51:los patrones: ; cf54:ocho lineas de 32 bytes mas alla ; cf5c:la fila siguiente ; cf5f:todas
+L 0xcf62 lee_patrones
+* cf62:direccion de lectura; no se usa ; cf65:0x2000 mas arriba, los colores ; cf6b:HL, el bufer
+L 0xcf73 lee_caracter
+C 0xcf73 sus ocho lineas, una de cada linea del bufer
+L 0xcf98 escribe_patrones
+* cf98:direccion ; cf9b:bit 6: escribir ; cfa0:0x2000 mas arriba, los colores ; cfa3:para 0xCFD0 ; cfa9:los caracteres
+L 0xcfab escribe_caracter
+* cfac:sus ocho lineas, sin bucle ; cfcc:el caracter siguiente ; cfcd:todos los de la fila
+L 0xcfd0 escribe_colores
+* cfd0:la direccion; la escribe 0xCFA3 ; cfdb:HL, el color ; cfde:los caracteres ; cfe0:0xCFFA lee y 0xD006 escribe ; cfe3:por donde va
+L 0xcfe7 esquina
+* cfe7:la fila es el byte alto ; cfee:la columna, por ocho ; cff2:los caracteres de una fila
+L 0xcffa lee_color
+L 0xcffc lee_color_byte
+* cffa:ocho lecturas del mismo caracter ; d000:y se queda con la ultima
+L 0xd006 escribe_color
+L 0xd00a escribe_color_byte
+* d008:el mismo color en las ocho lineas
+L 0xd012 pinta_carga
+L 0xd014 pinta_carga_pone
+* d012:fila 0 ; d018:0xD098: la fila ; d01b:0xD099: y la columna ; d01e:24 filas ; d020:0xD0A0 ; d025:0xD0A1 ; d028:de 32 caracteres ; d02a:0xD0A2 ; d02f:0xD0A3 ; d032:el dibujo ; d035:sin efecto: hoy el puntero de la rutina es otro ; d038:los colores ; d03e:lo pinta ; d041:y vuelve al BASIC, que carga el fichero siguiente
+D 0xd044 0xd066 resto_d044 Restos: otra llamada como la anterior y ocho parejas de bytes
+D 0xd066 0xd098 resto_d066 Un trozo de un programa de MSX-DOS: escribir letras y textos con 0x0005
+D 0xd098 0xd163 resto_d098 Mas MSX-DOS: la tabla de ordenes (REN, TYPE, DEL, DATE, TIME, RENAME, ERASE, PAUSE, REM, VERIFY, MODE, BASIC, FORMAT) y un aviso en ingles. Los primeros bytes los tapan los parametros de la biblioteca
+F 0xd098 16
+D 0xd9b6 0xdac0 resto_d9b6 Mensajes de error de MSX-DOS y restos: donde irian las letras de codigo 0 a 31, que no se usan
+F 0xd9b6 16
+D 0xdac0 0xdc98 letras Las letras del juego, ocho bytes cada una, del espacio (32) a la Z (90)
+F 0xdac0 8
+D 0xdc98 0xdd19 ceros_dc98 Ceros
+D 0xdd19 0xdea9 resto_dd19 Otro trozo del sistema del disco y, al final, el nombre pantallagra: el fichero que habia en el disco al preparar la cinta
+F 0xdd19 16

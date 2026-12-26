@@ -1,0 +1,757 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0xB3B0 ===== LA PANTALLA DE CARGA =====
+D 0xb3b0 0xcbb0 dibujo 6.144 bytes: los 256 x 192 puntos, linea a linea, 32 bytes cada una
+F 0xb3b0 32
+D 0xcbb0 0xceb0 colores 768 bytes: un color por caracter, ya en los del MSX
+F 0xcbb0 32
+D 0xceb0 0xcf08 resto_ceb0 Restos de la memoria al grabar: un trozo de un dibujo con mascara
+F 0xceb0 6
+L 0xcf08 inicio
+C 0xcf08 BLOAD"cas:",R entra por aqui: RAM, interrupcion y pantalla en blanco
+C 0xcf0b y a pintar
+B 0xCF0E Una rutina de ventanas: leer un trozo de pantalla o volcarlo desde un bufer. Los numeros los escribe dentro de sus instrucciones
+L 0xcf0e v_lee_pantalla
+L 0xcf10 v_vuelca_pantalla
+C 0xcf0e leer: nadie lo pide
+C 0xcf10 volcar: el programa entra directamente en 0xCF1E
+D 0xcf12 0xcf16 punteros Por donde van los patrones y los colores
+L 0xcf16 lee_pantalla
+C 0xcf16 leer: las rutinas que usan IN
+C 0xcf19 y la de los colores
+C 0xcf1c lo demas es igual
+L 0xcf1e vuelca_pantalla
+C 0xcf1e las rutinas que usan OUT
+C 0xcf21 y la de los colores
+L 0xcf24 pantalla_prepara
+C 0xcf24 quedan escritas en el call de 0xCF4B
+C 0xcf27 y en el de 0xCFE0
+C 0xcf2b los patrones
+C 0xcf31 y los colores
+C 0xcf37 HL, la direccion en la pantalla
+C 0xcf3b los caracteres de cada fila
+C 0xcf44 las filas
+L 0xcf47 pantalla_fila
+C 0xcf4a que no entre la interrupcion a medias
+C 0xcf4b los patrones: 0xCF62 o 0xCF98
+C 0xcf4e los colores
+C 0xcf51 los patrones:
+C 0xcf54 ocho lineas de 32 bytes mas alla
+C 0xcf5c la fila siguiente
+C 0xcf5f todas
+L 0xcf62 lee_patrones
+C 0xcf62 direccion de lectura; no se usa
+C 0xcf65 0x2000 mas arriba, los colores
+C 0xcf6b HL, el bufer
+L 0xcf73 lee_caracter
+C 0xcf73 sus ocho lineas, una de cada linea del bufer
+L 0xcf98 escribe_patrones
+C 0xcf98 direccion
+C 0xcf9b bit 6: escribir
+C 0xcfa0 0x2000 mas arriba, los colores
+C 0xcfa3 para 0xCFD0
+C 0xcfa9 los caracteres
+L 0xcfab escribe_caracter
+C 0xcfac sus ocho lineas, sin bucle
+C 0xcfcc el caracter siguiente
+C 0xcfcd todos los de la fila
+L 0xcfd0 escribe_colores
+C 0xcfd0 la direccion; la escribe 0xCFA3
+C 0xcfdb HL, el color
+C 0xcfde los caracteres
+C 0xcfe0 0xCFFA lee y 0xD006 escribe
+C 0xcfe3 por donde va
+L 0xcfe7 esquina
+C 0xcfe7 la fila es el byte alto
+C 0xcfee la columna, por ocho
+C 0xcff2 los caracteres de una fila
+L 0xcffa lee_color
+L 0xcffc lee_color_byte
+C 0xcffa ocho lecturas del mismo caracter
+C 0xd000 y se queda con la ultima
+L 0xd006 escribe_color
+L 0xd00a escribe_color_byte
+C 0xd008 el mismo color en las ocho lineas
+L 0xd012 pinta_carga
+L 0xd014 pinta_carga_pone
+C 0xd012 fila 0
+C 0xd018 0xD098: la fila
+C 0xd01b 0xD099: y la columna
+C 0xd01e 24 filas
+C 0xd020 0xD0A0
+C 0xd025 0xD0A1
+C 0xd028 de 32 caracteres
+C 0xd02a 0xD0A2
+C 0xd02f 0xD0A3
+C 0xd032 el dibujo
+C 0xd035 sin efecto: hoy el puntero de la rutina es otro
+C 0xd038 los colores
+C 0xd03e lo pinta
+C 0xd041 y vuelve al BASIC, que carga el fichero siguiente
+D 0xd044 0xd066 resto_d044 Restos: otra llamada como la anterior y ocho parejas de bytes
+D 0xd066 0xd098 resto_d066 Un trozo de un programa de MSX-DOS: escribir letras y textos con 0x0005
+D 0xd098 0xd163 resto_d098 Mas MSX-DOS: la tabla de ordenes (REN, TYPE, DEL, DATE, TIME, RENAME, ERASE, PAUSE, REM, VERIFY, MODE, BASIC, FORMAT) y un aviso en ingles. Los primeros bytes los tapan los parametros de la biblioteca
+F 0xd098 16
+D 0xd9b6 0xdac0 resto_d9b6 Mensajes de error de MSX-DOS y restos: donde irian las letras de codigo 0 a 31, que no se usan
+F 0xd9b6 16
+D 0xdac0 0xdc98 letras Las letras del juego, ocho bytes cada una, del espacio (32) a la Z (90)
+F 0xdac0 8
+D 0xdc98 0xdd19 ceros_dc98 Ceros
+D 0xdd19 0xdea9 resto_dd19 Otro trozo del sistema del disco y, al final, el nombre pantallagra: el fichero que habia en el disco al preparar la cinta
+F 0xdd19 16
+L 0xd163 v_azar_entre
+B 0xd163 ===== LA BIBLIOTECA DEL COMPILADOR =====
+B 0xd163 Pantalla, teclado, numeros y azar para un BASIC compilado. Es la misma biblioteca, casi byte a byte, que llevan Army Moves, Phantis
+B 0xd163 y Basket Master Executive Version. Aqui viaja solo en la pantalla de carga, y se queda en la memoria: el juego, que esta en
+B 0xd163 ensamblador, usa de ella el arranque, la interrupcion, el teclado, las letras, los numeros, el INPUT, las pausas y las piezas.
+C 0xd163 azar entre dos numeros
+L 0xd166 v_input
+C 0xd166 INPUT de un texto
+L 0xd169 v_espera_tecla
+C 0xd169 espera a que se suelte todo y se pulse una tecla
+L 0xd16c v_multiplica
+C 0xd16c HL = HL x BC
+L 0xd16f v_multiplica_byte
+C 0xd16f A = A x C
+L 0xd172 v_divide
+C 0xd172 HL = HL / BC
+L 0xd175 v_divide_byte
+C 0xd175 A = A / C
+L 0xd178 v_vuelve_al_basic
+C 0xd178 devuelve la ROM y vuelve al BASIC
+L 0xd17b v_inkey
+C 0xd17b mira una tecla por su numero
+L 0xd17e v_azar
+C 0xd17e RND
+L 0xd181 v_borde
+C 0xd181 color del borde
+L 0xd184 v_llena
+C 0xd184 llena BC bytes desde HL
+L 0xd187 v_cls
+C 0xd187 borra la pantalla
+L 0xd18a v_tinta
+C 0xd18a color de las letras
+L 0xd18d v_input_numero
+C 0xd18d INPUT de un numero
+L 0xd190 v_papel
+C 0xd190 color del fondo
+L 0xd193 v_doke
+C 0xd193 escribe una palabra
+L 0xd196 v_pausa
+C 0xd196 PAUSE; con 0, espera una tecla
+L 0xd199 v_print
+C 0xd199 PRINT del texto que va detras de la llamada, hasta un 0
+L 0xd19c v_print_numero
+C 0xd19c PRINT de un entero
+L 0xd19f v_print_byte
+C 0xd19f PRINT de un byte
+L 0xd1a2 v_lee_teclado
+C 0xd1a2 lee el teclado entero
+L 0xd1a5 v_mira_tecla
+C 0xd1a5 busca el bit de una tecla
+L 0xd1a8 v_llena_pieza
+C 0xd1a8 llena el sitio de una pieza con un valor
+L 0xd1ab v_pinta_pieza
+C 0xd1ab pinta una pieza
+L 0xd1ae v_direccion
+C 0xd1ae direccion en el bufer de una linea y una columna
+D 0xd1b1 0xd1b2 modoNumero Los ceros de delante de los numeros: 0, no salen; 1, salen; 2, espacios
+D 0xd1b2 0xd1b3 modoHexa Con algo distinto de 0, en hexadecimal
+D 0xd1b3 0xd1b4 anchoTab Columnas del tabulador
+D 0xd1b4 0xd1b5 aPantalla 0: las letras y las piezas van a la pantalla; 1: al bufer
+D 0xd1b5 0xd1b6 anchoBufer Columnas del bufer o de la pantalla
+D 0xd1b6 0xd1b8 pBufPatrones Bufer de patrones
+D 0xd1b8 0xd1ba pBufColores Bufer de colores
+D 0xd1ba 0xd1bc pColorAqui El color de la ultima direccion calculada
+D 0xd1bc 0xd1c4 colorLetras Color con el que se pinta una pieza, uno por linea. El juego pone dos: cuatro lineas de uno y cuatro de otro
+D 0xd1c4 0xd1cc registrosVDP Los ocho registros del VDP: SCREEN 2
+D 0xd1cc 0xd1ce pLetras Donde empieza la letra
+D 0xd1ce 0xd1d0 pCodigos La tabla de teclas a letras
+D 0xd1d0 0xd218 codigosTeclas Que letra da cada tecla, por fila y bit
+F 0xd1d0 8
+D 0xd218 0xd221 bitsPalanca Que bit se apaga por cada direccion de la palanca
+D 0xd221 0xd229 ranuras Ranura de la ROM, ranura de la RAM, contadores de la busqueda y la pila de antes
+D 0xd229 0xd241 firmaRAM Los siete bytes DiNaMiC, con los que se prueba si hay RAM en la pagina 1; detras, el mensaje Insuficiente Ram+:
+L 0xd241 llena_pieza
+C 0xd241 a la pantalla o al bufer?
+C 0xd247 0x3E: el valor de detras, en vez del dibujo
+L 0xd24c pinta_pieza_lib
+C 0xd24c a la pantalla o al bufer?
+C 0xd252 0x7E: ld a,(hl), byte a byte
+L 0xd255 pinta_pieza_vram
+B 0xd255 A la pantalla: por caracteres, y luego los colores con el mismo bucle cambiando su primera instruccion
+C 0xd255 la instruccion de 0xD2A7
+C 0xd258 columna x 8
+C 0xd25f linea / 8 es el byte alto
+C 0xd268 bit 6: escribir
+C 0xd26b ancho x 8, para el paso
+C 0xd277 los patrones
+C 0xd27a y ahora los colores: ld a,color
+C 0xd285 0x2000 mas arriba
+L 0xd288 pinta_pieza_filas
+C 0xd288 lineas / 8
+L 0xd292 pinta_pieza_fila
+C 0xd294 direccion de la VRAM
+L 0xd2a3 pinta_pieza_caracter
+C 0xd2a5 ocho lineas
+L 0xd2a7 pinta_pieza_byte
+C 0xd2a7 la cambian 0xD255 y 0xD280
+C 0xd2af el caracter siguiente
+C 0xd2b6 7 x ancho; lo escribe 0xD273
+C 0xd2be una fila mas
+L 0xd2c3 llena_pieza_bufer
+C 0xd2c3 llenando con ceros: 0xD308
+L 0xd2c8 pinta_pieza_bufer
+C 0xd2c8 copiando: 0xD300
+L 0xd2cb pinta_pieza_bufer_2
+C 0xd2cb la rutina de copiar una linea
+C 0xd2ce ancho
+C 0xd2d5 30 menos el ancho: el paso
+C 0xd2df columna
+C 0xd2e6 HL = direccion en el bufer
+L 0xd2f1 pinta_pieza_linea
+C 0xd2f2 el ancho lo escribe 0xD2D1
+C 0xd2f7 el paso lo escribe 0xD2D9
+C 0xd2fe al acabar, los colores (0xD30E)
+L 0xd300 copia_linea
+C 0xd301 un nop: el sitio justo para un and, or o xor (hl)
+L 0xd308 borra_linea
+L 0xd30e pinta_pieza_colores
+C 0xd30e el sitio del bufer de colores
+C 0xd311 filas, una de mas
+L 0xd322 pinta_pieza_colores_fila
+L 0xd327 pinta_pieza_color
+C 0xd327 el color lo escribe 0xD31C
+L 0xd334 vpoke
+B 0xd334 VPOKE: direccion en 0xD09A y valor en 0xD098
+C 0xd341 el valor
+L 0xd347 vpeek
+C 0xd347 VPEEK
+L 0xd358 arranca
+B 0xd358 ===== EL ARRANQUE DE LA BIBLIOTECA =====
+B 0xd358 Busca RAM para la pagina 1 (0x4000-0x7FFF), donde el MSX tiene el BASIC, y pone su propia interrupcion en modo 2
+C 0xd359 borra el aviso del VDP
+C 0xd35b la direccion de vuelta, antes de cambiar de pila
+C 0xd35c la pila del BASIC, para volver
+C 0xd360 la pila nueva
+C 0xd364 que ranura hay en la pagina 1
+C 0xd369 la del BASIC
+C 0xd36c busca RAM en la pagina 0x40
+C 0xd374 no hay
+C 0xd376 la ranura encontrada
+C 0xd37c variables de 0x4111-0x4115 a cero
+C 0xd385 los registros del VDP
+C 0xd388 un jp en 0xFEE4, el gancho de escribir en pantalla de la BIOS: el rst 0x18 acaba en 0xD8DF
+C 0xd393 la tabla del modo 2: 257 bytes iguales a 0x41 en 0x4000-0x4100
+L 0xd399 arranca_tabla
+C 0xd39e y en 0x4141, un jp a la interrupcion
+C 0xd3a9 la tabla esta en la pagina 0x40
+C 0xd3b0 borra la pantalla y vuelve
+L 0xd3b3 sin_ram
+C 0xd3b3 un salto de linea
+C 0xd3b8 Insuficiente Ram+:
+L 0xd3bb sin_ram_letra
+C 0xd3bc hasta el +
+L 0xd3c6 sin_ram_fin
+C 0xd3c6 espera y reinicia el MSX
+L 0xd3cc ranura_de_pagina
+C 0xd3cc RSLREG: las cuatro ranuras primarias
+L 0xd3d1 ranura_de_pagina_corre
+C 0xd3d1 dos bits por pagina
+L 0xd3d8 ranura_de_pagina_2
+C 0xd3dd EXPTBL: esta ampliada?
+C 0xd3e7 y la ranura secundaria, en la copia de cuatro bytes mas alla
+L 0xd3ed ranura_secundaria
+L 0xd3f4 ranura_secundaria_2
+L 0xd3fa busca_ram
+C 0xd3fa desde la ranura 0
+L 0xd3fb busca_ram_ranura
+C 0xd405 si esta ampliada, mira sus cuatro
+C 0xd413 ENASLT: la pone en la pagina
+C 0xd416 es RAM?
+C 0xd41b carry a cero: encontrada
+L 0xd41d busca_ram_siguiente
+C 0xd425 carry: no hay
+L 0xd427 busca_ram_ampliada
+L 0xd428 busca_ram_secundaria
+C 0xd42f bit 7: ranura ampliada
+C 0xd43f ENASLT
+C 0xd442 es RAM?
+L 0xd449 busca_ram_sig_secundaria
+L 0xd453 es_ram
+B 0xd453 Escribe DiNaMiC al principio de la pagina y mira si se queda escrito
+C 0xd459 los siete bytes de 0xD229
+L 0xd467 es_ram_compara
+L 0xd46f vuelve_al_basic
+B 0xd46f Quita el gancho, vuelve al modo 1, repone la ROM del BASIC y la pantalla de texto. Tambien sale con ESC, si no lo cambia el cargador
+C 0xd470 un ret en el gancho
+C 0xd479 la ranura del BASIC
+C 0xd47f tres nop: aqui la biblioteca volvia a la pantalla de texto (INITXT). En esta copia lo han quitado para que el dibujo se quede
+C 0xd483 la pila de antes
+L 0xd488 v_409b
+C 0xd488 jp 0x409B, un sitio de la RAM sin codigo. No llega nadie aqui
+L 0xd48b interrupcion
+B 0xd48b ===== LA INTERRUPCION ===== Una vez por cuadro: musica o efecto, reloj y teclado
+C 0xd48d el VDP avisa con el bit 7
+C 0xd490 no era el
+C 0xd49a la musica o el efecto: la direccion la escribe la rutina de tocar. En la cinta, un ret
+C 0xd49d el reloj
+C 0xd4a0 el teclado
+L 0xd4aa interrupcion_fin
+L 0xd4ac nada_de_musica
+L 0xd4ad reloj
+C 0xd4ad cuadros desde el arranque
+C 0xd4b8 el tercer byte
+L 0xd4bc reloj_azar
+C 0xd4bc y la semilla del azar cambia tambien en cada cuadro
+L 0xd4c4 mira_teclado
+L 0xd4ca cls
+C 0xd4ca la pantalla, apagada
+C 0xd4cd el cursor, arriba a la izquierda
+C 0xd4d3 patrones a cero
+C 0xd4da colores al de 0xD1BC
+C 0xd4e6 nombres 0-255 tres veces
+L 0xd4f0 enciende_pantalla
+L 0xd4f5 registro_1
+L 0xd4f8 escribe_registro
+C 0xd4f8 el valor en B y el registro en C
+L 0xd501 apaga_pantalla
+L 0xd508 pone_registros
+C 0xd508 del 7 al 0
+L 0xd50d pone_registro
+L 0xd517 llena_vram
+C 0xd518 direccion de escritura
+L 0xd520 llena_vram_byte
+L 0xd529 cuenta_en_vram
+C 0xd52a direccion de escritura
+L 0xd532 cuenta_en_vram_byte
+L 0xd53c llena
+B 0xd53c Llena con el byte de 0xD53D, que en la cinta es un 0
+C 0xd53c el byte
+C 0xd53e y se copia hacia delante
+L 0xd545 borde
+C 0xd549 registro 7 del VDP
+L 0xd54d papel
+C 0xd54d cambia los cuatro bits de abajo del color
+L 0xd555 tinta
+C 0xd555 y los de arriba
+L 0xd55f junta_color
+L 0xd564 lee_teclado
+L 0xd56a lee_filas
+C 0xd56a a 0x4104: nueve filas de teclas y dos de palanca
+L 0xd56e lee_fila
+C 0xd56f SNSMAT
+C 0xd57b los dos mandos: su palanca y su boton
+L 0xd589 lee_mando
+C 0xd58a GTSTCK
+C 0xd58e el bit que toca
+C 0xd59c GTTRIG
+C 0xd5a5 con el boton, el bit 0
+L 0xd5a7 lee_mando_fin
+L 0xd5a9 que_tecla
+B 0xd5a9 Busca la primera tecla pulsada; deja su numero en 0x410F y su letra en 0x4110
+L 0xd5ae que_tecla_fila
+L 0xd5b5 que_tecla_bit
+L 0xd5bb que_tecla_numero
+C 0xd5be fila x 8 + bit
+C 0xd5c8 su letra
+C 0xd5cd con el codigo 5, el de ESC, se vuelve al BASIC. El cargador lo cambia por un 0 (POKE 54734), que no es el de ninguna tecla
+L 0xd5d2 que_tecla_guarda
+L 0xd5d6 que_tecla_siguiente
+C 0xd5d9 0xFF: ninguna
+L 0xd5de mira_tecla
+C 0xd5df numero / 8, la fila
+C 0xd5f2 el bit, escrito dentro del propio bit n,(hl)
+L 0xd5f8 inkey
+C 0xd5ff 0xFF si no esta pulsada
+L 0xd603 inkey_si
+C 0xd603 0 si lo esta
+L 0xd606 azar
+B 0xd606 RND: la semilla por 41 (sumas y desplazamientos), sin el bit 15
+C 0xd60d x 4
+C 0xd60e x 5
+C 0xd611 x 40
+C 0xd612 x 41
+C 0xd618 el byte bajo, para quien quiera un byte
+L 0xd61b azar_entre
+C 0xd61b los dos limites
+C 0xd62f el azar, a escala
+L 0xd63c doke
+L 0xd643 letra_hexa
+B 0xd643 ===== INPUT ===== Que letras se admiten: aqui 0-9 y A-F
+L 0xd658 letra_decimal
+C 0xd658 un & cambia a hexadecimal
+L 0xd65f letra_decimal_2
+L 0xd667 cifra
+C 0xd667 la pinta y la pasa a numero
+L 0xd66c input_numero
+C 0xd66c base 10, cinco cifras
+L 0xd676 input_hexa
+C 0xd676 base 16, cuatro cifras
+L 0xd680 input_texto
+C 0xd680 base 0: letras sin convertir
+L 0xd689 input
+L 0xd699 input_cursor
+C 0xd699 el cursor: lo pinta y vuelve atras
+L 0xd6a2 input_tecla
+C 0xd6a5 el menos no cuenta como cifra, y vale en cualquier sitio
+L 0xd6ac input_tecla_2
+C 0xd6ac RETURN acaba
+C 0xd6b4 borrar
+C 0xd6b8 a la rutina que mira si la letra vale: 0xD643, 0xD658 o 0xD6BC
+L 0xd6bc input_pinta
+L 0xd6bd input_guarda
+C 0xd6c7 con todas las cifras acaba solo, sin RETURN
+L 0xd6ca input_fin
+C 0xd6ca con que tecla ha acabado
+C 0xd6cd borra el cursor
+C 0xd6d0 base 0: solo interesa el largo
+L 0xd6db input_convierte
+L 0xd6e5 input_convierte_una
+C 0xd6e6 hay un menos: el resultado cambiara de signo
+L 0xd6f1 input_convierte_cifra
+C 0xd6f6 lo que hay por la base, mas la cifra, sin mirar si se pasa de 16 bits
+L 0xd702 input_convierte_sig
+L 0xd705 input_signo
+L 0xd70a cambia_signo
+C 0xd70a complemento a dos
+L 0xd712 input_borra
+C 0xd714 nada que borrar
+L 0xd720 input_borra_2
+L 0xd724 multiplica
+L 0xd72b multiplica_bit
+L 0xd732 multiplica_dobla
+L 0xd73b divide
+L 0xd742 divide_bit
+L 0xd74d divide_guarda
+C 0xd755 el resto, a 0x411A
+L 0xd75b multiplica_byte
+L 0xd75f multiplica_byte_bit
+L 0xd764 multiplica_byte_dobla
+L 0xd769 divide_byte
+L 0xd76d divide_byte_bit
+L 0xd774 divide_byte_guarda
+L 0xd77e direccion
+B 0xd77e Con la columna en E y la linea en A: HL = bufer de patrones + linea x ancho + columna; 0xD1BA = lo mismo en el de colores, con linea / 8
+C 0xd78a ancho del bufer
+L 0xd78f direccion_bit
+L 0xd793 direccion_dobla
+C 0xd79a linea / 8
+L 0xd7a5 direccion_color_bit
+L 0xd7aa direccion_color_dobla
+C 0xd7b1 mas el principio del bufer de colores
+C 0xd7bd y el de patrones
+L 0xd7c4 pausa
+C 0xd7c4 PAUSE 0 espera una tecla
+L 0xd7c7 espera_tecla_lib
+L 0xd7ca espera_soltar
+L 0xd7d4 espera_pulsar
+L 0xd7e2 pausa_veces
+L 0xd7e3 pausa_vuelta
+C 0xd7e3 866 vueltas
+L 0xd7e6 pausa_bucle
+L 0xd7ee espera_y_lee
+C 0xd7ee una pausa corta, contra los rebotes
+L 0xd7f9 imprime_byte
+L 0xd7fc imprime_numero
+B 0xd7fc Los numeros son enteros con signo: del 32768 en adelante salen como negativos
+C 0xd800 negativo?
+C 0xd802 si no, a las cifras
+L 0xd80c imprime_modo
+C 0xd80c como se tratan los ceros de delante
+L 0xd81b imprime_modo_0
+L 0xd825 imprime_modo_1
+L 0xd829 imprime_base
+C 0xd830 en hexadecimal?
+L 0xd851 imprime_decimal
+C 0xd851 restando 10000, 1000, 100 y 10
+L 0xd86c imprime_unidades
+L 0xd872 imprime_menos
+L 0xd879 cifra_decimal
+L 0xd87b cifra_decimal_resta
+L 0xd888 imprime_cifra
+C 0xd88c a 0xD88D, 0xD89A o 0xD89D, segun lo que haya que hacer con los ceros
+L 0xd88d cero_se_salta
+L 0xd891 primera_cifra
+L 0xd89a cero_se_imprime
+L 0xd89d cero_es_espacio
+L 0xd8a6 nibble_alto
+L 0xd8ac nibble_a_letra
+L 0xd8b4 nibble_bajo
+L 0xd8b8 imprime_texto
+C 0xd8b8 el texto va detras del call
+C 0xd8bc el 0 lo acaba y se sigue por ahi
+L 0xd8c1 color_de_letra_vram
+C 0xd8c6 0x2000 mas arriba, los colores
+L 0xd8d0 color_de_letra_linea
+L 0xd8d7 color_de_letra_bufer
+L 0xd8df gancho_de_letra
+B 0xd8df ===== PINTAR UNA LETRA ===== Aqui llega el rst 0x18 por el gancho de la BIOS (0xFEE4)
+C 0xd8e8 tira las dos direcciones de la BIOS y no vuelve a ella
+L 0xd8eb pinta_letra
+C 0xd8eb los codigos de control
+L 0xd903 pinta_letra_normal
+C 0xd906 ocho bytes por letra
+C 0xd90e a la pantalla o al bufer?
+C 0xd915 columna x 8
+C 0xd91f la fila es el byte alto
+L 0xd92a pinta_letra_vram
+C 0xd930 y su color
+L 0xd935 pinta_letra_bufer
+L 0xd94d pinta_letra_linea
+L 0xd95a avanza_cursor
+C 0xd95e pasa de la ultima columna?
+L 0xd964 linea_nueva
+L 0xd971 pone_fila
+L 0xd975 pone_columna
+L 0xd979 atras
+L 0xd990 atras_una
+L 0xd993 sube_una
+L 0xd996 tabulador
+L 0xd9a0 tabulador_salta
+L 0xd9ac borra_letra
+C 0xd245 al bufer
+C 0xd250 al bufer
+C 0xd25d x 8
+C 0xd266 linea / 8
+C 0xd272 x 8
+C 0xd283 la misma direccion
+C 0xd295 que no entre la interrupcion a medias
+C 0xd299 direccion
+C 0xd2a9 a la VRAM
+C 0xd2ab a la linea de abajo del caracter: DE es el ancho
+C 0xd2ac ocho lineas
+C 0xd2b1 todos los caracteres
+C 0xd2b9 a la fila siguiente de la pieza
+C 0xd2c0 todas las filas
+C 0xd2f4 copia una linea (0xD300) o la borra (0xD308)
+C 0xd2fc todas las lineas
+C 0xd302 al bufer
+C 0xd318 lineas / 8
+C 0xd32a una fila
+C 0xd32c a la fila siguiente; lo escribe 0xD2DC
+C 0xd331 todas
+C 0xd33c bit 6: escribir
+C 0xd344 a la VRAM
+C 0xd352 lee
+C 0xd358 nada de interrupciones mientras tanto
+C 0xd363 la direccion de vuelta, en la pila nueva
+C 0xd366 A = su numero de ranura
+C 0xd38a 0xC3: jp
+C 0xd3ab I = 0x40
+C 0xd3ad modo 2
+C 0xd3cb rst 0: arranque en frio
+C 0xd3d5 la pagina siguiente
+C 0xd3e3 bit 7: ampliada
+C 0xd3e5 ranura, con su bit 7
+C 0xd3f6 bits 2 y 3: la secundaria
+C 0xd404 su sitio en EXPTBL
+C 0xd407 si
+C 0xd419 no
+C 0xd423 las cuatro
+C 0xd42d la secundaria, en los bits 2 y 3
+C 0xd435 mas la primaria
+C 0xd44f las cuatro
+C 0xd456 DE = 0x4000
+C 0xd461 escribe la firma
+C 0xd469 no se ha quedado: no es RAM
+C 0xd46c los siete
+C 0xd475 modo 1, el de la BIOS
+C 0xd477 pagina 0x40
+C 0xd482 y las interrupciones de la BIOS
+C 0xd48b no a medias
+C 0xd498 todos los registros que se usan
+C 0xd4ab otra vez
+C 0xd4b6 no ha dado la vuelta
+C 0xd4e3 0x1800 bytes
+C 0xd4ed 768 nombres
+C 0xd4f3 bit 6: pantalla encendida
+C 0xd4fc bit 7: es un registro
+C 0xd504 bit 6 a cero: apagada
+C 0xd513 los ocho
+C 0xd51e direccion
+C 0xd521 un byte
+C 0xd526 todos
+C 0xd533 el nombre
+C 0xd535 0, 1, 2... 255 y vuelta a empezar
+C 0xd539 todos
+C 0xd542 el byte se va copiando a si mismo
+C 0xd551 se queda con la tinta
+C 0xd558 a los cuatro bits de arriba
+C 0xd55f y los dos juntos
+C 0xd573 su fila
+C 0xd579 nueve filas
+C 0xd583 mando 2
+C 0xd588 y su puerto
+C 0xd595 el dibujo de bits de esa direccion
+C 0xd5a1 no pulsado
+C 0xd5b1 nada en esta fila
+C 0xd5b6 aqui esta
+C 0xd5bd fila = 10 - las que quedan
+C 0xd5cf adios
+C 0xd5d7 las diez filas
+C 0xd5e3 / 8
+C 0xd5eb numero mod 8, el bit
+C 0xd5f0 0x46 + 8 x bit: el segundo byte de bit n,(hl)
+C 0xd5f5 bit n: 0 si esta pulsada
+C 0xd5fd pulsada
+C 0xd613 sin signo
+C 0xd624 lo que va de uno a otro
+C 0xd62b paso
+C 0xd633 azar / paso
+C 0xd637 mas el primero
+C 0xd63d la palabra
+C 0xd645 menor que el 0
+C 0xd649 0 a 9
+C 0xd64d entre el 9 y la A
+C 0xd651 mayor que la F
+C 0xd653 la pinta
+C 0xd654 A = 10
+C 0xd65a no lo es
+C 0xd661 no es cifra: otra tecla
+C 0xd665 tampoco
+C 0xd668 0 a 9
+C 0xd69e y atras: el cursor se queda encima
+C 0xd6a1 fin de lo tecleado
+C 0xd6a9 no gasta sitio
+C 0xd6b2 DEL y los simbolos tambien acaban
+C 0xd6bc la pinta
+C 0xd6bd y la guarda
+C 0xd6c2 una mas
+C 0xd6c8 caben mas
+C 0xd6d6 cuantas
+C 0xd6e5 cada cifra
+C 0xd6f3 fin de lo tecleado
+C 0xd6fa por la base
+C 0xd701 mas la cifra
+C 0xd709 no lo habia
+C 0xd710 y uno mas
+C 0xd717 una cifra menos
+C 0xd71a borra el cursor
+C 0xd71d y dos atras
+C 0xd729 dieciseis bits
+C 0xd72d el bit que toca del segundo
+C 0xd731 suma
+C 0xd732 el primero, por dos
+C 0xd737 los dieciseis
+C 0xd742 baja el bit siguiente
+C 0xd748 cabe?
+C 0xd74c no: se repone
+C 0xd74f los dieciseis
+C 0xd758 HL, el cociente
+C 0xd763 suma
+C 0xd766 ocho bits
+C 0xd770 cabe?
+C 0xd773 no: se repone
+C 0xd775 ocho bits
+C 0xd790 ese bit del ancho no esta
+C 0xd792 suma
+C 0xd795 columna, por dos
+C 0xd797 seis bits: el ancho es menor de 64
+C 0xd7a8 suma
+C 0xd7ae seis bits
+C 0xd7b7 y la columna
+C 0xd7c2 y la columna
+C 0xd7d2 primero, que se suelte la que hubiera
+C 0xd7dc y luego, que se pulse otra
+C 0xd7e9 unos 27 milisegundos
+C 0xd7eb tantas veces como diga A
+C 0xd804 un menos
+C 0xd809 y el numero, en positivo
+C 0xd811 modo 0
+C 0xd813 modo 1
+C 0xd821 un ret: el signo ya ha salido
+C 0xd834 no
+C 0xd837 cuatro cifras hexadecimales
+C 0xd869 las unidades
+C 0xd86c la ultima cifra sale siempre
+C 0xd871 el signo ya ha salido
+C 0xd876 no hay signo
+C 0xd879 una antes del 0
+C 0xd87c resta
+C 0xd87d cabe otra vez
+C 0xd885 repone lo restado de mas
+C 0xd887 la cifra
+C 0xd890 un cero de delante: nada
+C 0xd891 desde ahora se imprimen todas
+C 0xd8a0 cifra distinta de cero
+C 0xd8b0 0 a 9
+C 0xd8b1 A a F
+C 0xd8bb la direccion de vuelta, detras del texto
+C 0xd8bd se acabo el texto
+C 0xd8be letra a letra
+C 0xd8c8 direccion
+C 0xd8d1 ocho veces
+C 0xd8e2 la pinta
+C 0xd8ed no es de control
+C 0xd8f1 13: linea nueva
+C 0xd8f6 8: atras
+C 0xd8fb 9: tabulador
+C 0xd900 16: borra
+C 0xd90d HL, su dibujo
+C 0xd912 al bufer
+C 0xd922 bit 6: escribir
+C 0xd92b ocho lineas
+C 0xd940 HL, su sitio en el bufer
+C 0xd94d una linea
+C 0xd954 a la linea de abajo
+C 0xd957 y su color
+C 0xd962 no
+C 0xd96e no ha llegado abajo
+C 0xd970 vuelve arriba del todo
+C 0xd97d dentro de la linea
+C 0xd98a hay linea encima
+C 0xd98c la ultima
+C 0xd9a1 el siguiente multiplo
+C 0xd9ac atras
+C 0xd9b1 un espacio encima
+C 0xd9b4 y atras otra vez
+C 0xcf3e escribe dentro de la instruccion de 0xCFA9
+C 0xcf41 escribe dentro de la instruccion de 0xCFDE
+C 0xcfeb la columna
+C 0xd014 la fila, la linea o el canal
+C 0xd273 escribe dentro de la instruccion de 0xD2B6
+C 0xd280 escribe dentro de la instruccion de 0xD2A7
+C 0xd29c el dibujo o el sonido
+C 0xd29f el ancho
+C 0xd2b3 el dibujo o el sonido
+C 0xd2ba a el dibujo o el sonido
+C 0xd2d1 escribe dentro de la instruccion de 0xD2F2
+C 0xd2d9 escribe dentro de la instruccion de 0xD2F7
+C 0xd2dc escribe dentro de la instruccion de 0xD32C
+C 0xd2e3 la fila, la linea o el canal
+C 0xd2e9 el dibujo o el sonido
+C 0xd2ed el alto
+C 0xd31c el color de las letras
+C 0xd31f escribe dentro de la instruccion de 0xD327
+C 0xd323 el ancho
+C 0xd334 el dibujo o el sonido
+C 0xd354 a la fila, la linea o el canal
+C 0xd4d0 a fila del cursor
+C 0xd4e0 el color de las letras
+C 0xd545 a el registro 7 del VDP
+C 0xd54e el color de las letras
+C 0xd55a el color de las letras
+C 0xd560 a el color de las letras
+C 0xd5c2 a la ultima tecla
+C 0xd5d2 a su letra
+C 0xd61f el dibujo o el sonido
+C 0xd638 a la fila, la linea o el canal
+C 0xd683 la fila, la linea o el canal
+C 0xd6d7 a la fila, la linea o el canal
+C 0xd779 a el resto de la division
+C 0xd7cd su letra
+C 0xd7d7 su letra
+C 0xd8cb el color de las letras
+C 0xd8da el color de las letras
+C 0xd909 donde empieza la letra
+C 0xd936 columna del cursor
+C 0xd93a fila del cursor
+C 0xd95a columna del cursor
+C 0xd965 a columna del cursor
+C 0xd968 fila del cursor
+C 0xd971 a fila del cursor
+C 0xd975 a columna del cursor
+C 0xd979 columna del cursor
+C 0xd983 a columna del cursor
+C 0xd986 fila del cursor
+C 0xd996 columna del cursor

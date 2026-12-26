@@ -1,0 +1,262 @@
+D 0xbb63 0xbb80 resto_bb63 Notas de un efecto que no se usa
+B 0xBB80 ===== LOS EFECTOS ===== Tres canales, un efecto en cada uno. Cada nota son dos bytes: volumen (bits 4-7), solo tono (bit 2) y tono; 0xFF acaba
+L 0xbb80 v_efecto
+L 0xbb82 v_calla_efectos
+L 0xbb84 v_prepara_efectos
+* bb80:0xD098, el canal; 0xD09A, el efecto ; bb82:quitar la rutina de la interrupcion: no lo pide nadie ; bb84:callar los tres canales y ponerla
+D 0xbb86 0xbb89 varEfectos Si espera, los cuadros de cada nota y el registro 7 del PSG
+L 0xbb89 prepara_efectos
+* bb8b:los tres canales, libres ; bb94:tonos si, ruidos no ; bb99:la rutina de la interrupcion
+L 0xbb9c pon_efectos
+* bb9d:en el call de la interrupcion ; bba0:registro 7 ; bba4:al PSG ; bba7:registro 6, el ruido ; bbab:al PSG
+L 0xbbb0 calla_efectos
+C 0xbbb0 un ret: nada
+L 0xbbb5 pide_efecto
+* bbba:canal B ; bbbc:canal A ; bbbe:canal C
+L 0xbbc4 pide_canal_a
+L 0xbbca pide_canal_b
+L 0xbbce pide_mira
+* bbd2:no hay que esperar: pisa al que suene ; bbd4:suena algo? ; bbd7:si
+L 0xbbd8 pide_pone
+* bbdc:en marcha ; bbe0:ya ; bbe4:sus notas
+L 0xbbec abre_psg
+* bbec:GICINI
+L 0xbbf1 calla_canal
+C 0xbbf1 nadie llega aqui
+L 0xbbf6 suena_algo
+L 0xbbff toca_efectos
+B 0xBBFF Entra en cada cuadro por la interrupcion
+L 0xbc05 toca_canal
+* bc0a:libre ; bc10:nota nueva ; bc12:la de antes, un cuadro mas
+L 0xbc17 toca_nota
+* bc23:volumen, ruido y tono ; bc26:no ha acabado ; bc28:canal libre ; bc2f:tono si, ruido no ; bc36:registro 7 ; bc38:al PSG ; bc3b:volumen 0
+L 0xbc3f toca_nota_mezcla
+* bc43:bit 2: con ruido o con tono ; bc47:con ruido
+L 0xbc4c toca_nota_tono
+L 0xbc4f toca_nota_pone
+* bc53:registro 7 ; bc55:al PSG ; bc59:el byte bajo del tono ; bc61:su registro ; bc65:al PSG ; bc69:los dos bits altos ; bc6e:al PSG ; bc72:y el volumen
+L 0xbc7a toca_volumen
+L 0xbc7d toca_canal_sig
+* bc7d:ocho bytes por canal
+L 0xbc86 pone_volumen
+C 0xbc86 el registro del volumen del canal
+L 0xbc89 escribe_psg
+* bc8a:WRTPSG
+D 0xbc8f 0xbca7 canales Los tres canales: en marcha, cuadros, puntero de notas, las dos mascaras del registro 7, registro del tono y del volumen
+F 0xbc8f 8
+D 0xbca7 0xbcac resto_bca7 Cinco bytes sin uso conocido
+B 0xBCAC ===== LA MUSICA ===== Solo en el menu. Tres canales; cada nota, cuadros y tono, con una envolvente de 30 volumenes
+L 0xbcac v_para_musica
+L 0xbcae v_musica
+L 0xbcb0 v_sigue_musica
+L 0xbcb2 v_efecto_con_musica
+* bcac:callar ; bcae:empezar la cancion de 0xD098 ; bcb0:seguir por donde iba ; bcb2:un efecto en el canal B sin parar la musica: no lo pide nadie
+D 0xbcb4 0xbcb7 varMusica No repetir, ritmo de los efectos y si se pisan
+L 0xbcb7 musica
+* bcb7:la lista de la cancion ; bcbb:para volver al final
+L 0xbcbe musica_lista
+L 0xbcc1 musica_trozo
+* bcc4:los tres canales ; bcc8:tres
+L 0xbcca musica_canal
+* bcca:volumen al principio ; bcce:nota nueva ya ; bcd2:las notas de este canal ; bcd8:0xFFFF: se acabo la lista ; bcdf:hay que parar? ; bce5:si ; bce7:no: otra vez desde el principio
+L 0xbcec musica_canal_pone
+* bcf2:ocho bytes por canal ; bcf9:y la envolvente ; bd04:30 volumenes ; bd07:se copian
+L 0xbd09 sigue_musica
+L 0xbd0c pon_musica
+* bd0d:registro 7 ; bd0f:tonos si, ruidos no ; bd11:al PSG ; bd18:en el call de la interrupcion
+L 0xbd1d para_musica
+C 0xbd1d solo los efectos que van con la musica
+L 0xbd22 efecto_con_musica
+* bd27:el canal B de la cancion esta en uso ; bd2c:no hay otro ; bd32:hay otro, y no se pisa
+L 0xbd33 efecto_con_musica_pone
+* bd3a:en marcha y sin espera ; bd40:registro 9 ; bd44:al PSG ; bd47:registro 6 ; bd4b:al PSG
+L 0xbd50 musica_ei
+L 0xbd53 musica_ei_2
+* bd50:GICINI ; bd53:mientras se cambia de trozo dentro de la interrupcion, este ei pasa a ser un nop (0xBD8C)
+L 0xbd55 calla_b
+C 0xbd55 nadie llega aqui
+L 0xbd5a toca_musica
+B 0xBD5A Entra en cada cuadro por la interrupcion, en el menu
+L 0xbd60 toca_musica_canal
+* bd61:sus notas ; bd69:este canal no toca ; bd6f:nota nueva ; bd71:la de antes, un cuadro mas
+L 0xbd76 toca_musica_nota
+* bd76:los cuadros que dura ; bd7b:la envolvente, desde el principio ; bd80:su registro ; bd83:el tono ; bd89:sigue la nota ; bd8b:0xFF: el trozo siguiente de los tres canales ; bd92:y el ei, como estaba
+L 0xbd9a toca_musica_apunta
+L 0xbda0 toca_musica_envolvente
+* bda3:la envolvente se queda en el decimo volumen
+L 0xbdaa toca_musica_volumen
+C 0xbdaa el volumen que toca
+L 0xbdad toca_musica_sig
+* bdad:ocho bytes por canal
+L 0xbdb5 toca_efecto_solo
+* bdb9:no hay ninguno ; bdbe:nota nueva ; bdc4:la de antes, un cuadro mas
+L 0xbdc5 efecto_solo_nota
+* bdd1:no ha acabado ; bdd7:volumen 0
+L 0xbddb efecto_solo_mezcla
+* bddc:bit 2: con ruido o con tono ; bde0:con ruido
+L 0xbde4 efecto_solo_tono
+L 0xbde6 efecto_solo_pone
+* bde6:registro 7 ; bde8:al PSG ; bdec:el tono ; bdf1:registro 2 ; bdf4:al PSG ; bdf8:los dos bits altos ; bdfd:al PSG ; be01:y el volumen
+L 0xbe09 volumen_b
+C 0xbe09 registro 9
+L 0xbe0d escribe_tono
+* be0e:el byte bajo ; be10:al PSG ; be15:y el alto
+L 0xbe19 volumen_de_nota
+* be1f:tono 0: es un silencio ; be26:la envolvente
+L 0xbe2e volumen_pone
+C 0xbe2e el registro del volumen del canal
+L 0xbe31 escribe_psg_m
+C 0xbe32 WRTPSG
+D 0xbe37 0xbe3b pListaMusica Por donde va la lista de la cancion y donde empieza
+D 0xbe3b 0xbe53 canalesMusica Los tres canales: volumen, cuadros, notas, envolvente, registro del tono y del volumen
+F 0xbe3b 8
+D 0xbe53 0xbe57 efectoMusica El efecto que va con la musica: en marcha, cuadros y notas
+D 0xbe57 0xbe75 envolvente La envolvente que suena: 30 volumenes
+F 0xbe57 10
+D 0xbe75 0xbe99 resto_be75 Notas sueltas, como las de 0xBB63. No las apunta nadie
+B 0xBE99 ===== LAS PATRULLAS ===== Varias naves que hacen el mismo recorrido, una detras de otra. Solo hay una patrulla a la vez. Su ficha:
+B 0xBE99 [sin uso][dibujo][naves][pasos][cuadros entre naves menos uno][hacia donde sale la siguiente][y cuanto: Y, X][Y][X][avance en Y][en X] y
+B 0xBE99 detras los pasos, en direcciones de la palanca
+D 0xbe99 0xbea4 resto_be99 Once bytes sin uso conocido
+D 0xbea4 0xbeb8 posNaves La Y y la X de cada nave: sitio para diez
+D 0xbeb8 0xbec2 estadoNaves En que esta cada nave: 1 espera, 0 vuela, 2 a 6 explota, 10 ya no esta
+D 0xbec2 0xbecb varPatrulla El recorrido, los cuadros que lleva, las naves que quedan, la que se mira, el paso y la ficha
+L 0xbecb patrulla
+* bed0:en marcha ; bed5:ninguna: toca sacar otra? ; bed8:acaba de salir ; bedc:los pasos empiezan 12 bytes mas alla ; bee6:cuadro 0 ; beeb:pone cada nave en su sitio ; bef4:5: en marcha ; bef9:tantas como naves ; beff:1: esperan
+L 0xbf01 patrulla_espera
+L 0xbf08 coloca_naves
+* bf11:su X ; bf14:y su Y ; bf17:se guarda lo que avanza ; bf21:y se pone lo que separa una nave de otra
+L 0xbf2d coloca_nave
+* bf35:todas ; bf3b:hacia donde ; bf3e:el sitio de la siguiente
+L 0xbf44 coloca_naves_fin
+L 0xbf4f mueve_patrulla
+L 0xbf63 mueve_nave
+* bf66:esperando ; bf6b:volando ; bf70:ya no esta ; bf73:explotando
+L 0xbf76 nave_vuela
+* bf76:le toca moverse? ; bf79:no ; bf7c:cuanto tarda en salir ; bf83:su paso: los cuadros menos esa espera ; bf84:lo escribe dentro de la instruccion siguiente ; bf87:la direccion ; bf8a:se mueve, se pinta y se miran los choques
+L 0xbf8d nave_siguiente
+* bf91:era la ultima ; bf98:su Y y su X
+L 0xbf9d patrulla_cuadro
+* bfa0:un cuadro mas
+L 0xbfa5 nave_explota
+* bfaa:2: el dibujo 0 ; bfaf:3: el 1 ; bfb4:4: el 2 ; bfb9:5: el 3 ; bfbe:6: el 4 y se acaba
+L 0xbfc3 nave_explota_0
+L 0xbfca nave_explota_1
+L 0xbfd1 nave_explota_2
+L 0xbfd8 nave_explota_3
+L 0xbfdf nave_explota_4
+* bfdf:ya no esta ; bfe6:era la ultima: se acaba la patrulla ; bfec:el dibujo 4
+L 0xbfee nave_explota_pinta
+* bff0:su Y ; bff2:su X ; bff3:HL, el dibujo ; bffa:lo pinta
+B 0xC006 Mira si la nave tiene paso que dar: Z si aun espera o ya ha acabado
+L 0xc006 le_toca
+* c006:cuanto tarda en salir ; c00d:los cuadros menos esa espera ; c012:aun espera, o ya no le quedan pasos ; c015:volando ; c01a:no es 0x64: vuelve con NZ
+L 0xc01d no_le_toca
+* c020:esperando, o explotando ; c023:ha acabado el recorrido ; c02a:era la ultima
+L 0xc030 no_le_toca_fin
+C 0xc032 vuelve con Z
+L 0xc035 espera_de_nave
+* c03c:que nave es, desde 0
+L 0xc041 espera_de_nave_suma
+* c041:nave x (separacion + 1)
+L 0xc047 nave_paso
+* c049:su Y ; c04b:su X ; c04c:se mueve ; c053:HL, su dibujo ; c05a:la pinta ; c06c:la nave del jugador, cuatro medios caracteres de lado ; c071:y esta, cinco ; c073:se tocan? ; c07b:le han dado?
+L 0xc07f dibujo_de_patrulla
+C 0xc07f el de su ficha
+L 0xc082 busca_dibujo
+* c085:el primero ; c089:147 bytes cada uno
+L 0xc08c busca_dibujo_suma
+B 0xC093 Como 0xA5C7, con lo que avanza en los bytes 10 y 11 de la ficha
+L 0xc093 mueve_nave_en
+* c095:quieta ; c098:hacia arriba ; c0a7:hacia abajo ; c0b6:derecha ; c0b9:izquierda
+L 0xc0bc nave_arriba
+* c0be:8: y a la izquierda ; c0c3:2: y a la derecha ; c0c7:lo que avanza en Y
+L 0xc0cd nave_abajo
+* c0cf:6: y a la izquierda ; c0d4:4: y a la derecha ; c0d7:lo que avanza en Y
+L 0xc0dd nave_izquierda
+* c0de:lo que avanza en X ; c0e3:para que no case con ninguna otra direccion
+L 0xc0e6 nave_derecha
+* c0e6:lo que avanza en X ; c0eb:lo mismo
+B 0xC0EE Los tiros contra una nave de la patrulla. Igual que 0xA69D
+L 0xc0ee tiros_y_patrulla
+* c0f4:su Y ; c0f6:su X ; c0f7:los seis primeros tiros
+L 0xc0ff tiros_y_patrulla_uno
+* c105:libre ; c10a:triple ; c10f:de la clase 7 no hay ninguno ; c114:de la clase 5, tampoco ; c119:doble ; c11d:su Y ; c11f:su X ; c123:dos medios caracteres de lado ; c128:y la nave, seis ; c12c:se tocan? ; c131:si ; c134:no
+L 0xc137 tiros_y_patrulla_salta
+L 0xc13c tiros_y_patrulla_sig
+L 0xc149 patrulla_dada
+* c149:el tiro se gasta
+L 0xc14f patrulla_tocada
+* c14f:empieza a explotar ; c15c:canal B ; c161:cuadros de espera entre notas ; c168:suena
+L 0xc177 triple_y_patrulla
+* c17e:dos medios caracteres de lado ; c183:y la nave, seis ; c188:le da el del centro? ; c18e:si ; c194:el de abajo ; c196:dos ; c19b:seis ; c1a0:le da? ; c1a6:si ; c1a9:el de arriba ; c1b3:dos ; c1b8:seis ; c1bc:le da? ; c1c1:si ; c1c4:ninguno
+L 0xc1c7 centro_da_p
+* c1ca:la primera vez ; c1cf:ese tiro ya se gasto
+L 0xc1d2 centro_da_p_si
+L 0xc1da abajo_da_p
+* c1dd:la primera vez ; c1e2:ese tiro ya se gasto
+L 0xc1e5 abajo_da_p_si
+L 0xc1ed arriba_da_p
+* c1f0:la primera vez ; c1f5:ese tiro ya se gasto
+L 0xc1f8 arriba_da_p_si
+L 0xc200 doble_y_patrulla
+* c207:tres medios caracteres de lado ; c20c:y la nave, seis ; c210:se tocan? ; c215:si, y el tiro doble no se gasta ; c218:no
+B 0xC21B ===== DOS CUERPOS ===== Se tocan? En BC, la esquina del primero; en DE, la del segundo; A y 0xC2BD, sus lados en medios caracteres. El alto
+B 0xC21B sale del lado: 5 x lado - 6 lineas. Mira si alguna esquina del segundo cae dentro del primero. Z si se tocan
+L 0xc21b esquina_dentro
+* c21d:la X, a la izquierda del primero ; c224:el borde derecho ; c225:cae dentro ; c22a:NZ: fuera
+L 0xc22d esquina_borde_x
+* c22d:justo en el borde vale
+L 0xc235 esquina_dentro_y
+* c237:la Y, por encima ; c23e:el borde de abajo ; c23f:cae dentro ; c244:NZ: fuera
+L 0xc247 esquina_borde_y
+C 0xc247 justo en el borde vale
+L 0xc24f esquina_si
+C 0xc251 Z: dentro
+L 0xc254 se_tocan
+* c258:por cinco
+L 0xc25a se_tocan_alto1
+* c25f:menos seis ; c26b:por cinco
+L 0xc26d se_tocan_alto2
+* c272:menos seis ; c277:arriba a la izquierda ; c281:la esquina de la derecha ; c283:arriba a la derecha ; c28d:la de abajo ; c28f:abajo a la izquierda ; c298:la ultima ; c29a:abajo a la derecha ; c2a2:NZ: no se tocan
+L 0xc2a5 se_tocan_si
+C 0xc2a7 Z: se tocan
+L 0xc2aa patrulla_mata
+* c2af:tira lo que habia guardado ; c2b1:y la nave de la patrulla explota tambien ; c2b4:la patrulla queda para empezar otra vez
+D 0xc2ba 0xc2cf varChoques Lados, altos, contadores y punteros de los choques; algunos no los usa nadie
+B 0xC2CF Saca una patrulla si la columna que entra es la suya, como 0xA817
+L 0xc2cf patrulla_acaba
+* c2cf:tira la vuelta
+L 0xc2d0 sale_patrulla
+* c2d9:las listas van con 0x35E8 de menos ; c2df:la columna de su salida ; c2e7:no es ; c2ec:no es ; c2ef:la siguiente de la lista ; c300:el puntero de su ficha ; c304:tambien con 0x35E8 de menos ; c30c:que empiece ; c312:IX, su ficha
+L 0xc317 sale_patrulla_no
+C 0xc317 10: ninguna
+D 0xc31d 0xc350 resto_c31d Restos: un trozo de la lista de fichas de solitarios de la primera fase, entre ceros. No los lee nadie
+B 0xC350 ===== LA PANTALLA DEL JUEGO =====
+D 0xc350 0xc41f fichasCuadro Las 23 fichas del cuadro: ocho lineas y su color
+F 0xc350 9
+D 0xc41f 0xc544 fichasVacias Sitio para mas fichas, a cero
+D 0xc544 0xc844 cuadro El cuadro: 32 columnas de 24 fichas, de arriba abajo
+F 0xc544 24
+D 0xc844 0xc865 ceros_c844 Ceros
+D 0xc865 0xc92c resto_c865 Un trozo de un programa de MSX-DOS (llama a 0x0005 con C = 0x0F, abrir un fichero): lo que habia en la memoria al grabar
+B 0xC92C ===== LA CANCION ===== Una lista de trozos; cada uno, las notas de los tres canales y la envolvente. 0xFFFF la acaba y vuelve a empezar
+D 0xc92c 0xca2c cancion 31 trozos y el final. La envolvente es siempre 0xCF4E
+F 0xc92c w4
+D 0xca2c 0xcf4e notas Las notas: cuadros, tono (byte alto y bajo); un tono 0 es un silencio, y 0xFF acaba el trozo
+F 0xca2c 24
+D 0xcf4e 0xcf6c envolventeCancion Los 30 volumenes de cada nota; solo se llega al decimo
+F 0xcf4e 10
+B 0xCF6C ===== LOS SONIDOS ===== Dos bytes por nota: volumen, ruido y tono
+D 0xcf6c 0xcfad s_disparo El disparo de la nave; detras, cuatro ceros
+F 0xcf6c 16
+D 0xcfad 0xcfda s_enemigo El disparo de los enemigos; detras, seis ceros
+F 0xcfad 16
+D 0xcfda 0xcfee s_pared Un tiro que da en el fondo; detras, tres ceros
+F 0xcfda 16
+D 0xcfee 0xd034 s_explosion Un enemigo destruido, y tambien la nave; detras, un cero
+F 0xcfee 16
+D 0xd034 0xd054 s_premio Coger una capsula
+F 0xd034 16
+D 0xd054 0xd066 ceros_d054 Ceros
+D 0xd066 0xd099 resto_d066 Otro trozo de un programa de MSX-DOS: escribir letras y textos con 0x0005. Los ultimos bytes los tapan los parametros de la biblioteca

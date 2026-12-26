@@ -1,0 +1,142 @@
+B 0x88B8 ===== PINTAR EN LA VENTANA ===== Cuatro entradas. La ventana es un bufer de 104 lineas de 29 bytes en 0xDEA8: 28 se ven y
+B 0x88B8 la ultima es la columna que va entrando. Los dibujos se ponen encima guardando lo que tapan, y se quitan despues de volcarla.
+L 0x88b8 v_empieza_tapado
+L 0x88bb v_pinta_dibujo
+L 0x88be v_quita_dibujos
+L 0x88c1 v_vuelca_ventana
+* 88b8:vaciar la lista de lo tapado ; 88bb:pintar un dibujo: HL, el dibujo; C, la linea + 0x4C; B, la columna en medios caracteres + 0x44 ; 88be:quitar todos los dibujos ; 88c1:llevar la ventana a la pantalla
+D 0x88c4 0x88c8 limites La ventana: primera linea, ultima (103), primera columna y ultima (27)
+D 0x88c8 0x88ca pTapado El final de la lista de tapado
+L 0x88ca empieza_tapado
+* 88ca:la lista crece hacia arriba desde aqui ; 88cd:0xFF: no hay nada tapado
+B 0x88D3 Quita los dibujos del ultimo al primero, para que los que se pisan queden bien. Cada apunte, de atras adelante: lineas, bytes de
+B 0x88D3 cada una, columna y primera linea; y antes, los bytes tapados.
+L 0x88d3 quita_dibujos
+L 0x88d6 quita_dibujo
+* 88d6:la ultima linea de este dibujo ; 88d8:0xFF: no quedan ; 88d9:y la lista, vacia ; 88dc:su columna ; 88dd:escribe dentro de 0x8902 ; 88e1:lineas ; 88e2:IYL cuenta las lineas ; 88e5:bytes de cada una ; 88e6:escribe dentro de 0x8905 ; 88eb:HL, la linea ; 88ec:la tabla de direcciones de cada linea ; 88f2:dos bytes por linea ; 88f5:IX, la direccion de la ultima ; 88f7:DE, el final de lo guardado
+L 0x88f8 quita_linea
+* 88f8:direccion de la linea ; 88fe:y la de encima, para la proxima vuelta ; 8902:la columna; la escribe 0x88DD ; 8905:los bytes; los escribe 0x88E6 ; 8908:se copia hacia atras ; 890b:una linea menos ; 8910:el apunte anterior
+B 0x8912 Pinta un dibujo con su mascara. Se guardan [6][lineas][bytes], y en cada linea la mitad es dibujo y la otra mitad mascara. La
+B 0x8912 columna va de medio en medio caracter: con columna impar, cada linea se corre cuatro puntos antes de ponerla.
+L 0x8912 pinta_dibujo
+* 8912:el primer byte del dibujo es siempre un 6 y no se mira ; 8916:la X cuenta desde 0x44 ; 891a:y la Y desde 0x4C ; 891e:Y en 0xD098 y X en 0xD099 ; 8925:C, las lineas ; 8927:B, los bytes de cada linea, con la mascara ; 8929:donde empiezan los datos; lo escribe dentro de 0x89EF ; 892d:los bytes que copia 0x8A52 ; 8930:lo que salta 0x89F6 por cada linea que cae fuera ; 8933:la mitad: solo el dibujo ; 8935:para 0x8A5C ; 8938:para 0x8A65 ; 893b:D, la X; E, la Y ; 893f:cae a medio caracter? ; 8941:no: la linea se copia tal cual ; 8946:si: hace falta un byte mas ; 8947:y correrla cuatro puntos
+L 0x894a pinta_recorta
+* 894a:que rutina prepara cada linea, en el call de 0x8A10 ; 894d:a que distancia queda la mascara ; 8951:los dos, dibujo y mascara ; 8952:para el rrd de 0x8A73 ; 8955:la X, en caracteres ; 8957:L, la columna; H, la linea ; 8958:D, las lineas que faltan por arriba; E, los bytes por la izquierda ; 8960:empieza a la izquierda de la ventana? ; 8963:no ; 8966:hasta donde llega
+L 0x8969 pinta_recorta_derecha
+* 8969:empieza a la derecha de la ventana? ; 896c:cabe el principio ; 8972:fuera del todo
+L 0x8973 pinta_recorta_izquierda
+* 8973:los bytes que se ven ; 8976:ninguno ; 897a:los que se saltan ; 897d:y se pinta desde el borde
+L 0x8981 pinta_recorta_final
+* 8983:se sale por la derecha? ; 8985:si
+L 0x898a pinta_recorta_mira
+L 0x8991 pinta_recorta_ancho
+* 8991:los que si caben
+L 0x8995 pinta_recorta_alto
+* 8995:y ahora, lo mismo de arriba abajo ; 8999:empieza dentro
+L 0x899f pinta_recorta_abajo
+* 89a8:fuera del todo
+L 0x89a9 pinta_recorta_arriba
+* 89ac:no llega a entrar ; 89ae:las lineas que se saltan ; 89b3:y se pinta desde la primera
+L 0x89b7 pinta_recorta_lineas
+* 89bc:cabe entero ; 89c1:las lineas que si caben
+L 0x89c4 pinta_prepara
+B 0x89C4 Con todo recortado, reparte los numeros por las instrucciones que van a pintar
+* 89c5:la columna, para 0x8A1D ; 89ca:la ultima, para el apunte ; 89ce:los bytes de cada linea ; 89d1:y para el apunte ; 89d5:las lineas ; 89d8:y para el apunte ; 89dd:la ultima linea, para el apunte ; 89e1:la primera linea, en 0x89FC ; 89eb:la mascara, saltando lo que no se ve ; 89ef:los datos del dibujo; lo escribe 0x8929 ; 89f4:no se salta ninguna linea
+L 0x89f8 pinta_salta_linea
+* 89f8:una linea del dibujo que no se ve
+L 0x89fc pinta_lineas
+* 89fc:la linea; la escribe 0x89E1 ; 8a00:la tabla de direcciones ; 8a03:dos bytes por linea ; 8a07:en los otros registros: ; 8a08:HL, donde se guarda lo tapado ; 8a0d:las lineas; lo escribe 0x89D5
+L 0x8a0f pinta_linea
+* 8a10:prepara la linea en 0x8A79: 0x8A4F o, corrida, 0x8A59 ; 8a13:la direccion de la linea ; 8a1b:la siguiente ; 8a1d:la columna; la escribe 0x89C5 ; 8a21:la linea preparada; lo escribe 0x89EC ; 8a25:los bytes; lo escribe 0x89CE
+L 0x8a27 pinta_byte
+* 8a27:lo que hay ; 8a29:se guarda ; 8a2c:la mascara: donde tiene un 1 se ve el fondo ; 8a2f:y encima el dibujo ; 8a32:a la ventana ; 8a38:HL, la linea siguiente del dibujo ; 8a3a:todas las lineas ; 8a3d:bytes y lineas; los escriben 0x89D1 y 0x89D8 ; 8a44:la columna y la ultima linea; los escriben 0x89DD y 0x89CA ; 8a4a:el nuevo final de la lista ; 8a4d:los registros de quien llama
+L 0x8a4e pinta_fin
+L 0x8a4f linea_entera
+* 8a4f:una linea del dibujo, tal cual ; 8a52:los bytes; lo escribe 0x892D ; 8a57:HL, la linea siguiente
+L 0x8a59 linea_corrida
+* 8a59:una linea del dibujo, cuatro puntos a la derecha ; 8a5c:la mitad que es dibujo; lo escribe 0x8935 ; 8a61:entre las dos mitades, medio byte de mascara puesta ; 8a65:la mitad que es mascara; lo escribe 0x8938 ; 8a69:y al final, otro ; 8a70:entra un 0 por la izquierda ; 8a71:los bytes; lo escribe 0x8952
+L 0x8a73 linea_corrida_byte
+* 8a73:medio byte de cada uno pasa al siguiente
+D 0x8a79 0x8b4f linea La linea que se va a poner, ya corrida: dibujo y mascara
+B 0x8B4F Las dos entradas de una rutina de ventanas que tambien lleva la pantalla de carga: leer la pantalla y volcar el bufer. El juego
+B 0x8B4F solo vuelca, y llama a 0x8B5F sin pasar por aqui.
+L 0x8b4f v_lee_ventana
+L 0x8b51 v_vuelca_ventana_lib
+D 0x8b53 0x8b55 pPatrones Por donde va en los patrones
+D 0x8b55 0x8b57 pColores Por donde va en los colores
+L 0x8b57 lee_ventana
+* 8b4f:leer la pantalla: nadie lo pide ; 8b51:volcar el bufer: nadie entra por aqui ; 8b57:leer: las rutinas que usan IN ; 8b5a:y la de los colores ; 8b5d:lo demas es igual
+L 0x8b5f vuelca_ventana_lib
+* 8b5f:las rutinas que usan OUT ; 8b62:y la de los colores ; 8b65:quedan escritas en los call de 0x8B90 ; 8b68:y de 0x8C23 ; 8b78:HL, la direccion de la pantalla ; 8b7b:ocho lineas de bufer por fila ; 8b7e:DE, los bytes de una linea ; 8b80:los caracteres de una fila ; 8b89:las filas
+L 0x8b8c ventana_fila
+* 8b8f:que no entre la interrupcion a medias ; 8b90:los patrones: 0x8BA7 o 0x8BDD ; 8b93:los colores, si no estuviera el ret ; 8b99:las ocho lineas de una fila; lo escribe 0x8B7B ; 8ba1:la fila siguiente: 256 bytes mas alla ; 8ba4:todas
+L 0x8ba7 lee_patrones
+* 8ba7:direccion de lectura; no se usa ; 8bad:0x2000 mas arriba, los colores ; 8bb0:para 0x8C16 ; 8bb6:los caracteres; lo escribe 0x8B80
+L 0x8bb8 lee_caracter
+* 8bb9:sus ocho lineas, una de cada linea del bufer ; 8bd9:el caracter siguiente
+L 0x8bdd escribe_patrones
+* 8bdd:direccion ; 8be0:bit 6: escribir ; 8be5:0x2000 mas arriba, los colores ; 8be8:para 0x8C16 ; 8bee:los caracteres; lo escribe 0x8B83
+L 0x8bf0 escribe_caracter
+* 8bf1:sus ocho lineas, sin bucle: es lo que mas se repite ; 8c11:el caracter siguiente ; 8c12:todos los de la fila
+L 0x8c15 ventana_colores
+* 8c15:un ret puesto encima: la ventana no cambia de color, y se ahorra ese trabajo
+L 0x8c16 ventana_colores_quitada
+* 8c16:lo que habia: la direccion de los colores ; 8c21:los caracteres ; 8c23:0x8C3F lee y 0x8C4B escribe
+L 0x8c2a esquina
+* 8c2a:la fila es el byte alto ; 8c31:la columna, por ocho ; 8c39:los caracteres de una fila ; 8c3b:por ocho
+L 0x8c3f lee_color
+L 0x8c41 lee_color_byte
+* 8c3f:ocho lecturas del mismo caracter ; 8c45:y se queda con la ultima
+L 0x8c4b escribe_color
+L 0x8c4f escribe_color_byte
+* 8c4d:el mismo color en las ocho lineas
+L 0x8c57 vuelca_ventana
+B 0x8C57 La ventana del juego: fila 2, columna 2, 13 filas de 28 caracteres
+* 8c57:fila y columna 2 ; 8c63:13 filas ; 8c65:0xD0A0 ; 8c6a:0xD0A1 ; 8c6d:28 caracteres ; 8c6f:0xD0A2 ; 8c74:0xD0A3 ; 8c7d:los colores irian aqui, dentro de los datos de la fase; no se usan
+D 0x8c87 0x8c96 ceros_8c87 Ceros
+D 0x8c96 0x8d66 lineasVentana La direccion de cada linea de la ventana: 0xDEA8 y 29 mas cada vez, 104 lineas
+F 0x8c96 w8
+D 0x8d66 0x9088 ceros_8d66 Ceros
+B 0x9088 ===== LOS DIBUJOS DEL JUEGO ===== Los que valen para todas las fases: [6][lineas][bytes] y, por linea, dibujo y mascara
+D 0x9088 0x923b coche El coche del final, 72 x 24
+F 0x9088 3,18
+D 0x923b 0x924a ceros_923b Ceros
+D 0x924a 0x92ad piloto Quien baja por la barandilla y se sube al coche en el final, 16 x 24
+F 0x924a 3,4
+D 0x92ad 0x92ae resto_92ad Un byte suelto
+D 0x92ae 0x9341 cartel El cartel con una flecha que cruza la segunda fase, 24 x 24
+F 0x92ae 3,6
+D 0x9341 0x9346 ceros_9341 Ceros
+D 0x9346 0x93c0 recorridoCoche El recorrido del coche en el final: 61 parejas X, Y
+F 0x9346 16
+D 0x93c0 0x943a recorridoPiloto El recorrido de quien se sube al coche: 61 parejas X, Y
+F 0x93c0 16
+D 0x943a 0x9470 ceros_943a Ceros
+D 0x9470 0x9503 capsula0 La capsula de los premios, primer dibujo: de canto
+F 0x9470 3,6
+D 0x9503 0x9596 capsula1 La capsula, segundo dibujo: girando
+F 0x9503 3,6
+D 0x9596 0x9629 capsula2 La capsula, tercer dibujo: de frente
+F 0x9596 3,6
+D 0x9629 0x96bc nave La nave, 24 x 24
+F 0x9629 3,6
+D 0x96bc 0x96cf satelite El satelite, 8 x 8. Con el mismo dibujo van los tiros de los enemigos
+F 0x96bc 3,2
+D 0x96cf 0x96e2 tiro El tiro normal, 8 x 8
+F 0x96cf 3,2
+D 0x96e2 0x9705 tiroDoble El tiro doble, 16 x 8
+F 0x96e2 3,4
+D 0x9705 0x9728 tiroTriple El tiro triple, 16 x 8
+F 0x9705 3,4
+D 0x9728 0x97cb guardian El guardian de las dos primeras fases, 16 x 40
+F 0x9728 3,4
+D 0x97cb 0x986e guardianVuelto Un dibujo como el anterior mirando al otro lado, 16 x 40. Ninguna instruccion lleva su direccion
+F 0x97cb 3,4
+D 0x986e 0x9876 ceros_986e Ceros
+D 0x9876 0x9a26 rotulo El rotulo MEGANOVA del menu, 144 x 24, sin mascara
+F 0x9876 18
+D 0x9a26 0x9a2e resto_9a26 Ocho bytes sin uso conocido
+D 0x9a2e 0x9abe dinamic El logotipo de Dinamic, 48 x 24, sin mascara: dos veces en el menu
+F 0x9a2e 6
+D 0x9abe 0x9c40 restos_9abe Dibujos sueltos: puntos de explosiones, bolas de 8 x 8 y pruebas de tiros. Ninguna instruccion lleva una direccion de este tramo
+F 0x9abe 16
